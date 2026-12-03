@@ -1,5 +1,7 @@
 # Control Before Scale
 
+[![tests](https://github.com/philipp-gandolfi/control-before-scale/actions/workflows/tests.yml/badge.svg)](https://github.com/philipp-gandolfi/control-before-scale/actions/workflows/tests.yml)
+
 **How a board sets goals, decision rights and the terms for scaling an AI pilot: a 93-page board paper and the working code behind it.**
 
 Gandolfi Insight Working Paper 2026/02 · Edition 1.0 · December 2026 · Philipp Gandolfi
@@ -60,7 +62,7 @@ python tools/run_all.py                  # all 14 automated suites
 python tools/run_all.py --python-only    # without the two Node.js suites of M02
 ```
 
-The runner works on a temporary copy of `03_Modules` and compares every collected test id with `04_Verification`. Exit code 0 means every suite matched and no test failed.
+The runner works on a temporary copy of `03_Modules` and compares every collected test id with `04_Verification`. Exit code 0 means every suite matched and no test failed. [GitHub Actions](https://github.com/philipp-gandolfi/control-before-scale/actions/workflows/tests.yml) runs the 12 Python suites (2,946 test ids) on every push to `main`.
 
 ## How this was built
 
