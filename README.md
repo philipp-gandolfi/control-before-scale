@@ -10,6 +10,15 @@ Gandolfi Insight Working Paper 2026/02 · Edition 1.0 · December 2026 · Philip
 
 ---
 
+## Control Before Scale in 60 seconds
+
+- **The problem.** A customer asks whether his order has been accepted. Someone finds the email in a shared inbox, and the answer still has to be looked up somewhere else.
+- **The rule.** Every business object gets a home: one place where its facts count, one person who answers for it, one defined way to change it.
+- **The ask.** One ocean import lane, 120 days, and a rule signed before launch that decides whether the pilot continues.
+- **The honest limit.** Everything runs on model data. Nothing has run in a live company environment, and the integration between the modules is not yet verified.
+
+**[Try the demo](https://github.com/philipp-gandolfi/freight-order-demo):** one order reference from quote to order to handoff, and a missing customs release that stops the handoff. Five minutes, no account.
+
 ## Start here: operations and process design
 
 - [M05 Who Decides Next?](03_Modules/M05_Who_Decides_Next/MODULE.txt): operational ownership, decision rights and escalation
@@ -60,6 +69,7 @@ flowchart TB
 - **Recorded automated suites:** 14 suites with 2,951 test ids, run on 2 December 2026 with Python 3.13.18 ([`04_Verification`](04_Verification/README.txt)). Several suites add full branch coverage and mutation tests.
 - **GitHub CI:** 12 Python suites with 2,946 test ids on every push to `main`.
 - **Cross-module integration:** not yet verified. 13 of 18 interfaces are specified; none is tested on both sides. The [architecture page](02_Architecture/ARCHITECTURE.txt) names the three gaps that matter most.
+- **Freight Order Demo:** M03 and M04 run on one model order and must hold the same order key and quote edition ([freight-order-demo](https://github.com/philipp-gandolfi/freight-order-demo), seven integration tests).
 - **Production deployment:** none.
 - **Data:** fictional model records, each marked MODEL.
 - **License:** published for review; only `cw1kit` is open source under Apache 2.0.
