@@ -10,6 +10,15 @@ Gandolfi Insight Working Paper 2026/02 · Edition 1.0 · December 2026 · Philip
 
 ---
 
+## Start here: operations and process design
+
+- [M05 Who Decides Next?](03_Modules/M05_Who_Decides_Next/MODULE.txt): operational ownership, decision rights and escalation
+- [M04 Every Handoff Has a Home](03_Modules/M04_Every_Handoff_Has_a_Home/MODULE.txt): accountable handoffs and evidence requirements
+- [M08 Control Tower](03_Modules/M08_Control_Tower/MODULE.txt): shipment visibility and operational reporting
+- [M09 Conformance Kit](03_Modules/M09_Conformance_Kit/MODULE.txt): system requirements and verifiable acceptance criteria
+
+These reference modules illustrate process design on model data, not production deployments.
+
 ## The idea
 
 John Doe sells on a marketplace and writes to the forwarder to ask whether his order has been accepted. Someone finds his email in a shared inbox. To answer him, the team still has to look somewhere else for the fact.
@@ -46,11 +55,16 @@ flowchart TB
   E -.-> SOR
 ```
 
-## What is verified, and what is not
+## Verification status
 
-**Verified.** On 2 December 2026, with Python 3.13.18, 2,951 test ids in 14 automated suites ran as recorded in [`04_Verification`](04_Verification/README.txt). Several suites add full branch coverage and mutation tests.
+- **Recorded automated suites:** 14 suites with 2,951 test ids, run on 2 December 2026 with Python 3.13.18 ([`04_Verification`](04_Verification/README.txt)). Several suites add full branch coverage and mutation tests.
+- **GitHub CI:** 12 Python suites with 2,946 test ids on every push to `main`.
+- **Cross-module integration:** not yet verified. 13 of 18 interfaces are specified; none is tested on both sides. The [architecture page](02_Architecture/ARCHITECTURE.txt) names the three gaps that matter most.
+- **Production deployment:** none.
+- **Data:** fictional model records, each marked MODEL.
+- **License:** published for review; only `cw1kit` is open source under Apache 2.0.
 
-**Not yet shown.** Every record in the kit is invented and marked MODEL. No module has run in a company's live environment, and the interplay of the modules has not been tested: 13 of 18 interfaces are specified, none is tested on both sides. The paper says so in Chapter 8, and the [architecture page](02_Architecture/ARCHITECTURE.txt) names the three gaps that matter most.
+The paper states these limits in Chapter 8.
 
 ## Run the tests
 
@@ -66,7 +80,7 @@ The runner works on a temporary copy of `03_Modules` and compares every collecte
 
 ## How this was built
 
-Philipp Gandolfi specified the modules and their acceptance tests from more than ten years in international freight forwarding. He built them with AI coding assistants (Claude, ChatGPT and Grok), had the models review each other's work in red-team rounds, and accepted each module only against its tests. The paper documents the method, the archive of works and every open point.
+Philipp Gandolfi translated operational requirements from more than ten years in international freight forwarding into process specifications, decision rules and acceptance criteria. AI coding assistants (Claude, ChatGPT and Grok) implemented the reference modules, cross-model red-team reviews challenged their output, and each module was accepted against its tests. External validation and production readiness remain separate steps. The paper documents the method, the archive of works and every open point.
 
 ## License
 
