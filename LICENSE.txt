@@ -41,3 +41,8 @@ COMPANY LICENSE
 
 8. Agreement. Where the written agreement under which the licensee acquired the kit says otherwise,
    the agreement prevails. It also sets the governing law and the place of jurisdiction.
+
+9. Evaluation. Anyone may download, install and run the licensed material on their own computer,
+   unchanged or changed, for the sole purpose of evaluating it. This permits no production use, no
+   use with real records, no publication or passing on of the material and no use for a third
+   party. Section 6 applies.

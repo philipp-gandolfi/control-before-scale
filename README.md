@@ -94,7 +94,7 @@ Philipp Gandolfi translated operational requirements from more than ten years in
 
 ## License
 
-The whole kit is published here for review. [`LICENSE.txt`](LICENSE.txt) sets the terms: apart from the conformance kit, use of the material requires a written agreement with Gandolfi Insight. The conformance kit `cw1kit` in `03_Modules/M09_Conformance_Kit/CW1_Engineering_Pack` (`pyproject.toml`, `src/` and the Python files in `tests/`) is open source under the Apache License 2.0. From version 0.3.0 it continues as a standalone package: [cw1kit](https://github.com/philipp-gandolfi/cw1kit).
+The whole kit is published here for review. [`LICENSE.txt`](LICENSE.txt) sets the terms: anyone may run the kit locally to evaluate it (section 9); apart from that and the conformance kit, use of the material requires a written agreement with Gandolfi Insight. The conformance kit `cw1kit` in `03_Modules/M09_Conformance_Kit/CW1_Engineering_Pack` (`pyproject.toml`, `src/` and the Python files in `tests/`) is open source under the Apache License 2.0. From version 0.3.0 it continues as a standalone package: [cw1kit](https://github.com/philipp-gandolfi/cw1kit).
 
 ## Fictional case and trademarks
 
