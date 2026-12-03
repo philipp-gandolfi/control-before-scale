@@ -1,0 +1,2060 @@
+{
+  "components": [
+    {
+      "bom-ref": "requirements-L2",
+      "description": "requirements line 2: annotated-types==0.8.0     --hash=sha256:13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7     --hash=sha256:f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "13b2beaad985e05e2d6407ee4c4f35590b11f8d693a258a561055cac8f64cab7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/annotated-types/"
+        }
+      ],
+      "name": "annotated-types",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "type": "library",
+      "version": "0.8.0"
+    },
+    {
+      "bom-ref": "requirements-L6",
+      "description": "requirements line 6: anyio==4.16.0     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/anyio/"
+        }
+      ],
+      "name": "anyio",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "requirements-L10",
+      "description": "requirements line 10: attrs==26.1.0     --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309     --hash=sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/attrs/"
+        }
+      ],
+      "name": "attrs",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "type": "library",
+      "version": "26.1.0"
+    },
+    {
+      "bom-ref": "requirements-L16",
+      "description": "requirements line 16: azure-core==1.41.0     --hash=sha256:522b4011e8180b1a3dcd2024396a4e7fe9ac37fb8597db47163d230b5efe892d     --hash=sha256:f46ff5dfcd230f25cf1c19e8a34b8dc08a337b2503e268bb600a16c00db8ad5a",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "522b4011e8180b1a3dcd2024396a4e7fe9ac37fb8597db47163d230b5efe892d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f46ff5dfcd230f25cf1c19e8a34b8dc08a337b2503e268bb600a16c00db8ad5a"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/azure-core/"
+        }
+      ],
+      "name": "azure-core",
+      "purl": "pkg:pypi/azure-core@1.41.0",
+      "type": "library",
+      "version": "1.41.0"
+    },
+    {
+      "bom-ref": "requirements-L24",
+      "description": "requirements line 24: azure-functions==2.4.0     --hash=sha256:4b764002c787b860dbee0c8ec02f795bdd2ca0384f8b3860da8369403ee19b01     --hash=sha256:c1f69edce150af18bcbf4cd6eab224506335a7bfd225a5269a54df27c115aa12",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4b764002c787b860dbee0c8ec02f795bdd2ca0384f8b3860da8369403ee19b01"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c1f69edce150af18bcbf4cd6eab224506335a7bfd225a5269a54df27c115aa12"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/azure-functions/"
+        }
+      ],
+      "name": "azure-functions",
+      "purl": "pkg:pypi/azure-functions@2.4.0",
+      "type": "library",
+      "version": "2.4.0"
+    },
+    {
+      "bom-ref": "requirements-L28",
+      "description": "requirements line 28: azure-identity==1.27.0     --hash=sha256:6a4c50e25e8e9a47b324a95ad024897e56cb3c6241e0094e93b126a2bf71edc5     --hash=sha256:92fd2a93c0d2f777dac6c04e5fd7d5734f6643582b983544ef66b4575844e46d",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6a4c50e25e8e9a47b324a95ad024897e56cb3c6241e0094e93b126a2bf71edc5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "92fd2a93c0d2f777dac6c04e5fd7d5734f6643582b983544ef66b4575844e46d"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/azure-identity/"
+        }
+      ],
+      "name": "azure-identity",
+      "purl": "pkg:pypi/azure-identity@1.27.0",
+      "type": "library",
+      "version": "1.27.0"
+    },
+    {
+      "bom-ref": "requirements-L35",
+      "description": "requirements line 35: azure-monitor-opentelemetry-exporter==1.0.0b59     --hash=sha256:0dfaec6b1aada54a4c8f4572fd1e1da67609459caf418298b5d91b4c67c0282e     --hash=sha256:e831b74132fb899e640cddbb340f0fbfe11937f788715ce3f0acd120c8e91227",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0dfaec6b1aada54a4c8f4572fd1e1da67609459caf418298b5d91b4c67c0282e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e831b74132fb899e640cddbb340f0fbfe11937f788715ce3f0acd120c8e91227"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/azure-monitor-opentelemetry-exporter/"
+        }
+      ],
+      "name": "azure-monitor-opentelemetry-exporter",
+      "purl": "pkg:pypi/azure-monitor-opentelemetry-exporter@1.0.0b59",
+      "type": "library",
+      "version": "1.0.0b59"
+    },
+    {
+      "bom-ref": "requirements-L39",
+      "description": "requirements line 39: azure-servicebus==7.15.0     --hash=sha256:62c73f3d9efbaf0089a375adc5ef992ffe6d7d0b1218b8462265aa30ad352c3e     --hash=sha256:7d60ad0956d7d9a7b75a0dad0b9eea0d182564e48911c11af9cd47f65a1d6584",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "62c73f3d9efbaf0089a375adc5ef992ffe6d7d0b1218b8462265aa30ad352c3e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7d60ad0956d7d9a7b75a0dad0b9eea0d182564e48911c11af9cd47f65a1d6584"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/azure-servicebus/"
+        }
+      ],
+      "name": "azure-servicebus",
+      "purl": "pkg:pypi/azure-servicebus@7.15.0",
+      "type": "library",
+      "version": "7.15.0"
+    },
+    {
+      "bom-ref": "requirements-L43",
+      "description": "requirements line 43: certifi==2026.11.20     --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f     --hash=sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/certifi/"
+        }
+      ],
+      "name": "certifi",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "type": "library",
+      "version": "2026.11.20"
+    },
+    {
+      "bom-ref": "requirements-L51",
+      "description": "requirements line 51: cffi==2.1.1 ; platform_python_implementation != 'PyPy'     --hash=sha256:19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971     --hash=sha256:1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d     --hash=sha256:31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c     --hash=sha256:334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac     --hash=sha256:63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973     --hash=sha256:6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c     --hash=sha256:9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6     --hash=sha256:a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b     --hash=sha256:a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2     --hash=sha256:aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3     --hash=sha256:b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e     --hash=sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be     --hash=sha256:e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7     --hash=sha256:f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125     --hash=sha256:fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "19ee6127ee34de7d83ce3d371ebc5ed91addbdcc39f9ab15ce4eb35a4e534971"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1aa5645c30469b09530c4ebca77ebf8f17618293c58f8549cb1a543a50236e7d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "31348097ff5bbe827ccc41795d4dd099d9f0625e7def00ee653c137a490c2a6c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "334644fbac4eff73d985a17a91226df55d0f394160c4cfb880e084c8f7161cac"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "63bbfd5ded17c4840ac07cd8f1c21ba9d9708141f840b324f422f41b207e3973"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6a8dddef476fab96d066d578fc88526767b836ab5ab21754e1d5bf3879c31c7c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "9d2055050ea716bd38b7f7f1579c275386646b4894c155a3e2f3cd62ed41b7c6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a2d7755bef5a12ed488f4ef1f1b69ee9191d7396083b755a5d2295f6edb4768b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "aa9511c62d14da7aacc9b4bf51f3f697a621e83b2d6919008243c3aad168eea3"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b5bdfd1c873d4e093aabc0ca84c4ca6dbc4f752afb5c86f146d9742580c9da2e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e0bcb7e0f677f543555d2adff3bf19c05f66cdb4796e5ff602442ab2fe3c4ef7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f16c709686a78c727bbbf059f92b0bf41c6fc60deec706d2dc19f529175a6125"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fcd22650c908d7b7da162bbfaab594a1227a15d1643a98c68b122ac642fa2264"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/cffi/"
+        }
+      ],
+      "name": "cffi",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "requirements-L68",
+      "description": "requirements line 68: charset-normalizer==3.5.3     --hash=sha256:0810592b80dc5a97f8103443460264b588f31c6baa8a20abae7c683435d8117a     --hash=sha256:0b3fc6f7dd9db4a7782e65dc98eb80b2a91a854cf54a03dd93649be2f7ca638d     --hash=sha256:1714ff1ba001da5241a585fbd17a7742a61ad34efb4be8404aca5679f51e53ea     --hash=sha256:183aee7e84789391e547ec1609f8269332b9b123d21e97f7ef79eaa474c47e08     --hash=sha256:26c6ad87bb79628954b52f8f7b9e18ab5cd9667546712ded9689fb7677e630d6     --hash=sha256:29ac44f5878142128ffe4fa7e041ddc4cc5fafe43983245b9a141908c40b515d     --hash=sha256:3ce4e4587e451ebc7d9899a7a1f539ea30a3c712d7bc8e0d256923c697fd5dcc     --hash=sha256:3e8da696ef1935a019c10ec16555a062183ddf6d5901e296edeca4b2a8f84e1d     --hash=sha256:4831fb33e98e92140fa17d4d673a9f49f9c0ddd056115b722858793e4b86b0c5     --hash=sha256:499e4bbeb1e79b14756311a1d12cb88112f244423e152d80981d9bcaff3279fa     --hash=sha256:4ff5e27478681ef1b13b036baaf9beaf9b4c6990e903c752ad3b8764692c6d6c     --hash=sha256:656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037     --hash=sha256:6dde7edd9ba5005389bc7c0ab461411f281dbacb2b06e52bd23592eba42bb503     --hash=sha256:7c313b46730b4a68bb31450973467313b2c496fefa42ae316b86c186cba74613     --hash=sha256:7fd816f466883dcaac196ac77271d0292eee4a81f4db1191b95d15328f335937     --hash=sha256:84356c7b7ddf090e3e4692cb99fc820e6189b5f6662ca7e8589f41095cc8efca     --hash=sha256:87f7d6c595465a25d33fa3d5215a571a98c4cad00ead3ad18ebfb62adb3d3e6e     --hash=sha256:8b969f0309de905101bc3d2471c112e9ccbba711a7590b12d51f372b4163688a     --hash=sha256:8baddc6349faf49edae4d1322f12b681b9e86acacd01874457c997437ef4ccaa     --hash=sha256:8c4dfcd3269f13dff7f29f9c332d54a4a21f17be818b49e769e111befd4d39e6     --hash=sha256:96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132     --hash=sha256:a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff     --hash=sha256:a36bba41dc7fd263417688c4daf95a1091f93e1f6957c0f71ad7798907c5a10c     --hash=sha256:a5a7e0326566759f9a7bc44f4b9a179cc40a297e09e759b0bc7c848c06347527     --hash=sha256:af217012cfdaf6ea5dc0c538aac29b7bd030eb865056cc60f1d973b982b7917b     --hash=sha256:b013417037c931583578639cab2523d5a2efc35a584c192d07f4c909b133f6b0     --hash=sha256:b30e5496e453ac971bb17f5e096b84fbaae16d09e2613f6148ff528c08a54a0c     --hash=sha256:ba26e4d073a4f7f2594676f2ff20ab80a7f03332b81c3f9964e9e53bf2305329     --hash=sha256:bed05639ae1bc23df7996a4fd13ea5064ddf60dc7dabd754f8badf060daec63f     --hash=sha256:c08e06fc69750827d7ccebba63ebc97a85e479cd5c9dbdb80f5e08a77b774fdb     --hash=sha256:c9d1f467d121b33b06865c94ed5ed8388a9ef76f5e1acc1c8a854ac653493f5d     --hash=sha256:caefc441edff6070a9f9749ca880a22731a1715d9e74b24304a546eec44bfc16     --hash=sha256:cb18428af7399e0a6f7e3b45f110d57a1a47cf07fd4b3ce50e2366d99a38959a     --hash=sha256:d12571adb9ceeb9ba0640db46433430062f5f1dec89e39713a2a5a8ce3016c37     --hash=sha256:d313494077f849d8199f36166947785da1eeb36335fda15fde2e8f801ef271b6     --hash=sha256:d4e7ecaa25f0dae672ac783c2e5aa9054a62e011749d64ff47b887af360a3e82     --hash=sha256:db2eedef732424346f98d0aba5c6ad688b648bc79847f4cc70dfca830130b1e6     --hash=sha256:e4f85c34f9be32ec5568a0668fb8bc029d3e729285fb8fccc38695e185379a9b     --hash=sha256:fd0341b9dea133d187d7c5a2cd7e21ae6449a7b68ea8c2454f9cf77def11ec1b",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0810592b80dc5a97f8103443460264b588f31c6baa8a20abae7c683435d8117a"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "0b3fc6f7dd9db4a7782e65dc98eb80b2a91a854cf54a03dd93649be2f7ca638d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1714ff1ba001da5241a585fbd17a7742a61ad34efb4be8404aca5679f51e53ea"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "183aee7e84789391e547ec1609f8269332b9b123d21e97f7ef79eaa474c47e08"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "26c6ad87bb79628954b52f8f7b9e18ab5cd9667546712ded9689fb7677e630d6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "29ac44f5878142128ffe4fa7e041ddc4cc5fafe43983245b9a141908c40b515d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "3ce4e4587e451ebc7d9899a7a1f539ea30a3c712d7bc8e0d256923c697fd5dcc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "3e8da696ef1935a019c10ec16555a062183ddf6d5901e296edeca4b2a8f84e1d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4831fb33e98e92140fa17d4d673a9f49f9c0ddd056115b722858793e4b86b0c5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "499e4bbeb1e79b14756311a1d12cb88112f244423e152d80981d9bcaff3279fa"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4ff5e27478681ef1b13b036baaf9beaf9b4c6990e903c752ad3b8764692c6d6c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6dde7edd9ba5005389bc7c0ab461411f281dbacb2b06e52bd23592eba42bb503"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7c313b46730b4a68bb31450973467313b2c496fefa42ae316b86c186cba74613"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7fd816f466883dcaac196ac77271d0292eee4a81f4db1191b95d15328f335937"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "84356c7b7ddf090e3e4692cb99fc820e6189b5f6662ca7e8589f41095cc8efca"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "87f7d6c595465a25d33fa3d5215a571a98c4cad00ead3ad18ebfb62adb3d3e6e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "8b969f0309de905101bc3d2471c112e9ccbba711a7590b12d51f372b4163688a"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "8baddc6349faf49edae4d1322f12b681b9e86acacd01874457c997437ef4ccaa"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "8c4dfcd3269f13dff7f29f9c332d54a4a21f17be818b49e769e111befd4d39e6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a36bba41dc7fd263417688c4daf95a1091f93e1f6957c0f71ad7798907c5a10c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a5a7e0326566759f9a7bc44f4b9a179cc40a297e09e759b0bc7c848c06347527"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "af217012cfdaf6ea5dc0c538aac29b7bd030eb865056cc60f1d973b982b7917b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b013417037c931583578639cab2523d5a2efc35a584c192d07f4c909b133f6b0"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b30e5496e453ac971bb17f5e096b84fbaae16d09e2613f6148ff528c08a54a0c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ba26e4d073a4f7f2594676f2ff20ab80a7f03332b81c3f9964e9e53bf2305329"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "bed05639ae1bc23df7996a4fd13ea5064ddf60dc7dabd754f8badf060daec63f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c08e06fc69750827d7ccebba63ebc97a85e479cd5c9dbdb80f5e08a77b774fdb"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c9d1f467d121b33b06865c94ed5ed8388a9ef76f5e1acc1c8a854ac653493f5d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "caefc441edff6070a9f9749ca880a22731a1715d9e74b24304a546eec44bfc16"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "cb18428af7399e0a6f7e3b45f110d57a1a47cf07fd4b3ce50e2366d99a38959a"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d12571adb9ceeb9ba0640db46433430062f5f1dec89e39713a2a5a8ce3016c37"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d313494077f849d8199f36166947785da1eeb36335fda15fde2e8f801ef271b6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d4e7ecaa25f0dae672ac783c2e5aa9054a62e011749d64ff47b887af360a3e82"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "db2eedef732424346f98d0aba5c6ad688b648bc79847f4cc70dfca830130b1e6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e4f85c34f9be32ec5568a0668fb8bc029d3e729285fb8fccc38695e185379a9b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fd0341b9dea133d187d7c5a2cd7e21ae6449a7b68ea8c2454f9cf77def11ec1b"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/charset-normalizer/"
+        }
+      ],
+      "name": "charset-normalizer",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "type": "library",
+      "version": "3.5.3"
+    },
+    {
+      "bom-ref": "requirements-L109",
+      "description": "requirements line 109: cryptography==50.0.2     --hash=sha256:0ddc924c04591c2811ca024d62ecad4f7f6f08af8939c211438f48a16bd23602     --hash=sha256:0ec5f09541743261e66e291b4a0cbf0fb2997aeaab6d9e9c740b9dba1b58d1c2     --hash=sha256:1981f1db4630889b9ef7803fadef12b056f428cb6b85c27ba57b774793b6093c     --hash=sha256:25784ce8b9621c90c643efb9e1e2162ab3b0224cae446ad5e70e7fcb1ce18b51     --hash=sha256:4061c0079120205fb760c58acab6443e217307dcf05e3702cf970e0689972856     --hash=sha256:4e81d95e5bafc2d6e34e4bed780e53e4d5b9a2f928573428aa4d35fbec1eb0de     --hash=sha256:58a0c478eeca76fe5e07993c5a0703def34a6dc6a0cda4f5564639b33112ffe7     --hash=sha256:58ddb5a8e3179d12f19e4ea34d2d32e9d63a4baa142c875c1eb59f41b7243acd     --hash=sha256:630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2     --hash=sha256:6f8700550aa1474a91e5dc07049c46f98b423b5b1ddd0483e0b51362eeeaf5be     --hash=sha256:79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0     --hash=sha256:7a8701d6b584d76e909e3d305b7d126b41439876a5aaf76cddc67fc230eafa2e     --hash=sha256:7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c     --hash=sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5     --hash=sha256:85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93     --hash=sha256:87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04     --hash=sha256:9c8402a82ea0dc4ceeab793db05f0fafa8ca139ca34fcde5df0f596103c74107     --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079     --hash=sha256:a582ab2ae1d34f67112cadc86702774c9ea4374df6bca6afe672817203c99134     --hash=sha256:a6557e5f38e065ca9fbdaf7cfc7435ecb1d113aa81a022d1b51921ee7432e227     --hash=sha256:ac9ed99d81760c62fe89d5f0815cdfa1ba9a35141cf30f1c2d044f04b4803d2e     --hash=sha256:b13478603dcd0a2479ff8e87e2c19a7d525734686fe3c49542472293a204212d     --hash=sha256:c423ab384a46c4dff7217b2ea5ba2e11cffdeab6441acd04cf65a369caf0366c     --hash=sha256:c5e67125c7dca78d199ec4e116aa93dbb83494808ecbb8211a2cb09b1bf41dbd     --hash=sha256:c71be1cbfa5cd9a41ee452acf1eccd82b2c05950358b106ec8ceb83411d1a020     --hash=sha256:cbc8738fd8526d80f35cb3a40d41f41a2e7030bb3b18b09a6778ef63d291c2fd     --hash=sha256:ce47f66801c20ec6c6632453bb5960fe38939e9306970b48b3a5a26de7745d94     --hash=sha256:d370b8d1dfcdf7130178137f6fbee6140774a1acc6cacefc4b42643ec11d0a3a     --hash=sha256:d38cdff612d06fa6a32840d5e1b1f7a27cee4a349aa9085d94a67789d6bfd408     --hash=sha256:dfe9763530994147d9af1def057a5b9658b00e8f8fe8743d144d1e0911c2e454     --hash=sha256:e105ab60406787da31fccc883fc0f733af1efd78f0136a4599692c4083a73d0c     --hash=sha256:e275096ea1e60cc595cda2836fd4a6c725d1125108b868be17f53684d164e2cc     --hash=sha256:edc3342adf8f697fc5f59c887a304356f147b397809440ed64e2fa6af2f50f37     --hash=sha256:ee247f5c245c9a2fe7c8e2214e295918838e44e00a45a6718451e4004219e767     --hash=sha256:f21e8a22c8605750c7af886bab299a363721264061b4ac0a30efb73cfd58efc5     --hash=sha256:f265528741e048bce55c3463ed721fb0aa45a5888d8add8cfeccb3035451bbdc     --hash=sha256:f2f9bd7f90c64fe89253f0a2c05e3c4856072660429ce8831b4235bf29403a67     --hash=sha256:f9f6143a8c75945eb960d9eb98905a441394abfa24afaae239d514ffb2586480     --hash=sha256:fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb     --hash=sha256:fdd28f912fccfec1846a94e2e1e8f9b0012f557f0c46fe4f3eb0d7a87afcf90b",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0ddc924c04591c2811ca024d62ecad4f7f6f08af8939c211438f48a16bd23602"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "0ec5f09541743261e66e291b4a0cbf0fb2997aeaab6d9e9c740b9dba1b58d1c2"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1981f1db4630889b9ef7803fadef12b056f428cb6b85c27ba57b774793b6093c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "25784ce8b9621c90c643efb9e1e2162ab3b0224cae446ad5e70e7fcb1ce18b51"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4061c0079120205fb760c58acab6443e217307dcf05e3702cf970e0689972856"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4e81d95e5bafc2d6e34e4bed780e53e4d5b9a2f928573428aa4d35fbec1eb0de"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "58a0c478eeca76fe5e07993c5a0703def34a6dc6a0cda4f5564639b33112ffe7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "58ddb5a8e3179d12f19e4ea34d2d32e9d63a4baa142c875c1eb59f41b7243acd"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6f8700550aa1474a91e5dc07049c46f98b423b5b1ddd0483e0b51362eeeaf5be"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7a8701d6b584d76e909e3d305b7d126b41439876a5aaf76cddc67fc230eafa2e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "85d0d9a31b9098e98534226d5686b47264b95e62ce459dc2e62fdfc809f9fe93"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "9c8402a82ea0dc4ceeab793db05f0fafa8ca139ca34fcde5df0f596103c74107"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a582ab2ae1d34f67112cadc86702774c9ea4374df6bca6afe672817203c99134"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a6557e5f38e065ca9fbdaf7cfc7435ecb1d113aa81a022d1b51921ee7432e227"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ac9ed99d81760c62fe89d5f0815cdfa1ba9a35141cf30f1c2d044f04b4803d2e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b13478603dcd0a2479ff8e87e2c19a7d525734686fe3c49542472293a204212d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c423ab384a46c4dff7217b2ea5ba2e11cffdeab6441acd04cf65a369caf0366c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c5e67125c7dca78d199ec4e116aa93dbb83494808ecbb8211a2cb09b1bf41dbd"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c71be1cbfa5cd9a41ee452acf1eccd82b2c05950358b106ec8ceb83411d1a020"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "cbc8738fd8526d80f35cb3a40d41f41a2e7030bb3b18b09a6778ef63d291c2fd"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ce47f66801c20ec6c6632453bb5960fe38939e9306970b48b3a5a26de7745d94"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d370b8d1dfcdf7130178137f6fbee6140774a1acc6cacefc4b42643ec11d0a3a"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d38cdff612d06fa6a32840d5e1b1f7a27cee4a349aa9085d94a67789d6bfd408"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dfe9763530994147d9af1def057a5b9658b00e8f8fe8743d144d1e0911c2e454"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e105ab60406787da31fccc883fc0f733af1efd78f0136a4599692c4083a73d0c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e275096ea1e60cc595cda2836fd4a6c725d1125108b868be17f53684d164e2cc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "edc3342adf8f697fc5f59c887a304356f147b397809440ed64e2fa6af2f50f37"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ee247f5c245c9a2fe7c8e2214e295918838e44e00a45a6718451e4004219e767"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f21e8a22c8605750c7af886bab299a363721264061b4ac0a30efb73cfd58efc5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f265528741e048bce55c3463ed721fb0aa45a5888d8add8cfeccb3035451bbdc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f2f9bd7f90c64fe89253f0a2c05e3c4856072660429ce8831b4235bf29403a67"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f9f6143a8c75945eb960d9eb98905a441394abfa24afaae239d514ffb2586480"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fa8f5efb344d6908a1ce62f4a24e2e5780f825d6f53f5f50ec5ffacac72936cb"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fdd28f912fccfec1846a94e2e1e8f9b0012f557f0c46fe4f3eb0d7a87afcf90b"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/cryptography/"
+        }
+      ],
+      "name": "cryptography",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "type": "library",
+      "version": "50.0.2"
+    },
+    {
+      "bom-ref": "requirements-L154",
+      "description": "requirements line 154: h11==0.16.0     --hash=sha256:4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1     --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4e35b956cf45792e4caa5885e69fba00bdbc6ffafbfa020300e549b208ee5ff1"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/h11/"
+        }
+      ],
+      "name": "h11",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "type": "library",
+      "version": "0.16.0"
+    },
+    {
+      "bom-ref": "requirements-L158",
+      "description": "requirements line 158: httpcore==1.0.9     --hash=sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55     --hash=sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/httpcore/"
+        }
+      ],
+      "name": "httpcore",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "type": "library",
+      "version": "1.0.9"
+    },
+    {
+      "bom-ref": "requirements-L162",
+      "description": "requirements line 162: httpx==0.29.0     --hash=sha256:6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1     --hash=sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/httpx/"
+        }
+      ],
+      "name": "httpx",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "type": "library",
+      "version": "0.29.0"
+    },
+    {
+      "bom-ref": "requirements-L166",
+      "description": "requirements line 166: idna==3.20     --hash=sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44     --hash=sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/idna/"
+        }
+      ],
+      "name": "idna",
+      "purl": "pkg:pypi/idna@3.20",
+      "type": "library",
+      "version": "3.20"
+    },
+    {
+      "bom-ref": "requirements-L173",
+      "description": "requirements line 173: isodate==0.7.2     --hash=sha256:28009937d8031054830160fce6d409ed342816b543597cece116d966c6d99e15     --hash=sha256:4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "28009937d8031054830160fce6d409ed342816b543597cece116d966c6d99e15"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/isodate/"
+        }
+      ],
+      "name": "isodate",
+      "purl": "pkg:pypi/isodate@0.7.2",
+      "type": "library",
+      "version": "0.7.2"
+    },
+    {
+      "bom-ref": "requirements-L179",
+      "description": "requirements line 179: jsonschema==4.26.0     --hash=sha256:0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326     --hash=sha256:d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/jsonschema/"
+        }
+      ],
+      "name": "jsonschema",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "type": "library",
+      "version": "4.26.0"
+    },
+    {
+      "bom-ref": "requirements-L183",
+      "description": "requirements line 183: jsonschema-specifications==2025.9.1     --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe     --hash=sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/jsonschema-specifications/"
+        }
+      ],
+      "name": "jsonschema-specifications",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "type": "library",
+      "version": "2025.9.1"
+    },
+    {
+      "bom-ref": "requirements-L187",
+      "description": "requirements line 187: markupsafe==3.0.4     --hash=sha256:06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc     --hash=sha256:18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde     --hash=sha256:1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5     --hash=sha256:2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17     --hash=sha256:2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248     --hash=sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6     --hash=sha256:34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1     --hash=sha256:434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6     --hash=sha256:5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148     --hash=sha256:5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2     --hash=sha256:672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0     --hash=sha256:6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96     --hash=sha256:7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2     --hash=sha256:73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72     --hash=sha256:7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e     --hash=sha256:9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f     --hash=sha256:a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee     --hash=sha256:add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46     --hash=sha256:b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39     --hash=sha256:c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85     --hash=sha256:de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "06de8ef6331f6e822c28d577dc8bf43fe398800477c49498f38fc38b67ff33fc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "18a801868a884f216e784d7d14db2a4077143ce7610440aee2ce8f734e7cfcde"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2628d3a8cb648ecebb3c5d6b0a1052d400e4d8b7ac0fb786be8d285b50040d17"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2d1b7d9308288661f56672b1b157d75fc536714d3638487bbea17b6318a78248"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "34bdde374c5932765d7dc685c4a1d191a3207852d67e8e0a9eb6ea85156181f1"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "434139499bb20b502ed3baa1f169e618f924a97e7a777fea1a49446d80106cf6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "5066b244f576f91afc8ee3ba029a89f99d39c79b1853fe9d39bea9f0afbec148"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "5989cb26b2e1efc6a42216a9f6b5ee495ce5ace2e5b352a9af489976b32d1ee2"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "672d207103e6b16ca098611b0f9efad6bc00afd47c03d6ef62186495ca677dc0"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6bd9e1788e15bfcf6a9082de42e30387e7b85d211ab21e57a939bb8cfaaf8d96"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7018d4af1cd272e847aa5917983ab5e83e4f6579f9dbfecd4a79c0ca80b144c2"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "73e77980c7207854f00fc4e71fb1626868d5740ab4012623d55c7a99ad122a72"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7a83aa6e4805df46fed18e989d3d16f86ef60cb50bbc8d9ce3a6be89165fbf6e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "9e227f3dbe6bde7491cf0a9965d00b88c6b1a4a95d11480ddf88bb96d397c19f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a5fcffb37e602b0b3c1638a97746b9b96125caa9bcf6fa41d337a9261de231ee"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "add96447a86d205ab616665d53b2950ee81083757f56e6ea833c8b2917646b46"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b8cd1f918b26fd7b1832ece557cc18f2d8747309ff8b3f0ef9d4250c5ad67a39"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c90d5b3d4e944e065a301d741b3c1d784f6bd1f503aa68b4967e32b2ba313d85"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "de8b364c423ef0a4bad9069657d617f9a5d2b2062457a89b1fa16ee199c399c1"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/markupsafe/"
+        }
+      ],
+      "name": "markupsafe",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "type": "library",
+      "version": "3.0.4"
+    },
+    {
+      "bom-ref": "requirements-L210",
+      "description": "requirements line 210: msal==1.39.0     --hash=sha256:2d2577886906cd7293850dffa2da29119966c213bfc6ec0cecf8bf7621e1ca77     --hash=sha256:6ab7de335e6d7f5717e2c7e1dbf86e4dda2f6acf3c56773b78dc53ebc6395b5f",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2d2577886906cd7293850dffa2da29119966c213bfc6ec0cecf8bf7621e1ca77"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6ab7de335e6d7f5717e2c7e1dbf86e4dda2f6acf3c56773b78dc53ebc6395b5f"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/msal/"
+        }
+      ],
+      "name": "msal",
+      "purl": "pkg:pypi/msal@1.39.0",
+      "type": "library",
+      "version": "1.39.0"
+    },
+    {
+      "bom-ref": "requirements-L216",
+      "description": "requirements line 216: msal-extensions==1.3.1     --hash=sha256:96d3de4d034504e969ac5e85bae8106c8373b5c6568e4c8fa7af2eca9dbe6bca     --hash=sha256:c5b0fd10f65ef62b5f1d62f4251d51cbcaf003fcedae8c91b040a488614be1a4",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "96d3de4d034504e969ac5e85bae8106c8373b5c6568e4c8fa7af2eca9dbe6bca"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c5b0fd10f65ef62b5f1d62f4251d51cbcaf003fcedae8c91b040a488614be1a4"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/msal-extensions/"
+        }
+      ],
+      "name": "msal-extensions",
+      "purl": "pkg:pypi/msal-extensions@1.3.1",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "bom-ref": "requirements-L220",
+      "description": "requirements line 220: msrest==0.7.1     --hash=sha256:21120a810e1233e5e6cc7fe40b474eeb4ec6f757a15d7cf86702c369f9567c32     --hash=sha256:6e7661f46f3afd88b75667b7187a92829924446c7ea1d169be8c4bb7eeb788b9",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "21120a810e1233e5e6cc7fe40b474eeb4ec6f757a15d7cf86702c369f9567c32"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6e7661f46f3afd88b75667b7187a92829924446c7ea1d169be8c4bb7eeb788b9"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/msrest/"
+        }
+      ],
+      "name": "msrest",
+      "purl": "pkg:pypi/msrest@0.7.1",
+      "type": "library",
+      "version": "0.7.1"
+    },
+    {
+      "bom-ref": "requirements-L224",
+      "description": "requirements line 224: mssql-python==1.16.0     --hash=sha256:214c91e5c19d2dc0c01f01d3ae0ad9b0394b138a8f45dcc703da0505cec34d98     --hash=sha256:22529e80dec460cb145980b5faf7531a8858dee623b4250c111b2e48c1fd75c9     --hash=sha256:306a6f8fe1b176d22e01f745c4748d2a30eeed1eaf5bb75bbcd4bba1811b1ca4     --hash=sha256:353f18425658779e2d713911d3e4bd9599b8735f94d7a5a5ef61224d8303d2a7     --hash=sha256:40d58f05e9bd65b3edccd126584a34b7d62358c31ae886421168c2957acd9c50     --hash=sha256:632d1e6b8d449922ee6bffcd64f747952715c7017c9b2119d7ae7d0a8d21c751     --hash=sha256:c87d854e55c2afecc2a01464f43b68173429652ab08bb6153fb356ddbb738abd",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "214c91e5c19d2dc0c01f01d3ae0ad9b0394b138a8f45dcc703da0505cec34d98"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "22529e80dec460cb145980b5faf7531a8858dee623b4250c111b2e48c1fd75c9"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "306a6f8fe1b176d22e01f745c4748d2a30eeed1eaf5bb75bbcd4bba1811b1ca4"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "353f18425658779e2d713911d3e4bd9599b8735f94d7a5a5ef61224d8303d2a7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "40d58f05e9bd65b3edccd126584a34b7d62358c31ae886421168c2957acd9c50"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "632d1e6b8d449922ee6bffcd64f747952715c7017c9b2119d7ae7d0a8d21c751"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c87d854e55c2afecc2a01464f43b68173429652ab08bb6153fb356ddbb738abd"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/mssql-python/"
+        }
+      ],
+      "name": "mssql-python",
+      "purl": "pkg:pypi/mssql-python@1.16.0",
+      "type": "library",
+      "version": "1.16.0"
+    },
+    {
+      "bom-ref": "requirements-L233",
+      "description": "requirements line 233: mssql-python-odbc==18.6.2.2     --hash=sha256:0509da0fb839ffbb23d2ad4efefb2aa82e60a1c8e101c2f8a39b51cc19a9da31     --hash=sha256:2fe1663f1d45dad8e92bd98d27297a9bda915d312fe7a2694b31cbe06f10aee4     --hash=sha256:4571228f62f97ffbf427b88f5bb85380dcc1bb6e086375daa52d83226e0f62c6     --hash=sha256:716d53a8d4c5089de24e3a673d6e96f57303ee02f2cddf65cd0782f8cd906861     --hash=sha256:dc7315c3269866213b60a51c7bf2f6358093503f8226ce3be8e45226d152a6e5     --hash=sha256:dd4926c85ae3eee4bf630758b9500581951acf3481f7a15d6d28ee529763fe99     --hash=sha256:f5ed985f6d9854345e3e65dbc38e0b574ff13d8e04e6a58492d37bb19e714553",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0509da0fb839ffbb23d2ad4efefb2aa82e60a1c8e101c2f8a39b51cc19a9da31"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2fe1663f1d45dad8e92bd98d27297a9bda915d312fe7a2694b31cbe06f10aee4"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4571228f62f97ffbf427b88f5bb85380dcc1bb6e086375daa52d83226e0f62c6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "716d53a8d4c5089de24e3a673d6e96f57303ee02f2cddf65cd0782f8cd906861"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dc7315c3269866213b60a51c7bf2f6358093503f8226ce3be8e45226d152a6e5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dd4926c85ae3eee4bf630758b9500581951acf3481f7a15d6d28ee529763fe99"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f5ed985f6d9854345e3e65dbc38e0b574ff13d8e04e6a58492d37bb19e714553"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/mssql-python-odbc/"
+        }
+      ],
+      "name": "mssql-python-odbc",
+      "purl": "pkg:pypi/mssql-python-odbc@18.6.2.2",
+      "type": "library",
+      "version": "18.6.2.2"
+    },
+    {
+      "bom-ref": "requirements-L242",
+      "description": "requirements line 242: mssql-python-rs==0.3.0     --hash=sha256:083e8f8c9f76edad075929ab6514fa07829aed3f39de04f2be5df170486c1a33     --hash=sha256:18964708ca26f283f0d819ef4ab0d6ddefd8f99c98429e5ac51a9fe3b156fc80     --hash=sha256:1e1d8096eb7c19ce7cb25c58ffbf3348f0bec01b9a7f3538aabf6add964fc306     --hash=sha256:2b054fdbafbc87341a3c5a37f6a8223d28433f68710507426bd20c8406719b58     --hash=sha256:57fb9802984f449be14315078942d93c3726d21f6e3148cf05497f959bb87f14     --hash=sha256:d04b8c1c4860129113664f1b695928cf84d7f9bb90c92739c1c12c6ec84a65d6     --hash=sha256:e8a73283799d57b28d26d41412d1576e574cfa84ba2c941ef58e69b884b08ab6     --hash=sha256:efede00ab7dce89c6336680f2bc54c6fe565761dd7093697e3ef9b0ac78040db     --hash=sha256:fffb09624143cdb128445ce25472037d5caddb7886420d5814fafd0a29c9d031",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "083e8f8c9f76edad075929ab6514fa07829aed3f39de04f2be5df170486c1a33"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "18964708ca26f283f0d819ef4ab0d6ddefd8f99c98429e5ac51a9fe3b156fc80"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1e1d8096eb7c19ce7cb25c58ffbf3348f0bec01b9a7f3538aabf6add964fc306"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2b054fdbafbc87341a3c5a37f6a8223d28433f68710507426bd20c8406719b58"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "57fb9802984f449be14315078942d93c3726d21f6e3148cf05497f959bb87f14"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d04b8c1c4860129113664f1b695928cf84d7f9bb90c92739c1c12c6ec84a65d6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e8a73283799d57b28d26d41412d1576e574cfa84ba2c941ef58e69b884b08ab6"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "efede00ab7dce89c6336680f2bc54c6fe565761dd7093697e3ef9b0ac78040db"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fffb09624143cdb128445ce25472037d5caddb7886420d5814fafd0a29c9d031"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/mssql-python-rs/"
+        }
+      ],
+      "name": "mssql-python-rs",
+      "purl": "pkg:pypi/mssql-python-rs@0.3.0",
+      "type": "library",
+      "version": "0.3.0"
+    },
+    {
+      "bom-ref": "requirements-L253",
+      "description": "requirements line 253: oauthlib==4.0.1     --hash=sha256:3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7     --hash=sha256:498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "3d73febdb6faa00f277c81fb04be7b7586fb96fc3b7f0b9c772dada69a25ede7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "498a298876e996301950a5b053d12c31628bb7b895db03666430c69ce182eb61"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/oauthlib/"
+        }
+      ],
+      "name": "oauthlib",
+      "purl": "pkg:pypi/oauthlib@4.0.1",
+      "type": "library",
+      "version": "4.0.1"
+    },
+    {
+      "bom-ref": "requirements-L257",
+      "description": "requirements line 257: opentelemetry-api==1.45.2     --hash=sha256:2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34     --hash=sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/opentelemetry-api/"
+        }
+      ],
+      "name": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
+      "type": "library",
+      "version": "1.45.2"
+    },
+    {
+      "bom-ref": "requirements-L265",
+      "description": "requirements line 265: opentelemetry-sdk==1.45.2     --hash=sha256:7eec4de13dd21ff3a1670dcb0e02079e692736f94d733dfdce5af461d884248d     --hash=sha256:ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7eec4de13dd21ff3a1670dcb0e02079e692736f94d733dfdce5af461d884248d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ff974ea70ee4f1d51e2ec152db37c2b626c7bf82bb3f7d86114fd8704e7199c6"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/opentelemetry-sdk/"
+        }
+      ],
+      "name": "opentelemetry-sdk",
+      "purl": "pkg:pypi/opentelemetry-sdk@1.45.2",
+      "type": "library",
+      "version": "1.45.2"
+    },
+    {
+      "bom-ref": "requirements-L271",
+      "description": "requirements line 271: opentelemetry-semantic-conventions==0.66b2     --hash=sha256:4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8     --hash=sha256:7da5f1a5dc4383eb66711d4d3d3e71824d9403ac1559fea021cc103c1a4c4976",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "4cbe61e5f9275d57ab31708446e7938ef4291ebbe6a7fca6f7a629c5acae87d8"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7da5f1a5dc4383eb66711d4d3d3e71824d9403ac1559fea021cc103c1a4c4976"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/opentelemetry-semantic-conventions/"
+        }
+      ],
+      "name": "opentelemetry-semantic-conventions",
+      "purl": "pkg:pypi/opentelemetry-semantic-conventions@0.66b2",
+      "type": "library",
+      "version": "0.66b2"
+    },
+    {
+      "bom-ref": "requirements-L275",
+      "description": "requirements line 275: psutil==7.2.2     --hash=sha256:0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372     --hash=sha256:076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9     --hash=sha256:1a571f2330c966c62aeda00dd24620425d4b0cc86881c89861fbc04549e5dc63     --hash=sha256:1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979     --hash=sha256:2edccc433cbfa046b980b0df0171cd25bcaeb3a68fe9022db0979e7aa74a826b     --hash=sha256:8c233660f575a5a89e6d4cb65d9f938126312bca76d8fe087b947b3a1aaac9ee     --hash=sha256:917e891983ca3c1887b4ef36447b1e0873e70c933afc831c6b6da078ba474312     --hash=sha256:ab486563df44c17f5173621c7b198955bd6b613fb87c71c161f827d3fb149a9b     --hash=sha256:ae0aefdd8796a7737eccea863f80f81e468a1e4cf14d926bd9b6f5f2d5f90ca9     --hash=sha256:b0726cecd84f9474419d67252add4ac0cd9811b04d61123054b9fb6f57df6e9e     --hash=sha256:b58fabe35e80b264a4e3bb23e6b96f9e45a3df7fb7eed419ac0e5947c61e47cc     --hash=sha256:e78c8603dcd9a04c7364f1a3e670cea95d51ee865e4efb3556a3a63adef958ea     --hash=sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988     --hash=sha256:ed0cace939114f62738d808fdcecd4c869222507e266e574799e9c0faa17d486     --hash=sha256:fd04ef36b4a6d599bbdb225dd1d3f51e00105f6d48a28f006da7f9822f2606d8",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1a571f2330c966c62aeda00dd24620425d4b0cc86881c89861fbc04549e5dc63"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "2edccc433cbfa046b980b0df0171cd25bcaeb3a68fe9022db0979e7aa74a826b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "8c233660f575a5a89e6d4cb65d9f938126312bca76d8fe087b947b3a1aaac9ee"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "917e891983ca3c1887b4ef36447b1e0873e70c933afc831c6b6da078ba474312"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ab486563df44c17f5173621c7b198955bd6b613fb87c71c161f827d3fb149a9b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ae0aefdd8796a7737eccea863f80f81e468a1e4cf14d926bd9b6f5f2d5f90ca9"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b0726cecd84f9474419d67252add4ac0cd9811b04d61123054b9fb6f57df6e9e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b58fabe35e80b264a4e3bb23e6b96f9e45a3df7fb7eed419ac0e5947c61e47cc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e78c8603dcd9a04c7364f1a3e670cea95d51ee865e4efb3556a3a63adef958ea"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ed0cace939114f62738d808fdcecd4c869222507e266e574799e9c0faa17d486"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "fd04ef36b4a6d599bbdb225dd1d3f51e00105f6d48a28f006da7f9822f2606d8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/psutil/"
+        }
+      ],
+      "name": "psutil",
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "type": "library",
+      "version": "7.2.2"
+    },
+    {
+      "bom-ref": "requirements-L292",
+      "description": "requirements line 292: pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'     --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e     --hash=sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pycparser/"
+        }
+      ],
+      "name": "pycparser",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "type": "library",
+      "version": "3.12"
+    },
+    {
+      "bom-ref": "requirements-L296",
+      "description": "requirements line 296: pydantic==2.14.4     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc     --hash=sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pydantic/"
+        }
+      ],
+      "name": "pydantic",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "type": "library",
+      "version": "2.14.4"
+    },
+    {
+      "bom-ref": "requirements-L300",
+      "description": "requirements line 300: pydantic-core==2.50.5     --hash=sha256:1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4     --hash=sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d     --hash=sha256:22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1     --hash=sha256:43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7     --hash=sha256:5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83     --hash=sha256:57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db     --hash=sha256:639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08     --hash=sha256:8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326     --hash=sha256:93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe     --hash=sha256:b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34     --hash=sha256:c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d     --hash=sha256:c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e     --hash=sha256:cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e     --hash=sha256:cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844     --hash=sha256:d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704     --hash=sha256:d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129     --hash=sha256:dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb     --hash=sha256:e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f     --hash=sha256:ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "1793ec63c8f247131aa4dfc8c4da645b9c5872cf26b53ce240f143f59ad116e4"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "22f5f0c37251611191a55e801a5150aa21f348fa10eac8eac9fa43c29937a7b1"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "43917f090dfda561575a72f75814f76a0680964b70d7b44c84e44d217bdeade7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "5027c263fbceb821cfb4b385d36d485e19efca1d9adcc4e5bec69c04ca3cdc83"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "57b79401d870c9df395799c596d81875b647ecf3030129d86659a54f6bfcc0db"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "8bbe282e79dc71b24ba7be284eacf27c8ddff8f26911e2030a0dd123c6aed326"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "93ee3b4f9c64fb1c39892413c4196d0a84790a7e0e5d72b463882c432c1ffafe"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b9348cfd798b8199d34da5258becf2fc8f5e4e7a3b51da30c34b81b996a07b34"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c415a8da7c89a3dd32d988a9117bf0a52371769b77b0943bcfd50b281ecefb8d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "c69eb2e09d2830949e6e8f395d4eb8c714ba083213ccff64932ded681fe69a4e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "cbec4aad328be58961c738b83fc2c7bd993242d2366f949d914e8c09266dee0e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "cbfde3ad127786f1dea1a6cd89a5eb824a16203f24743ad2b4e07506f43bc844"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d7826407ed74ff8e6cc6e6df7ffbf180e9b449ab1516f28eb5f6e2a489bc5129"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dac78f91e263c4c9a4d587b9d97b3b5b2561293b33247452cc3cfe5b500e8cfb"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e5d5d77a9446f44688a5ef420d92c9facac0865ef5565215db54be184ab7906f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "ea7429e3adb2f2fd81e2d6e8942e5c1cd760a6e6be5b7574d2ee5499b5e19e67"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pydantic-core/"
+        }
+      ],
+      "name": "pydantic-core",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "type": "library",
+      "version": "2.50.5"
+    },
+    {
+      "bom-ref": "requirements-L321",
+      "description": "requirements line 321: pyjwt==2.15.1     --hash=sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193     --hash=sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pyjwt/"
+        }
+      ],
+      "name": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "type": "library",
+      "version": "2.15.1"
+    },
+    {
+      "bom-ref": "requirements-L325",
+      "description": "requirements line 325: pyyaml==6.0.4     --hash=sha256:0a3a351f04dc124f9357512bdb80ac37cd1750cf1371da33e7cbb96d80ac865f     --hash=sha256:1631d566655f3af7d6c4a4485267830f6b680d3dc9704b659b3c3f4541b5a3fe     --hash=sha256:41b4669c3a8fd5750e594dff59d3e62d40e321fec467b50449603710ed0a68f3     --hash=sha256:4d1e8d6e345b4b4424a05a11e699e999e65a88f422f73636f8a0b354bf219ffa     --hash=sha256:50588147ab2c6a59b5f990a4905db80899a6c2bd197e046a6201f1e67587e794     --hash=sha256:61eef2f08e977b725f37a8d1663f5a222c6f09207ac0794030d5fca062e7c96e     --hash=sha256:9d4211f080920629a90c9e31c51e326fb70cfae38f18d4128b9913c23642bace     --hash=sha256:a56491babf0d976625807953bd192dd9de973fccb3270e77b1a795b152a26175     --hash=sha256:e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a     --hash=sha256:efe68ed09903cca9ab4117c2b9ea6ee8d369818808945bb5a7fa8009b5630b45     --hash=sha256:f617e4e5c619fef5284335b24e3af3a77ce08dc5c389ff4b25033bb2749032b7",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0a3a351f04dc124f9357512bdb80ac37cd1750cf1371da33e7cbb96d80ac865f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "1631d566655f3af7d6c4a4485267830f6b680d3dc9704b659b3c3f4541b5a3fe"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "41b4669c3a8fd5750e594dff59d3e62d40e321fec467b50449603710ed0a68f3"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4d1e8d6e345b4b4424a05a11e699e999e65a88f422f73636f8a0b354bf219ffa"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "50588147ab2c6a59b5f990a4905db80899a6c2bd197e046a6201f1e67587e794"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "61eef2f08e977b725f37a8d1663f5a222c6f09207ac0794030d5fca062e7c96e"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "9d4211f080920629a90c9e31c51e326fb70cfae38f18d4128b9913c23642bace"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a56491babf0d976625807953bd192dd9de973fccb3270e77b1a795b152a26175"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "efe68ed09903cca9ab4117c2b9ea6ee8d369818808945bb5a7fa8009b5630b45"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f617e4e5c619fef5284335b24e3af3a77ce08dc5c389ff4b25033bb2749032b7"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/pyyaml/"
+        }
+      ],
+      "name": "pyyaml",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "type": "library",
+      "version": "6.0.4"
+    },
+    {
+      "bom-ref": "requirements-L338",
+      "description": "requirements line 338: referencing==0.37.0     --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231     --hash=sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/referencing/"
+        }
+      ],
+      "name": "referencing",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "type": "library",
+      "version": "0.37.0"
+    },
+    {
+      "bom-ref": "requirements-L344",
+      "description": "requirements line 344: requests==2.34.2     --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0     --hash=sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/requests/"
+        }
+      ],
+      "name": "requests",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "type": "library",
+      "version": "2.34.2"
+    },
+    {
+      "bom-ref": "requirements-L352",
+      "description": "requirements line 352: requests-oauthlib==2.0.0     --hash=sha256:7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36     --hash=sha256:b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7dd8a5c40426b779b0868c404bdef9768deccf22749cde15852df527e6269b36"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/requests-oauthlib/"
+        }
+      ],
+      "name": "requests-oauthlib",
+      "purl": "pkg:pypi/requests-oauthlib@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
+      "bom-ref": "requirements-L356",
+      "description": "requirements line 356: rpds-py==2026.9.1     --hash=sha256:172e47169583f46ce118cbec68e6795d0da0f4606b488b6434f8276bca0a058c     --hash=sha256:3cd182d7291d29b92c521a0069d9c01ba6193628a9a105531d11b40a6d731a33     --hash=sha256:3e93b2cd69a9830be33e03945cd7cda940a0a8bfcfbff41d6144f0cb0d3d8bd9     --hash=sha256:457866b85daf5034296666168b84a69e0b2e89dc4f1af102b46f6448a60b9063     --hash=sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12     --hash=sha256:5943980471829f6de242a20b109de3111ba6b77e3af0ffc587028ac854b05e6c     --hash=sha256:76d3af9732d2dab69f28179b40ba2d87e2f1d5824b4a694780aa787d685e8f36     --hash=sha256:78326f4cb4427a56ba4996c0762b63be45f06b85f086526420d2b3a66e40f84d     --hash=sha256:7868b85224291c6cb6759f9b5adb9745f486d226f62b16a614dd5a2a5ab2b35b     --hash=sha256:926bdd3e3b5998ddf70cc64bc8cf57209571f9044542913afb673799fec77dd0     --hash=sha256:a36b70596407634ca82d4b989a3729074a008537a0522e4c8046a67c729103e9     --hash=sha256:a3a52a3ba86436ab3aef510fbe21512abc2ddd1993005dfe50514bd2284ef025     --hash=sha256:d151e148117294133bf8af7eeace085e7e87432db15ab6adf640330298a47f6f     --hash=sha256:d7841166b7fa64c9c56404617ae4341448847482d45933b13135d26c130519e5     --hash=sha256:e6ea1cda8d8c688278430e4268a42f5e5da3bdd74578dfadc0820c3f1766ce83     --hash=sha256:eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "172e47169583f46ce118cbec68e6795d0da0f4606b488b6434f8276bca0a058c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "3cd182d7291d29b92c521a0069d9c01ba6193628a9a105531d11b40a6d731a33"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "3e93b2cd69a9830be33e03945cd7cda940a0a8bfcfbff41d6144f0cb0d3d8bd9"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "457866b85daf5034296666168b84a69e0b2e89dc4f1af102b46f6448a60b9063"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "5943980471829f6de242a20b109de3111ba6b77e3af0ffc587028ac854b05e6c"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "76d3af9732d2dab69f28179b40ba2d87e2f1d5824b4a694780aa787d685e8f36"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "78326f4cb4427a56ba4996c0762b63be45f06b85f086526420d2b3a66e40f84d"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "7868b85224291c6cb6759f9b5adb9745f486d226f62b16a614dd5a2a5ab2b35b"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "926bdd3e3b5998ddf70cc64bc8cf57209571f9044542913afb673799fec77dd0"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a36b70596407634ca82d4b989a3729074a008537a0522e4c8046a67c729103e9"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "a3a52a3ba86436ab3aef510fbe21512abc2ddd1993005dfe50514bd2284ef025"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d151e148117294133bf8af7eeace085e7e87432db15ab6adf640330298a47f6f"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "d7841166b7fa64c9c56404617ae4341448847482d45933b13135d26c130519e5"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "e6ea1cda8d8c688278430e4268a42f5e5da3bdd74578dfadc0820c3f1766ce83"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "eba5d173f7d5708b22a93815017a4611873ed54db9f268077c0dd1ed99cfc858"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/rpds-py/"
+        }
+      ],
+      "name": "rpds-py",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "type": "library",
+      "version": "2026.9.1"
+    },
+    {
+      "bom-ref": "requirements-L376",
+      "description": "requirements line 376: typing-extensions==4.16.0     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/typing-extensions/"
+        }
+      ],
+      "name": "typing-extensions",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "bom-ref": "requirements-L390",
+      "description": "requirements line 390: typing-inspection==0.4.5     --hash=sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7     --hash=sha256:bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/typing-inspection/"
+        }
+      ],
+      "name": "typing-inspection",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "type": "library",
+      "version": "0.4.5"
+    },
+    {
+      "bom-ref": "requirements-L394",
+      "description": "requirements line 394: urllib3==2.8.0     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3     --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/urllib3/"
+        }
+      ],
+      "name": "urllib3",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "type": "library",
+      "version": "2.8.0"
+    },
+    {
+      "bom-ref": "requirements-L398",
+      "description": "requirements line 398: werkzeug==3.1.9     --hash=sha256:55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060     --hash=sha256:6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060"
+            },
+            {
+              "alg": "SHA-256",
+              "content": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
+            }
+          ],
+          "type": "distribution",
+          "url": "https://pypi.org/simple/werkzeug/"
+        }
+      ],
+      "name": "werkzeug",
+      "purl": "pkg:pypi/werkzeug@3.1.9",
+      "type": "library",
+      "version": "3.1.9"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "requirements-L10"
+    },
+    {
+      "ref": "requirements-L109"
+    },
+    {
+      "ref": "requirements-L154"
+    },
+    {
+      "ref": "requirements-L158"
+    },
+    {
+      "ref": "requirements-L16"
+    },
+    {
+      "ref": "requirements-L162"
+    },
+    {
+      "ref": "requirements-L166"
+    },
+    {
+      "ref": "requirements-L173"
+    },
+    {
+      "ref": "requirements-L179"
+    },
+    {
+      "ref": "requirements-L183"
+    },
+    {
+      "ref": "requirements-L187"
+    },
+    {
+      "ref": "requirements-L2"
+    },
+    {
+      "ref": "requirements-L210"
+    },
+    {
+      "ref": "requirements-L216"
+    },
+    {
+      "ref": "requirements-L220"
+    },
+    {
+      "ref": "requirements-L224"
+    },
+    {
+      "ref": "requirements-L233"
+    },
+    {
+      "ref": "requirements-L24"
+    },
+    {
+      "ref": "requirements-L242"
+    },
+    {
+      "ref": "requirements-L253"
+    },
+    {
+      "ref": "requirements-L257"
+    },
+    {
+      "ref": "requirements-L265"
+    },
+    {
+      "ref": "requirements-L271"
+    },
+    {
+      "ref": "requirements-L275"
+    },
+    {
+      "ref": "requirements-L28"
+    },
+    {
+      "ref": "requirements-L292"
+    },
+    {
+      "ref": "requirements-L296"
+    },
+    {
+      "ref": "requirements-L300"
+    },
+    {
+      "ref": "requirements-L321"
+    },
+    {
+      "ref": "requirements-L325"
+    },
+    {
+      "ref": "requirements-L338"
+    },
+    {
+      "ref": "requirements-L344"
+    },
+    {
+      "ref": "requirements-L35"
+    },
+    {
+      "ref": "requirements-L352"
+    },
+    {
+      "ref": "requirements-L356"
+    },
+    {
+      "ref": "requirements-L376"
+    },
+    {
+      "ref": "requirements-L39"
+    },
+    {
+      "ref": "requirements-L390"
+    },
+    {
+      "ref": "requirements-L394"
+    },
+    {
+      "ref": "requirements-L398"
+    },
+    {
+      "ref": "requirements-L43"
+    },
+    {
+      "ref": "requirements-L51"
+    },
+    {
+      "ref": "requirements-L6"
+    },
+    {
+      "ref": "requirements-L68"
+    }
+  ],
+  "metadata": {
+    "properties": [
+      {
+        "name": "cdx:reproducible",
+        "value": "true"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "description": "CycloneDX Software Bill of Materials (SBOM) generator for Python projects and environments",
+          "externalReferences": [
+            {
+              "type": "build-system",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/actions"
+            },
+            {
+              "type": "distribution",
+              "url": "https://pypi.org/project/cyclonedx-bom/"
+            },
+            {
+              "type": "documentation",
+              "url": "https://cyclonedx-bom-tool.readthedocs.io/"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/issues"
+            },
+            {
+              "type": "license",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/blob/main/LICENSE"
+            },
+            {
+              "type": "release-notes",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/blob/main/CHANGELOG.md"
+            },
+            {
+              "type": "vcs",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/"
+            },
+            {
+              "type": "website",
+              "url": "https://github.com/CycloneDX/cyclonedx-python/#readme"
+            }
+          ],
+          "group": "CycloneDX",
+          "licenses": [
+            {
+              "license": {
+                "acknowledgement": "declared",
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "name": "cyclonedx-py",
+          "type": "application",
+          "version": "9.0.0"
+        },
+        {
+          "description": "Python library for CycloneDX",
+          "externalReferences": [
+            {
+              "type": "build-system",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib/actions"
+            },
+            {
+              "type": "distribution",
+              "url": "https://pypi.org/project/cyclonedx-python-lib/"
+            },
+            {
+              "type": "documentation",
+              "url": "https://cyclonedx-python-library.readthedocs.io/"
+            },
+            {
+              "type": "issue-tracker",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib/issues"
+            },
+            {
+              "type": "license",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib/blob/main/LICENSE"
+            },
+            {
+              "type": "release-notes",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib/blob/main/CHANGELOG.md"
+            },
+            {
+              "type": "vcs",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib"
+            },
+            {
+              "type": "website",
+              "url": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme"
+            }
+          ],
+          "group": "CycloneDX",
+          "licenses": [
+            {
+              "license": {
+                "acknowledgement": "declared",
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "name": "cyclonedx-python-lib",
+          "type": "library",
+          "version": "11.13.0"
+        }
+      ]
+    }
+  },
+  "version": 1,
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6"
+}

@@ -1,0 +1,104 @@
+{
+  "_note": "PROPOSAL. Finance and the desk agree cohort, source, denominator and base period before kickoff. Baselines stay OPEN until measured. Cash effects, working-capital timing and capacity are reported separately.",
+  "measures": [
+    {
+      "id": "K01",
+      "measure": "Time to a named owner",
+      "definition": "Minutes from a work item's arrival to a named person accepting it",
+      "source": "Queue log",
+      "denominator": "Critical items in the cohort",
+      "class": "Operations",
+      "direction": "Down"
+    },
+    {
+      "id": "K02",
+      "measure": "Time to handover acceptance",
+      "definition": "Business minutes from send to accepted checklist",
+      "source": "Handover log",
+      "denominator": "Handovers on the pilot lane",
+      "class": "Operations",
+      "direction": "Down"
+    },
+    {
+      "id": "K03",
+      "measure": "First-pass handover acceptance",
+      "definition": "Share accepted without a returned checklist item",
+      "source": "Handover log",
+      "denominator": "Handovers on the pilot lane",
+      "class": "Operations",
+      "direction": "Up"
+    },
+    {
+      "id": "K04",
+      "measure": "Unowned critical items past the window",
+      "definition": "Count of critical items without an owner after the window",
+      "source": "Queue log",
+      "denominator": "Absolute count",
+      "class": "Control",
+      "direction": "Zero"
+    },
+    {
+      "id": "K05",
+      "measure": "Customer update compliance",
+      "definition": "Updates sent by the next-update time and matching the last verified fact",
+      "source": "Notice log",
+      "denominator": "Promised updates",
+      "class": "Operations",
+      "direction": "Up"
+    },
+    {
+      "id": "K06",
+      "measure": "False customer milestones",
+      "definition": "Customer-visible milestones later reversed",
+      "source": "Milestone audit",
+      "denominator": "Absolute count",
+      "class": "Control",
+      "direction": "Zero"
+    },
+    {
+      "id": "K07",
+      "measure": "Billing-ready first pass",
+      "definition": "Invoice events released without return to Operations",
+      "source": "Billing audit",
+      "denominator": "Invoice events in the cohort",
+      "class": "Finance",
+      "direction": "Up or hold"
+    },
+    {
+      "id": "K08",
+      "measure": "Returns and rebills",
+      "definition": "Count and value of credit notes and rebills",
+      "source": "Finance ledger",
+      "denominator": "Invoices in the cohort",
+      "class": "Cash, Finance-verified",
+      "direction": "Down"
+    },
+    {
+      "id": "K09",
+      "measure": "Scope-error margin variance",
+      "definition": "Quote-to-actual variance caused by scope or version error, as Finance defines it",
+      "source": "Job costing",
+      "denominator": "Jobs in the cohort",
+      "class": "Margin, Finance-verified",
+      "direction": "Down"
+    },
+    {
+      "id": "K10",
+      "measure": "Avoidable demurrage and detention",
+      "definition": "Charges a pilot control could have prevented, counted by cause",
+      "source": "Supplier invoices and job notes",
+      "denominator": "Absolute value",
+      "class": "Cash, Finance-verified",
+      "direction": "Down"
+    },
+    {
+      "id": "K11",
+      "measure": "Automation volume",
+      "definition": "Share of steps done by a rule rather than a person",
+      "source": "Workflow logs",
+      "denominator": "All steps",
+      "class": "Diagnostic only",
+      "direction": "Context, not a target"
+    }
+  ]
+}

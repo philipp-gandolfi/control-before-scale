@@ -1,0 +1,25 @@
+# R5 Analysis-ready data out: properties of the extract contract.
+# Source: "From Case Study to Co-Author", chapter 03 and Annex A; Every Number Has a Home, beta (Nov. 2026).
+# Kinward Freight's present bridge keeps its own column contract and import checks (IMP-001 to IMP-014)
+# beside CargoWise. Kinward Freight can share that column list in the working session as a reference
+# for the fields in scope.
+status: PROPOSAL
+requirement: R5
+tests: tests/features/R5-analysis-extract.feature
+
+contract_properties:
+  delivery: on a schedule or on a change watermark
+  increment: new and changed records since the consumer's watermark
+  completeness: the union of increments reconciles to a full snapshot at the same watermark
+  schema_version: on every delivery; a breaking change is a new major version
+  field_lineage: every field names its CargoWise source field and its data type
+  consumers: registered by name; an unregistered destination cannot pull
+  default_exclusions: [document bodies, free-text customer messages]
+  authority: the job in CargoWise; the extract never becomes a writable store
+
+reconciliation:
+  sample: an agreed sample of jobs, drawn per release of the extract
+  rule: every sampled record matches the job on screen for the fields in scope, or the difference is explained
+  reported_by: M-R5-01
+
+measures: [M-R5-01, M-R5-02]

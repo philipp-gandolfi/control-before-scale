@@ -1,0 +1,288 @@
+{
+  "_note": "MODEL roster for the pilot desk and the lane. A mandate is a written assignment with scope, powers, a deputy, a review date and an escalation route. Limits are MODEL values; the local annex sets the real ones. Deputies act under their own mandate and limit, never under the primary's.",
+  "as_of": "2027-01-04",
+  "mandates": [
+    {
+      "id": "M-01",
+      "kind": "ACCOUNT_OWNER",
+      "scope": "customer:CUS-NLC",
+      "holder": "HOU-AM",
+      "deputy": "HOU-CDO",
+      "limit_usd": 2500,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-02",
+      "kind": "COMMERCIAL_DUTY_OWNER",
+      "scope": "spot:HOU",
+      "holder": "HOU-CDO",
+      "deputy": "HOU-PAP",
+      "limit_usd": 15000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-03",
+      "kind": "QUOTE_AUTHOR",
+      "scope": "region:HOU",
+      "holder": "HOU-PRC",
+      "deputy": "HOU-PRC2",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": false
+    },
+    {
+      "id": "M-04",
+      "kind": "PRICING_APPROVER",
+      "scope": "region:HOU",
+      "holder": "HOU-PAP",
+      "deputy": "HOU-CDO",
+      "limit_usd": 25000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-05",
+      "kind": "ORDER_INTAKE",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-INT",
+      "deputy": "HOU-DUTY",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-06",
+      "kind": "ORDER_ACCEPTANCE",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-DESK",
+      "deputy": "HOU-DUTY",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-07",
+      "kind": "DESK_LEAD",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-DESK",
+      "deputy": "HOU-DUTY",
+      "limit_usd": 1000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-08",
+      "kind": "DUTY_LEAD",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-DUTY",
+      "deputy": "HOU-DESK",
+      "limit_usd": 1000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-09",
+      "kind": "SHIPMENT_OWNER",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-OIS-A",
+      "deputy": "HOU-OIS-JD",
+      "limit_usd": 250,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-10",
+      "kind": "SHIPMENT_OWNER",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-OIS-JD",
+      "deputy": "HOU-OIS-A",
+      "limit_usd": 250,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-11",
+      "kind": "SHIPMENT_OWNER",
+      "scope": "desk:HOU-01",
+      "holder": "HOU-DUTY",
+      "deputy": "HOU-OIS-JD",
+      "limit_usd": 1000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-12",
+      "kind": "TRADE_RELEASE",
+      "scope": "entries:HOU",
+      "holder": "HOU-CUS",
+      "deputy": "EXT-BRK",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 7 a.m. to 6 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-13",
+      "kind": "BILLING_PREPARER",
+      "scope": "branch:HOU",
+      "holder": "HOU-BIL",
+      "deputy": "HOU-FAP2",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": false
+    },
+    {
+      "id": "M-14",
+      "kind": "FINANCE_RELEASE",
+      "scope": "branch:HOU",
+      "holder": "HOU-FAP",
+      "deputy": "HOU-FAP2",
+      "limit_usd": 500,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-15",
+      "kind": "BRANCH_OPERATIONS",
+      "scope": "branch:HOU",
+      "holder": "HOU-BOM",
+      "deputy": "HOU-DESK",
+      "limit_usd": 5000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-16",
+      "kind": "SHIPMENT_OWNER",
+      "scope": "desk:ORG-01",
+      "holder": "ORG-OES",
+      "deputy": "ORG-OES-D",
+      "limit_usd": 250,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CET",
+      "critical": true
+    },
+    {
+      "id": "M-17",
+      "kind": "SHIPMENT_OWNER",
+      "scope": "desk:ORG-01",
+      "holder": "ORG-OES-D",
+      "deputy": "ORG-OES",
+      "limit_usd": 250,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CET",
+      "critical": true
+    },
+    {
+      "id": "M-18",
+      "kind": "DUTY_LEAD",
+      "scope": "desk:ORG-01",
+      "holder": "ORG-DUTY",
+      "deputy": "ORG-OES-D",
+      "limit_usd": 1000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CET",
+      "critical": true
+    },
+    {
+      "id": "M-19",
+      "kind": "INLAND_EVIDENCE",
+      "scope": "desk:ORG-01",
+      "holder": "ORG-INL",
+      "deputy": "ORG-OES-D",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CET",
+      "critical": false
+    },
+    {
+      "id": "M-20",
+      "kind": "PROCESS_OWNER",
+      "scope": "network:ocean",
+      "holder": "HOU-PROC",
+      "deputy": "HOU-DESK",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Not in the live decision path",
+      "critical": false
+    },
+    {
+      "id": "M-21",
+      "kind": "FINANCE_RELEASE",
+      "scope": "branch:HOU",
+      "holder": "HOU-FAP2",
+      "deputy": "HOU-FAP",
+      "limit_usd": 2500,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-22",
+      "kind": "PRICING_APPROVER",
+      "scope": "region:HOU",
+      "holder": "HOU-CDO",
+      "deputy": "HOU-PAP",
+      "limit_usd": 15000,
+      "review": "2027-06-30",
+      "window": "Mon-Fri 8 a.m. to 5 p.m. CST",
+      "critical": true
+    },
+    {
+      "id": "M-23",
+      "kind": "TRADE_RELEASE",
+      "scope": "entries:HOU",
+      "holder": "EXT-BRK",
+      "deputy": "HOU-CUS",
+      "limit_usd": null,
+      "review": "2027-06-30",
+      "window": "Broker hours, Mon-Fri 7 a.m. to 7 p.m. CST",
+      "critical": true
+    }
+  ],
+  "incompatible": [
+    {
+      "a": "QUOTE_AUTHOR",
+      "b": "PRICING_APPROVER",
+      "same": "quote",
+      "why": "No one approves the exception on a quote they wrote."
+    },
+    {
+      "a": "SHIPMENT_OWNER",
+      "b": "FINANCE_RELEASE",
+      "same": "shipment",
+      "why": "The operator of the file does not release its invoice."
+    },
+    {
+      "a": "SHIPMENT_OWNER",
+      "b": "TRADE_RELEASE",
+      "same": "shipment",
+      "why": "A regulated release stays with the authorized route, not the colleague who knows the broker."
+    }
+  ],
+  "lane": {
+    "id": "LANE-EU-HOU-FCL",
+    "name": "Europe to Houston FCL, pilot lane",
+    "sending_desk": "ORG-01",
+    "receiving_desk": "HOU-01",
+    "receiving_duty_lead_mandate": "M-08",
+    "fallback": null,
+    "label": "MODEL"
+  }
+}

@@ -1,0 +1,68 @@
+# Open proposals from the adversarial review of the touchless measure.
+# Source: measurement/red-team-findings.csv (22 findings). Each proposal closes one or
+# more open findings. P-03, P-09 and P-10 are decided; the others go to the first working session.
+status: PROPOSAL
+proposals:
+  - id: P-01
+    findings: [RT-04]
+    requirement: R6
+    proposal: CargoWise stamps occurred_at from its own clock. The measurement charter fixes the tolerated skew between occurred_at and the audit time; a step outside it is unknown for that publication.
+    changes_the_kit: no
+    decides: WiseTech, with Kinward Freight
+  - id: P-02
+    findings: [RT-06, RT-14]
+    requirement: R6
+    proposal: The cohort date and the product class of a job are fixed at first acceptance. Later changes are append-only facts and restate both affected weeks and scopes.
+    changes_the_kit: no; check_register already shows a class or company that differs from the register
+    decides: WiseTech, with Kinward Freight
+  - id: P-03
+    status: decided: adopted on Nov. 27, 2026; in force from cw1kit 0.2.0
+    findings: [RT-07, RT-08]
+    requirement: R6
+    proposal: A correction never raises the touchless count of a week. A step that would become touchless only through a correction is counted as before the correction and reported as a correction upgrade beside the rate.
+    changes_the_kit: yes; golden case C14 would count as manual (MODEL-A all_standard 80 of 87 touchless becomes 79 of 87)
+    decides: Kinward Freight, then WiseTech
+  - id: P-04
+    findings: [RT-09]
+    requirement: R3
+    proposal: A week closes at the charter cutoff. Later facts produce a labeled restatement and never replace the closed figure silently.
+    changes_the_kit: no
+    decides: measurement charter
+  - id: P-05
+    findings: [RT-10, RT-11]
+    requirement: R6
+    proposal: CargoWise derives actor_type from the authenticated context. An interactive session is human, a registered service credential is system, and a registered agent grant with a named owner is agent. A payload cannot declare its own actor type, and an agent without an owner never counts as touchless.
+    changes_the_kit: no; an optional roster check can follow once the grant list exists
+    decides: WiseTech, with Kinward Freight
+  - id: P-06
+    findings: [RT-16]
+    requirement: R6
+    proposal: Every published number carries the size of its cohort register. Without the register, the week is not received.
+    changes_the_kit: no; the kit already measures over the register, not over the event file
+    decides: WiseTech, with Kinward Freight
+  - id: P-07
+    findings: [RT-18]
+    requirement: R8
+    proposal: Contract 0.2.0 adds an optional releases_event_id, so that an automated release of a blocking hold can count as touchless when it cites the hold it releases. Until then a bare completion never releases a hold.
+    changes_the_kit: yes, with contract 0.2.0
+    decides: WiseTech
+  - id: P-08
+    findings: [RT-22]
+    requirement: R3
+    proposal: A figure for general_cargo or other is never shown without all_standard, the evidence coverage and the open exceptions of the same company and week beside it.
+    changes_the_kit: no
+    decides: measurement charter
+  - id: P-09
+    status: decided: adopted on Nov. 27, 2026; in force from cw1kit 0.2.0
+    findings: []
+    requirement: R7
+    proposal: For this contract a change that breaks forward compatibility is a major version, because subscribers validate with additionalProperties false. Today compat rates it minor and reports full compatibility as breaking.
+    changes_the_kit: yes; one condition in compat.required_bump
+    decides: WiseTech, with Kinward Freight
+  - id: P-10
+    status: decided: A-07 confirmed on Nov. 27, 2026
+    findings: [RT-21]
+    requirement: R6
+    proposal: Confirm assumption A-07 (any human event on an applicable step, evidence included, makes the step manual) or narrow it to completions and overrides.
+    changes_the_kit: only if narrowed
+    decides: Kinward Freight

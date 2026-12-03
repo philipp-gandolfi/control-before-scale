@@ -1,0 +1,760 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/template.v1.json",
+  "title": "template.v1",
+  "description": "A default inbox per role (ENT24, ADR-011). One folder per client; identity in an extended property; area 99 unmanaged.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "template",
+    "version",
+    "branch",
+    "calendar",
+    "mailbox_scope",
+    "areas",
+    "client_folder",
+    "client_tier",
+    "routing",
+    "categories",
+    "waiting",
+    "quotes",
+    "archive"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "template.v1"
+    },
+    "template": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}-[0-9]{2}$"
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_zone",
+        "business_days",
+        "opens",
+        "closes"
+      ],
+      "properties": {
+        "time_zone": {
+          "type": "string",
+          "pattern": "^[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}$"
+        },
+        "business_days": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ]
+          }
+        },
+        "opens": {
+          "type": "string",
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "closes": {
+          "type": "string",
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+        }
+      }
+    },
+    "mailbox_scope": {
+      "const": "registered_shared_mailbox",
+      "description": "pilot: team mailboxes only; personal mailboxes need a new version"
+    },
+    "areas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[1-9][0-9] [A-Za-z][A-Za-z ]{1,60}$"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[1-9][0-9] [A-Za-z][A-Za-z ]{1,60}$"
+                },
+                "purpose": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{1,32}$",
+                  "description": "the child's identity in its folder key; a new meaning needs a new purpose"
+                }
+              }
+            }
+          },
+          "managed": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "code": {
+                  "const": "99"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "managed": {
+                  "const": false
+                }
+              },
+              "required": [
+                "managed"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "client_folder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "identity",
+        "name_max_length",
+        "source",
+        "children"
+      ],
+      "properties": {
+        "name": {
+          "const": "{tier}{rank} {org_code} {org_name}"
+        },
+        "identity": {
+          "const": "extended_property",
+          "description": "the folder's action key; never its name"
+        },
+        "name_max_length": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 128
+        },
+        "source": {
+          "enum": [
+            "cargowise.client_assignment",
+            "manual_list"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "purpose"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[1-9] [A-Za-z][A-Za-z ]{1,40}$"
+              },
+              "purpose": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{1,32}$",
+                "description": "the child's identity in its folder key; a new meaning needs a new purpose"
+              }
+            }
+          }
+        }
+      }
+    },
+    "client_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tiers",
+        "basis",
+        "measure",
+        "window_months",
+        "thresholds",
+        "recompute",
+        "override"
+      ],
+      "properties": {
+        "tiers": {
+          "const": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        "basis": {
+          "const": "pareto_cumulative_share",
+          "description": "a client's tier follows the share of volume held by all larger clients (ENT26)"
+        },
+        "measure": {
+          "enum": [
+            "jobs",
+            "teu",
+            "gross_profit"
+          ],
+          "description": "W21 settles the measure"
+        },
+        "window_months": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 24
+        },
+        "thresholds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          }
+        },
+        "recompute": {
+          "const": "quarterly"
+        },
+        "override": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "by",
+            "reason_required",
+            "until"
+          ],
+          "properties": {
+            "by": {
+              "const": "desk_lead"
+            },
+            "reason_required": {
+              "const": true
+            },
+            "until": {
+              "const": "lifted_by_desk_lead"
+            }
+          }
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "status_inquiry",
+          "document_received",
+          "document_requested",
+          "change_request",
+          "approval_or_release",
+          "exception_delay",
+          "exception_damage",
+          "exception_customs_hold",
+          "exception_demurrage_detention",
+          "supplier_invoice",
+          "payment_or_remittance",
+          "bank_detail_change",
+          "quote_or_rate_request",
+          "booking_or_order",
+          "carrier_notice",
+          "noise_auto_reply",
+          "noise_ndr",
+          "noise_newsletter",
+          "noise_spam_phish",
+          "unclear"
+        ]
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "string",
+            "maxLength": 96,
+            "not": {
+              "pattern": "^99"
+            }
+          },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 96,
+              "not": {
+                "pattern": "^99"
+              }
+            },
+            "propertyNames": {
+              "pattern": "^[a-z_]{2,32}$"
+            }
+          }
+        ]
+      },
+      "required": [
+        "bank_detail_change",
+        "approval_or_release",
+        "noise_spam_phish",
+        "unclear"
+      ],
+      "properties": {
+        "bank_detail_change": {
+          "const": "inbox_and_review"
+        },
+        "approval_or_release": {
+          "const": "inbox_and_review"
+        },
+        "noise_spam_phish": {
+          "const": "inbox_and_review"
+        },
+        "unclear": {
+          "const": "inbox_and_review"
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name",
+          "color"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "W1",
+              "W2",
+              "W4",
+              "TW",
+              "OD",
+              "HR"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 255
+          },
+          "color": {
+            "enum": [
+              "none",
+              "preset0",
+              "preset1",
+              "preset2",
+              "preset3",
+              "preset4",
+              "preset5",
+              "preset6",
+              "preset7",
+              "preset8",
+              "preset9",
+              "preset10",
+              "preset11",
+              "preset12",
+              "preset13",
+              "preset14",
+              "preset15",
+              "preset16",
+              "preset17",
+              "preset18",
+              "preset19",
+              "preset20",
+              "preset21",
+              "preset22",
+              "preset23",
+              "preset24"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "W1"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "W2"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "W4"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "TW"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "OD"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "properties": {
+              "code": {
+                "const": "HR"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "waiting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "we_wait",
+        "tier_shift",
+        "they_wait",
+        "escalate_after",
+        "not_yet_max_resets"
+      ],
+      "properties": {
+        "we_wait": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "W1",
+            "W2",
+            "W4"
+          ],
+          "properties": {
+            "W1": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "business_days",
+                "when"
+              ],
+              "properties": {
+                "business_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "when": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,48}$"
+                  }
+                }
+              }
+            },
+            "W2": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "business_days",
+                "when"
+              ],
+              "properties": {
+                "business_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "when": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,48}$"
+                  }
+                }
+              }
+            },
+            "W4": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "business_days",
+                "when"
+              ],
+              "properties": {
+                "business_days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "when": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]{3,48}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tier_shift": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 0
+          }
+        },
+        "they_wait": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "required": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "additionalProperties": {
+            "enum": [
+              "same_business_day",
+              "next_business_day",
+              "two_business_days"
+            ]
+          }
+        },
+        "escalate_after": {
+          "type": "string",
+          "pattern": "^[1-9]x_deadline$"
+        },
+        "not_yet_max_resets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      }
+    },
+    "quotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validity_source",
+        "on_missing_validity",
+        "reminders_days",
+        "reminder_before_end_business_days",
+        "reminders_to",
+        "on_expiry",
+        "accept_requires",
+        "reject_reasons",
+        "legal_hold_flag"
+      ],
+      "properties": {
+        "validity_source": {
+          "const": "quote_date",
+          "description": "every quote carries its validity date; there is no default (ENT27)"
+        },
+        "on_missing_validity": {
+          "const": "review",
+          "description": "a quote without a readable date goes to the review list (quote_validity_missing)"
+        },
+        "reminders_days": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 6,
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 364
+          }
+        },
+        "reminder_before_end_business_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "ENT28: one more reminder to the owner this many business days before the validity date, in the branch calendar; only one if it falls on a reminder day, none if not after the sending day"
+        },
+        "reminders_to": {
+          "const": "owner"
+        },
+        "on_expiry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "move_to",
+            "reversible"
+          ],
+          "properties": {
+            "move_to": {
+              "type": "string",
+              "maxLength": 96
+            },
+            "reversible": {
+              "const": true
+            }
+          }
+        },
+        "accept_requires": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "person_marked",
+              "cargowise_quote_status"
+            ]
+          }
+        },
+        "reject_reasons": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{3,16}$"
+          }
+        },
+        "legal_hold_flag": {
+          "const": true
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "online_archive",
+        "method",
+        "move_to_archive_after_days",
+        "pst",
+        "retention"
+      ],
+      "properties": {
+        "online_archive": {
+          "const": "required"
+        },
+        "method": {
+          "const": "exchange_retention_tags",
+          "description": "Purview keeps and deletes; MRM tags move"
+        },
+        "move_to_archive_after_days": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "until_edocs",
+            "after_edocs"
+          ],
+          "properties": {
+            "until_edocs": {
+              "type": "integer",
+              "minimum": 730
+            },
+            "after_edocs": {
+              "type": "integer",
+              "minimum": 30
+            }
+          }
+        },
+        "exceptions": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "personal_tag_user_choice",
+              "personal_1_year_move",
+              "personal_5_year_move",
+              "personal_never_move"
+            ]
+          }
+        },
+        "pst": {
+          "const": "not_allowed"
+        },
+        "retention": {
+          "const": "set_by_compliance"
+        }
+      }
+    }
+  }
+}

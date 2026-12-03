@@ -1,0 +1,1613 @@
+{
+  "202608": {
+    "kpi": {
+      "KPI01": 143,
+      "KPI02": 680965.89,
+      "KPI03": 105875.17,
+      "KPI04": 0.15547793443809638,
+      "KPI05": 148,
+      "KPI06": 41156,
+      "KPI07": 0.8823529411764706,
+      "KPI07_num": 45,
+      "KPI07_den": 51,
+      "KPI07_cohort": 154,
+      "KPI07_coverage": 0.33116883116883117,
+      "KPI08": 1120390.44,
+      "KPI09": 0.050862652844485184,
+      "KPI09_num": 56986.03,
+      "KPI09_den": 1120390.44,
+      "KPI10": 0.6961642674936332,
+      "KPI10_groups": 28,
+      "KPI11": 47844.04,
+      "KPI12": 0.12650602409638553,
+      "KPI12_num": 21,
+      "KPI12_den": 166
+    },
+    "detail": {
+      "branches": [
+        {
+          "BranchCode": "ATL",
+          "Revenue": 87378.15,
+          "GP": 13952.92,
+          "Margin": 0.1597,
+          "Departed": 13,
+          "ArrivalByFirstETA": 1.0,
+          "LateClose": 0.5,
+          "Unbilled": 7323.05
+        },
+        {
+          "BranchCode": "CHI",
+          "Revenue": 145604.45,
+          "GP": 26547.78,
+          "Margin": 0.1823,
+          "Departed": 30,
+          "ArrivalByFirstETA": 0.9444,
+          "LateClose": 0.0,
+          "Unbilled": 1027.04
+        },
+        {
+          "BranchCode": "HOU",
+          "Revenue": 244858.01,
+          "GP": 39495.68,
+          "Margin": 0.1613,
+          "Departed": 65,
+          "ArrivalByFirstETA": 0.9231,
+          "LateClose": 0.0548,
+          "Unbilled": 9523.94
+        },
+        {
+          "BranchCode": "LAX",
+          "Revenue": 203125.28,
+          "GP": 25878.79,
+          "Margin": 0.1274,
+          "Departed": 35,
+          "ArrivalByFirstETA": 0.7143,
+          "LateClose": 0.1176,
+          "Unbilled": 29970.01
+        }
+      ],
+      "lanes": [
+        {
+          "TradeLane": "Asia - US, air",
+          "Mode": "AIR",
+          "Revenue": 125297.9,
+          "GP": 22401.47,
+          "Margin": 0.1788,
+          "Measured": 17.0,
+          "Met": 15.0,
+          "ArrivalByFirstETA": 0.8824
+        },
+        {
+          "TradeLane": "Asia - US West Coast, ocean",
+          "Mode": "SEA",
+          "Revenue": 170003.14,
+          "GP": 20336.32,
+          "Margin": 0.1196,
+          "Measured": 9.0,
+          "Met": 6.0,
+          "ArrivalByFirstETA": 0.6667
+        },
+        {
+          "TradeLane": "Asia - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 104916.44,
+          "GP": 16854.35,
+          "Margin": 0.1606,
+          "Measured": 0.0,
+          "Met": 0.0,
+          "ArrivalByFirstETA": NaN
+        },
+        {
+          "TradeLane": "North Europe - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 83550.19,
+          "GP": 13833.1,
+          "Margin": 0.1656,
+          "Measured": 2.0,
+          "Met": 1.0,
+          "ArrivalByFirstETA": 0.5
+        },
+        {
+          "TradeLane": "Europe - US, air",
+          "Mode": "AIR",
+          "Revenue": 73393.15,
+          "GP": 13137.82,
+          "Margin": 0.179,
+          "Measured": 9.0,
+          "Met": 9.0,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "Mediterranean - US Southeast, ocean",
+          "Mode": "SEA",
+          "Revenue": 59267.43,
+          "GP": 8750.46,
+          "Margin": 0.1476,
+          "Measured": 2.0,
+          "Met": 2.0,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US - Mexico, air",
+          "Mode": "AIR",
+          "Revenue": 26936.55,
+          "GP": 4177.31,
+          "Margin": 0.1551,
+          "Measured": 4.0,
+          "Met": 4.0,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US - Mexico, road",
+          "Mode": "ROAD",
+          "Revenue": 19351.2,
+          "GP": 2918.26,
+          "Margin": 0.1508,
+          "Measured": 6.0,
+          "Met": 6.0,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "North Europe - US Midwest, ocean",
+          "Mode": "SEA",
+          "Revenue": 8146.26,
+          "GP": 1753.42,
+          "Margin": 0.2152,
+          "Measured": 1.0,
+          "Met": 1.0,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US Gulf - South America, ocean",
+          "Mode": "SEA",
+          "Revenue": 10103.63,
+          "GP": 1712.66,
+          "Margin": 0.1695,
+          "Measured": 1.0,
+          "Met": 1.0,
+          "ArrivalByFirstETA": 1.0
+        }
+      ],
+      "customers": [
+        {
+          "CustomerCode": "C001",
+          "Revenue": 117659.74,
+          "GP": 19562.18,
+          "Margin": 0.1663,
+          "OpenAR": 209611.4,
+          "Over30": 11130.72,
+          "PositiveAR": 209611.4,
+          "Over30Share": 0.0531
+        },
+        {
+          "CustomerCode": "C002",
+          "Revenue": 92258.1,
+          "GP": 14783.21,
+          "Margin": 0.1602,
+          "OpenAR": 160864.42,
+          "Over30": 5440.07,
+          "PositiveAR": 160864.42,
+          "Over30Share": 0.0338
+        },
+        {
+          "CustomerCode": "C004",
+          "Revenue": 62539.52,
+          "GP": 9828.82,
+          "Margin": 0.1572,
+          "OpenAR": 105718.81,
+          "Over30": 0.0,
+          "PositiveAR": 105718.81,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C007",
+          "Revenue": 31124.02,
+          "GP": 3022.2,
+          "Margin": 0.0971,
+          "OpenAR": 39740.8,
+          "Over30": 0.0,
+          "PositiveAR": 39740.8,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C008",
+          "Revenue": 30653.15,
+          "GP": 4471.68,
+          "Margin": 0.1459,
+          "OpenAR": 28489.93,
+          "Over30": 0.0,
+          "PositiveAR": 28489.93,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C013",
+          "Revenue": 30257.35,
+          "GP": 4075.1,
+          "Margin": 0.1347,
+          "OpenAR": 34677.82,
+          "Over30": 0.0,
+          "PositiveAR": 34677.82,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C003",
+          "Revenue": 29375.52,
+          "GP": 5197.3,
+          "Margin": 0.1769,
+          "OpenAR": 56844.26,
+          "Over30": 2483.47,
+          "PositiveAR": 56844.26,
+          "Over30Share": 0.0437
+        },
+        {
+          "CustomerCode": "C017",
+          "Revenue": 28846.35,
+          "GP": 4752.85,
+          "Margin": 0.1648,
+          "OpenAR": 30649.75,
+          "Over30": 0.0,
+          "PositiveAR": 30649.75,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C006",
+          "Revenue": 25733.53,
+          "GP": 5240.68,
+          "Margin": 0.2037,
+          "OpenAR": 37718.91,
+          "Over30": 0.0,
+          "PositiveAR": 37718.91,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C024",
+          "Revenue": 25616.84,
+          "GP": 4501.69,
+          "Margin": 0.1757,
+          "OpenAR": 33047.17,
+          "Over30": 0.0,
+          "PositiveAR": 33047.17,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C005",
+          "Revenue": 24963.29,
+          "GP": 2102.83,
+          "Margin": 0.0842,
+          "OpenAR": 40127.1,
+          "Over30": 0.0,
+          "PositiveAR": 40127.1,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C010",
+          "Revenue": 20499.07,
+          "GP": 3413.73,
+          "Margin": 0.1665,
+          "OpenAR": 23212.93,
+          "Over30": 0.0,
+          "PositiveAR": 23212.93,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C014",
+          "Revenue": 17709.42,
+          "GP": 3053.08,
+          "Margin": 0.1724,
+          "OpenAR": 39307.63,
+          "Over30": 0.0,
+          "PositiveAR": 39307.63,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C026",
+          "Revenue": 17634.12,
+          "GP": 3319.22,
+          "Margin": 0.1882,
+          "OpenAR": 17634.12,
+          "Over30": 0.0,
+          "PositiveAR": 17634.12,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C028",
+          "Revenue": 16723.41,
+          "GP": 2735.29,
+          "Margin": 0.1636,
+          "OpenAR": 19963.68,
+          "Over30": 0.0,
+          "PositiveAR": 19963.68,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C018",
+          "Revenue": 13420.71,
+          "GP": 1770.8,
+          "Margin": 0.1319,
+          "OpenAR": 16325.33,
+          "Over30": 0.0,
+          "PositiveAR": 16325.33,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C030",
+          "Revenue": 12396.7,
+          "GP": 2382.42,
+          "Margin": 0.1922,
+          "OpenAR": 10021.82,
+          "Over30": 0.0,
+          "PositiveAR": 10021.82,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C015",
+          "Revenue": 12282.11,
+          "GP": 457.7,
+          "Margin": 0.0373,
+          "OpenAR": 22173.63,
+          "Over30": 0.0,
+          "PositiveAR": 22173.63,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C011",
+          "Revenue": 12172.48,
+          "GP": 2004.59,
+          "Margin": 0.1647,
+          "OpenAR": 13587.53,
+          "Over30": 0.0,
+          "PositiveAR": 13587.53,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C029",
+          "Revenue": 11387.45,
+          "GP": 2216.08,
+          "Margin": 0.1946,
+          "OpenAR": 52595.81,
+          "Over30": 28482.94,
+          "PositiveAR": 52595.81,
+          "Over30Share": 0.5415
+        },
+        {
+          "CustomerCode": "C021",
+          "Revenue": 11251.86,
+          "GP": 1698.54,
+          "Margin": 0.151,
+          "OpenAR": 8453.93,
+          "Over30": 0.0,
+          "PositiveAR": 8453.93,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C025",
+          "Revenue": 9450.37,
+          "GP": 1649.23,
+          "Margin": 0.1745,
+          "OpenAR": 9104.92,
+          "Over30": 0.0,
+          "PositiveAR": 9104.92,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C023",
+          "Revenue": 9142.6,
+          "GP": 1359.37,
+          "Margin": 0.1487,
+          "OpenAR": 9142.6,
+          "Over30": 0.0,
+          "PositiveAR": 9142.6,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C022",
+          "Revenue": 5839.65,
+          "GP": 915.49,
+          "Margin": 0.1568,
+          "OpenAR": 5839.65,
+          "Over30": 0.0,
+          "PositiveAR": 5839.65,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C032",
+          "Revenue": 4119.54,
+          "GP": 943.93,
+          "Margin": 0.2291,
+          "OpenAR": 22899.87,
+          "Over30": 0.0,
+          "PositiveAR": 22899.87,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C016",
+          "Revenue": 3339.97,
+          "GP": -55.43,
+          "Margin": -0.0166,
+          "OpenAR": 24754.04,
+          "Over30": 1579.48,
+          "PositiveAR": 24754.04,
+          "Over30Share": 0.0638
+        },
+        {
+          "CustomerCode": "C034",
+          "Revenue": 2817.38,
+          "GP": 234.16,
+          "Margin": 0.0831,
+          "OpenAR": 0.0,
+          "Over30": 0.0,
+          "PositiveAR": 0.0,
+          "Over30Share": NaN
+        },
+        {
+          "CustomerCode": "C020",
+          "Revenue": 1751.64,
+          "GP": 238.42,
+          "Margin": 0.1361,
+          "OpenAR": 4161.73,
+          "Over30": 0.0,
+          "PositiveAR": 4161.73,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C019",
+          "Revenue": 0.0,
+          "GP": -36.85,
+          "Margin": -Infinity,
+          "OpenAR": 3450.67,
+          "Over30": 0.0,
+          "PositiveAR": 3450.67,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C009",
+          "Revenue": 0.0,
+          "GP": 36.86,
+          "Margin": Infinity,
+          "OpenAR": 10036.75,
+          "Over30": 0.0,
+          "PositiveAR": 10036.75,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C012",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 11905.31,
+          "Over30": 0.0,
+          "PositiveAR": 11905.31,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C027",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 4788.41,
+          "Over30": 4788.41,
+          "PositiveAR": 4788.41,
+          "Over30Share": 1.0
+        },
+        {
+          "CustomerCode": "C031",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 5449.9,
+          "Over30": 0.0,
+          "PositiveAR": 5449.9,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C033",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 1715.47,
+          "Over30": 0.0,
+          "PositiveAR": 1715.47,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C035",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 6374.34,
+          "Over30": 3080.94,
+          "PositiveAR": 6374.34,
+          "Over30Share": 0.4833
+        }
+      ],
+      "ar_aging": {
+        "Not yet due": 799434.83,
+        "1-30 days": 263969.58,
+        "31-60 days": 50511.19,
+        "61-90 days": 6474.84,
+        "Over 90 days": 0.0,
+        "Credits and unapplied receipts": 0.0
+      },
+      "quality": {
+        "unapproved_customer_houses_departed": 0,
+        "finance_lines_without_house_link": 0,
+        "departed_without_baseline_before_departure": 103,
+        "negative_gp_houses_in_period": 20,
+        "credit_note_lines_in_period": 2,
+        "unmapped_lane_revenue_lines": 0
+      }
+    },
+    "sources": {
+      "E01": "CW_Shipments_PILOTUSMODEL_ASOF_20260904T110000Z.csv",
+      "E02": "CW_Finance_PILOTUSMODEL_P202608_ASOF_20260904T111500Z.csv",
+      "E03": "CW_AROpen_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv",
+      "E04": "CW_JobStatus_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv",
+      "E05": "CW_Unbilled_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv",
+      "E06": "CW_Customers_PILOTUSMODEL_ASOF_20260901T053000Z.csv"
+    }
+  },
+  "202609": {
+    "kpi": {
+      "KPI01": 147,
+      "KPI02": 645707.49,
+      "KPI03": 107793.08,
+      "KPI04": 0.16693794275175602,
+      "KPI05": 159,
+      "KPI06": 41132,
+      "KPI07": 0.7086614173228346,
+      "KPI07_num": 90,
+      "KPI07_den": 127,
+      "KPI07_cohort": 142,
+      "KPI07_coverage": 0.8943661971830986,
+      "KPI08": 966855.38,
+      "KPI09": 0.05630057886090904,
+      "KPI09_num": 54670.98,
+      "KPI09_den": 971055.38,
+      "KPI10": 0.6987558716408881,
+      "KPI10_groups": 30,
+      "KPI11": 109551.2,
+      "KPI12": 0.2032520325203252,
+      "KPI12_num": 25,
+      "KPI12_den": 123
+    },
+    "detail": {
+      "branches": [
+        {
+          "BranchCode": "ATL",
+          "Revenue": 58320.06,
+          "GP": 9677.11,
+          "Margin": 0.1659,
+          "Departed": 18,
+          "ArrivalByFirstETA": 0.8333,
+          "LateClose": 0.5,
+          "Unbilled": 8567.01
+        },
+        {
+          "BranchCode": "CHI",
+          "Revenue": 137292.72,
+          "GP": 26128.37,
+          "Margin": 0.1903,
+          "Departed": 40,
+          "ArrivalByFirstETA": 0.963,
+          "LateClose": 0.0,
+          "Unbilled": 0.0
+        },
+        {
+          "BranchCode": "HOU",
+          "Revenue": 286344.25,
+          "GP": 47351.7,
+          "Margin": 0.1654,
+          "Departed": 60,
+          "ArrivalByFirstETA": 0.623,
+          "LateClose": 0.2545,
+          "Unbilled": 13293.12
+        },
+        {
+          "BranchCode": "LAX",
+          "Revenue": 163750.46,
+          "GP": 24635.9,
+          "Margin": 0.1504,
+          "Departed": 29,
+          "ArrivalByFirstETA": 0.5926,
+          "LateClose": 0.25,
+          "Unbilled": 87691.07
+        }
+      ],
+      "lanes": [
+        {
+          "TradeLane": "North Europe - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 120132.39,
+          "GP": 21174.92,
+          "Margin": 0.1763,
+          "Measured": 22,
+          "Met": 16,
+          "ArrivalByFirstETA": 0.7273
+        },
+        {
+          "TradeLane": "Asia - US West Coast, ocean",
+          "Mode": "SEA",
+          "Revenue": 141243.14,
+          "GP": 20293.13,
+          "Margin": 0.1437,
+          "Measured": 22,
+          "Met": 12,
+          "ArrivalByFirstETA": 0.5455
+        },
+        {
+          "TradeLane": "Asia - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 120305.85,
+          "GP": 19673.46,
+          "Margin": 0.1635,
+          "Measured": 27,
+          "Met": 12,
+          "ArrivalByFirstETA": 0.4444
+        },
+        {
+          "TradeLane": "Europe - US, air",
+          "Mode": "AIR",
+          "Revenue": 92158.34,
+          "GP": 17851.31,
+          "Margin": 0.1937,
+          "Measured": 11,
+          "Met": 9,
+          "ArrivalByFirstETA": 0.8182
+        },
+        {
+          "TradeLane": "Asia - US, air",
+          "Mode": "AIR",
+          "Revenue": 74617.7,
+          "GP": 13129.85,
+          "Margin": 0.176,
+          "Measured": 17,
+          "Met": 16,
+          "ArrivalByFirstETA": 0.9412
+        },
+        {
+          "TradeLane": "Mediterranean - US Southeast, ocean",
+          "Mode": "SEA",
+          "Revenue": 39505.72,
+          "GP": 6374.03,
+          "Margin": 0.1613,
+          "Measured": 9,
+          "Met": 8,
+          "ArrivalByFirstETA": 0.8889
+        },
+        {
+          "TradeLane": "US - Mexico, air",
+          "Mode": "AIR",
+          "Revenue": 16079.71,
+          "GP": 2952.2,
+          "Margin": 0.1836,
+          "Measured": 4,
+          "Met": 3,
+          "ArrivalByFirstETA": 0.75
+        },
+        {
+          "TradeLane": "North Europe - US Midwest, ocean",
+          "Mode": "SEA",
+          "Revenue": 11838.34,
+          "GP": 2793.06,
+          "Margin": 0.2359,
+          "Measured": 7,
+          "Met": 7,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US Gulf - South America, ocean",
+          "Mode": "SEA",
+          "Revenue": 13743.9,
+          "GP": 1919.28,
+          "Margin": 0.1396,
+          "Measured": 3,
+          "Met": 3,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US - Mexico, road",
+          "Mode": "ROAD",
+          "Revenue": 16082.4,
+          "GP": 1631.84,
+          "Margin": 0.1015,
+          "Measured": 5,
+          "Met": 4,
+          "ArrivalByFirstETA": 0.8
+        }
+      ],
+      "customers": [
+        {
+          "CustomerCode": "C001",
+          "Revenue": 98447.29,
+          "GP": 17343.45,
+          "Margin": 0.1762,
+          "OpenAR": 171746.44,
+          "Over30": 5676.42,
+          "PositiveAR": 171746.44,
+          "Over30Share": 0.0331
+        },
+        {
+          "CustomerCode": "C004",
+          "Revenue": 74176.97,
+          "GP": 11415.99,
+          "Margin": 0.1539,
+          "OpenAR": 163234.64,
+          "Over30": 13421.7,
+          "PositiveAR": 163234.64,
+          "Over30Share": 0.0822
+        },
+        {
+          "CustomerCode": "C002",
+          "Revenue": 63027.05,
+          "GP": 10874.78,
+          "Margin": 0.1725,
+          "OpenAR": 100998.15,
+          "Over30": 3936.76,
+          "PositiveAR": 100998.15,
+          "Over30Share": 0.039
+        },
+        {
+          "CustomerCode": "C003",
+          "Revenue": 50734.79,
+          "GP": 9228.16,
+          "Margin": 0.1819,
+          "OpenAR": 71330.3,
+          "Over30": 2483.47,
+          "PositiveAR": 75530.3,
+          "Over30Share": 0.0329
+        },
+        {
+          "CustomerCode": "C009",
+          "Revenue": 36370.55,
+          "GP": 6031.06,
+          "Margin": 0.1658,
+          "OpenAR": 20545.48,
+          "Over30": 0.0,
+          "PositiveAR": 20545.48,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C014",
+          "Revenue": 35289.89,
+          "GP": 6257.48,
+          "Margin": 0.1773,
+          "OpenAR": 38138.56,
+          "Over30": 0.0,
+          "PositiveAR": 38138.56,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C021",
+          "Revenue": 25760.43,
+          "GP": 5675.69,
+          "Margin": 0.2203,
+          "OpenAR": 28558.36,
+          "Over30": 0.0,
+          "PositiveAR": 28558.36,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C006",
+          "Revenue": 22617.24,
+          "GP": 3767.39,
+          "Margin": 0.1666,
+          "OpenAR": 43891.08,
+          "Over30": 2885.34,
+          "PositiveAR": 43891.08,
+          "Over30Share": 0.0657
+        },
+        {
+          "CustomerCode": "C011",
+          "Revenue": 22515.05,
+          "GP": 3904.69,
+          "Margin": 0.1734,
+          "OpenAR": 31362.31,
+          "Over30": 0.0,
+          "PositiveAR": 31362.31,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C005",
+          "Revenue": 22252.64,
+          "GP": 3553.55,
+          "Margin": 0.1597,
+          "OpenAR": 22422.47,
+          "Over30": 0.0,
+          "PositiveAR": 22422.47,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C018",
+          "Revenue": 21407.15,
+          "GP": 3698.03,
+          "Margin": 0.1727,
+          "OpenAR": 25440.2,
+          "Over30": 0.0,
+          "PositiveAR": 25440.2,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C008",
+          "Revenue": 19186.89,
+          "GP": 2782.37,
+          "Margin": 0.145,
+          "OpenAR": 7606.71,
+          "Over30": 0.0,
+          "PositiveAR": 7606.71,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C016",
+          "Revenue": 17444.19,
+          "GP": 3391.43,
+          "Margin": 0.1944,
+          "OpenAR": 17444.19,
+          "Over30": 0.0,
+          "PositiveAR": 17444.19,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C015",
+          "Revenue": 16758.33,
+          "GP": 2056.79,
+          "Margin": 0.1227,
+          "OpenAR": 10685.02,
+          "Over30": 0.0,
+          "PositiveAR": 10685.02,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C019",
+          "Revenue": 15696.14,
+          "GP": 2418.41,
+          "Margin": 0.1541,
+          "OpenAR": 15696.14,
+          "Over30": 0.0,
+          "PositiveAR": 15696.14,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C007",
+          "Revenue": 14267.98,
+          "GP": 1889.59,
+          "Margin": 0.1324,
+          "OpenAR": 27408.58,
+          "Over30": 1241.88,
+          "PositiveAR": 27408.58,
+          "Over30Share": 0.0453
+        },
+        {
+          "CustomerCode": "C013",
+          "Revenue": 12519.7,
+          "GP": 1667.34,
+          "Margin": 0.1332,
+          "OpenAR": 23179.77,
+          "Over30": 0.0,
+          "PositiveAR": 23179.77,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C028",
+          "Revenue": 11839.79,
+          "GP": 1573.0,
+          "Margin": 0.1329,
+          "OpenAR": 11839.79,
+          "Over30": 0.0,
+          "PositiveAR": 11839.79,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C034",
+          "Revenue": 9490.95,
+          "GP": 1398.99,
+          "Margin": 0.1474,
+          "OpenAR": 12308.33,
+          "Over30": 0.0,
+          "PositiveAR": 12308.33,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C010",
+          "Revenue": 9474.85,
+          "GP": 1739.66,
+          "Margin": 0.1836,
+          "OpenAR": 18926.56,
+          "Over30": 1482.1,
+          "PositiveAR": 18926.56,
+          "Over30Share": 0.0783
+        },
+        {
+          "CustomerCode": "C023",
+          "Revenue": 8458.8,
+          "GP": 1469.38,
+          "Margin": 0.1737,
+          "OpenAR": 8458.8,
+          "Over30": 0.0,
+          "PositiveAR": 8458.8,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C017",
+          "Revenue": 7658.95,
+          "GP": 1415.45,
+          "Margin": 0.1848,
+          "OpenAR": 7658.95,
+          "Over30": 0.0,
+          "PositiveAR": 7658.95,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C027",
+          "Revenue": 7438.74,
+          "GP": 904.21,
+          "Margin": 0.1216,
+          "OpenAR": 1005.24,
+          "Over30": 0.0,
+          "PositiveAR": 1005.24,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C020",
+          "Revenue": 5732.4,
+          "GP": 934.0,
+          "Margin": 0.1629,
+          "OpenAR": 5732.4,
+          "Over30": 0.0,
+          "PositiveAR": 5732.4,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C012",
+          "Revenue": 5290.83,
+          "GP": 886.65,
+          "Margin": 0.1676,
+          "OpenAR": 15462.8,
+          "Over30": 4734.32,
+          "PositiveAR": 15462.8,
+          "Over30Share": 0.3062
+        },
+        {
+          "CustomerCode": "C035",
+          "Revenue": 5196.59,
+          "GP": 627.35,
+          "Margin": 0.1207,
+          "OpenAR": 5196.59,
+          "Over30": 0.0,
+          "PositiveAR": 5196.59,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C024",
+          "Revenue": 2079.39,
+          "GP": 351.61,
+          "Margin": 0.1691,
+          "OpenAR": 2079.39,
+          "Over30": 0.0,
+          "PositiveAR": 2079.39,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C026",
+          "Revenue": 1909.52,
+          "GP": 110.7,
+          "Margin": 0.058,
+          "OpenAR": 13482.57,
+          "Over30": 0.0,
+          "PositiveAR": 13482.57,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C022",
+          "Revenue": 1774.82,
+          "GP": 227.55,
+          "Margin": 0.1282,
+          "OpenAR": 5031.56,
+          "Over30": 0.0,
+          "PositiveAR": 5031.56,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C025",
+          "Revenue": 889.58,
+          "GP": 199.18,
+          "Margin": 0.2239,
+          "OpenAR": 12512.59,
+          "Over30": 6083.57,
+          "PositiveAR": 12512.59,
+          "Over30Share": 0.4862
+        },
+        {
+          "CustomerCode": "C029",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 24112.87,
+          "Over30": 12725.42,
+          "PositiveAR": 24112.87,
+          "Over30Share": 0.5277
+        },
+        {
+          "CustomerCode": "C033",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 1715.47,
+          "Over30": 0.0,
+          "PositiveAR": 1715.47,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C032",
+          "Revenue": 0.0,
+          "GP": -0.85,
+          "Margin": -Infinity,
+          "OpenAR": 1643.07,
+          "Over30": 0.0,
+          "PositiveAR": 1643.07,
+          "Over30Share": 0.0
+        }
+      ],
+      "ar_aging": {
+        "Not yet due": 714729.86,
+        "1-30 days": 201654.54,
+        "31-60 days": 52187.51,
+        "61-90 days": 2483.47,
+        "Over 90 days": 0.0,
+        "Credits and unapplied receipts": -4200.0
+      },
+      "quality": {
+        "unapproved_customer_houses_departed": 0,
+        "finance_lines_without_house_link": 2,
+        "departed_without_baseline_before_departure": 15,
+        "negative_gp_houses_in_period": 13,
+        "credit_note_lines_in_period": 0,
+        "unmapped_lane_revenue_lines": 0
+      }
+    },
+    "sources": {
+      "E01": "CW_Shipments_PILOTUSMODEL_ASOF_20261006T110000Z.csv",
+      "E02": "CW_Finance_PILOTUSMODEL_P202609_ASOF_20261006T111500Z.csv",
+      "E03": "CW_AROpen_PILOTUSMODEL_D20260930_ASOF_20261001T053000Z.csv",
+      "E04": "CW_JobStatus_PILOTUSMODEL_D20260930_ASOF_20261001T053000Z.csv",
+      "E05": "CW_Unbilled_PILOTUSMODEL_D20260930_ASOF_20261001T053000Z.csv",
+      "E06": "CW_Customers_PILOTUSMODEL_ASOF_20261001T053000Z.csv"
+    }
+  },
+  "202610": {
+    "kpi": {
+      "KPI01": 184,
+      "KPI02": 811774.04,
+      "KPI03": 121082.45,
+      "KPI04": 0.1491578247562586,
+      "KPI05": 219,
+      "KPI06": 58913,
+      "KPI07": 0.6938775510204082,
+      "KPI07_num": 102,
+      "KPI07_den": 147,
+      "KPI07_cohort": 171,
+      "KPI07_coverage": 0.8596491228070176,
+      "KPI08": 1153849.66,
+      "KPI09": 0.06599262645688973,
+      "KPI09_num": 77242.47,
+      "KPI09_den": 1170471.22,
+      "KPI10": 0.6432848604027791,
+      "KPI10_groups": 33,
+      "KPI11": 132103.1,
+      "KPI12": 0.2543352601156069,
+      "KPI12_num": 44,
+      "KPI12_den": 173
+    },
+    "detail": {
+      "branches": [
+        {
+          "BranchCode": "ATL",
+          "Revenue": 112063.25,
+          "GP": 18898.62,
+          "Margin": 0.1686,
+          "Departed": 22,
+          "ArrivalByFirstETA": 0.8571,
+          "LateClose": 0.8462,
+          "Unbilled": 7412.81
+        },
+        {
+          "BranchCode": "CHI",
+          "Revenue": 164508.91,
+          "GP": 27966.77,
+          "Margin": 0.17,
+          "Departed": 30,
+          "ArrivalByFirstETA": 0.8519,
+          "LateClose": 0.0,
+          "Unbilled": 12859.5
+        },
+        {
+          "BranchCode": "HOU",
+          "Revenue": 361353.59,
+          "GP": 50593.73,
+          "Margin": 0.14,
+          "Departed": 91,
+          "ArrivalByFirstETA": 0.597,
+          "LateClose": 0.1176,
+          "Unbilled": 35200.65
+        },
+        {
+          "BranchCode": "LAX",
+          "Revenue": 173848.29,
+          "GP": 23623.33,
+          "Margin": 0.1359,
+          "Departed": 41,
+          "ArrivalByFirstETA": 0.6562,
+          "LateClose": 0.3415,
+          "Unbilled": 76630.14
+        }
+      ],
+      "lanes": [
+        {
+          "TradeLane": "Europe - US, air",
+          "Mode": "AIR",
+          "Revenue": 132344.19,
+          "GP": 22169.92,
+          "Margin": 0.1675,
+          "Measured": 16,
+          "Met": 15,
+          "ArrivalByFirstETA": 0.9375
+        },
+        {
+          "TradeLane": "Asia - US, air",
+          "Mode": "AIR",
+          "Revenue": 104429.3,
+          "GP": 19029.48,
+          "Margin": 0.1822,
+          "Measured": 16,
+          "Met": 14,
+          "ArrivalByFirstETA": 0.875
+        },
+        {
+          "TradeLane": "North Europe - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 111874.93,
+          "GP": 17226.84,
+          "Margin": 0.154,
+          "Measured": 19,
+          "Met": 15,
+          "ArrivalByFirstETA": 0.7895
+        },
+        {
+          "TradeLane": "Asia - US Gulf, ocean",
+          "Mode": "SEA",
+          "Revenue": 125312.43,
+          "GP": 14615.74,
+          "Margin": 0.1166,
+          "Measured": 27,
+          "Met": 4,
+          "ArrivalByFirstETA": 0.1481
+        },
+        {
+          "TradeLane": "Asia - US West Coast, ocean",
+          "Mode": "SEA",
+          "Revenue": 115313.16,
+          "GP": 12367.59,
+          "Margin": 0.1073,
+          "Measured": 22,
+          "Met": 13,
+          "ArrivalByFirstETA": 0.5909
+        },
+        {
+          "TradeLane": "Mediterranean - US Southeast, ocean",
+          "Mode": "SEA",
+          "Revenue": 76415.55,
+          "GP": 12079.89,
+          "Margin": 0.1581,
+          "Measured": 13,
+          "Met": 10,
+          "ArrivalByFirstETA": 0.7692
+        },
+        {
+          "TradeLane": "US - Mexico, air",
+          "Mode": "AIR",
+          "Revenue": 42818.51,
+          "GP": 7602.5,
+          "Margin": 0.1776,
+          "Measured": 5,
+          "Met": 5,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US - Mexico, road",
+          "Mode": "ROAD",
+          "Revenue": 41060.39,
+          "GP": 5575.68,
+          "Margin": 0.1358,
+          "Measured": 10,
+          "Met": 10,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "US Gulf - South America, ocean",
+          "Mode": "SEA",
+          "Revenue": 40287.33,
+          "GP": 5572.97,
+          "Margin": 0.1383,
+          "Measured": 6,
+          "Met": 6,
+          "ArrivalByFirstETA": 1.0
+        },
+        {
+          "TradeLane": "North Europe - US Midwest, ocean",
+          "Mode": "SEA",
+          "Revenue": 21918.25,
+          "GP": 4841.84,
+          "Margin": 0.2209,
+          "Measured": 13,
+          "Met": 10,
+          "ArrivalByFirstETA": 0.7692
+        }
+      ],
+      "customers": [
+        {
+          "CustomerCode": "C001",
+          "Revenue": 127695.32,
+          "GP": 19517.13,
+          "Margin": 0.1528,
+          "OpenAR": 182216.54,
+          "Over30": 7394.53,
+          "PositiveAR": 191116.54,
+          "Over30Share": 0.0387
+        },
+        {
+          "CustomerCode": "C003",
+          "Revenue": 93428.61,
+          "GP": 16577.8,
+          "Margin": 0.1774,
+          "OpenAR": 115275.39,
+          "Over30": 0.0,
+          "PositiveAR": 116274.62,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C002",
+          "Revenue": 51357.49,
+          "GP": 8770.67,
+          "Margin": 0.1708,
+          "OpenAR": 99716.67,
+          "Over30": 3427.64,
+          "PositiveAR": 99716.67,
+          "Over30Share": 0.0344
+        },
+        {
+          "CustomerCode": "C011",
+          "Revenue": 50859.3,
+          "GP": 7725.37,
+          "Margin": 0.1519,
+          "OpenAR": 54931.26,
+          "Over30": 0.0,
+          "PositiveAR": 54931.26,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C014",
+          "Revenue": 39377.56,
+          "GP": 7002.26,
+          "Margin": 0.1778,
+          "OpenAR": 39583.58,
+          "Over30": 0.0,
+          "PositiveAR": 39583.58,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C007",
+          "Revenue": 36123.6,
+          "GP": 4931.13,
+          "Margin": 0.1365,
+          "OpenAR": 36175.25,
+          "Over30": 0.0,
+          "PositiveAR": 36175.25,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C005",
+          "Revenue": 32278.57,
+          "GP": 2325.84,
+          "Margin": 0.0721,
+          "OpenAR": 49331.4,
+          "Over30": 0.0,
+          "PositiveAR": 52297.21,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C020",
+          "Revenue": 30759.27,
+          "GP": 4690.09,
+          "Margin": 0.1525,
+          "OpenAR": 29791.79,
+          "Over30": 0.0,
+          "PositiveAR": 29791.79,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C006",
+          "Revenue": 30386.1,
+          "GP": 4924.58,
+          "Margin": 0.1621,
+          "OpenAR": 30597.82,
+          "Over30": 0.0,
+          "PositiveAR": 30816.93,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C018",
+          "Revenue": 29936.13,
+          "GP": 1834.43,
+          "Margin": 0.0613,
+          "OpenAR": 32167.89,
+          "Over30": 0.0,
+          "PositiveAR": 32167.89,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C012",
+          "Revenue": 26199.34,
+          "GP": 3911.74,
+          "Margin": 0.1493,
+          "OpenAR": 28120.64,
+          "Over30": 0.0,
+          "PositiveAR": 30770.64,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C004",
+          "Revenue": 24612.17,
+          "GP": 3715.42,
+          "Margin": 0.151,
+          "OpenAR": 155023.09,
+          "Over30": 34534.83,
+          "PositiveAR": 155023.09,
+          "Over30Share": 0.2228
+        },
+        {
+          "CustomerCode": "C025",
+          "Revenue": 24482.15,
+          "GP": 3792.07,
+          "Margin": 0.1549,
+          "OpenAR": 9650.75,
+          "Over30": 2907.67,
+          "PositiveAR": 9650.75,
+          "Over30Share": 0.3013
+        },
+        {
+          "CustomerCode": "C021",
+          "Revenue": 24300.7,
+          "GP": 5167.81,
+          "Margin": 0.2127,
+          "OpenAR": 26075.62,
+          "Over30": 0.0,
+          "PositiveAR": 26075.62,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C033",
+          "Revenue": 23887.13,
+          "GP": 4330.69,
+          "Margin": 0.1813,
+          "OpenAR": 23887.13,
+          "Over30": 0.0,
+          "PositiveAR": 23887.13,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C008",
+          "Revenue": 20353.4,
+          "GP": 2865.95,
+          "Margin": 0.1408,
+          "OpenAR": 24519.38,
+          "Over30": 0.0,
+          "PositiveAR": 24519.38,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C009",
+          "Revenue": 18492.27,
+          "GP": 787.04,
+          "Margin": 0.0426,
+          "OpenAR": 37722.46,
+          "Over30": 0.0,
+          "PositiveAR": 37722.46,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C029",
+          "Revenue": 15164.89,
+          "GP": 2957.12,
+          "Margin": 0.195,
+          "OpenAR": 26552.34,
+          "Over30": 11387.45,
+          "PositiveAR": 26552.34,
+          "Over30Share": 0.4289
+        },
+        {
+          "CustomerCode": "C010",
+          "Revenue": 14759.89,
+          "GP": 2283.82,
+          "Margin": 0.1547,
+          "OpenAR": 27096.18,
+          "Over30": 8830.78,
+          "PositiveAR": 27096.18,
+          "Over30Share": 0.3259
+        },
+        {
+          "CustomerCode": "C015",
+          "Revenue": 14537.64,
+          "GP": 1134.86,
+          "Margin": 0.0781,
+          "OpenAR": 22071.27,
+          "Over30": 0.0,
+          "PositiveAR": 22071.27,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C034",
+          "Revenue": 9437.36,
+          "GP": 2222.62,
+          "Margin": 0.2355,
+          "OpenAR": 9437.36,
+          "Over30": 0.0,
+          "PositiveAR": 9437.36,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C037",
+          "Revenue": 8518.7,
+          "GP": 1164.73,
+          "Margin": 0.1367,
+          "OpenAR": 8518.7,
+          "Over30": 0.0,
+          "PositiveAR": 8518.7,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C027",
+          "Revenue": 8351.29,
+          "GP": 1139.7,
+          "Margin": 0.1365,
+          "OpenAR": 14784.79,
+          "Over30": 0.0,
+          "PositiveAR": 14784.79,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C023",
+          "Revenue": 8018.46,
+          "GP": 1405.61,
+          "Margin": 0.1753,
+          "OpenAR": 8298.51,
+          "Over30": 0.0,
+          "PositiveAR": 8298.51,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C026",
+          "Revenue": 7954.71,
+          "GP": 1214.72,
+          "Margin": 0.1527,
+          "OpenAR": 10622.15,
+          "Over30": 5734.2,
+          "PositiveAR": 10622.15,
+          "Over30Share": 0.5398
+        },
+        {
+          "CustomerCode": "C019",
+          "Revenue": 7093.12,
+          "GP": 279.29,
+          "Margin": 0.0394,
+          "OpenAR": 13420.83,
+          "Over30": 0.0,
+          "PositiveAR": 13420.83,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C022",
+          "Revenue": 6808.36,
+          "GP": 91.97,
+          "Margin": 0.0135,
+          "OpenAR": 3093.79,
+          "Over30": 1382.3,
+          "PositiveAR": 3981.2,
+          "Over30Share": 0.3472
+        },
+        {
+          "CustomerCode": "C016",
+          "Revenue": 6391.64,
+          "GP": 1249.4,
+          "Margin": 0.1955,
+          "OpenAR": 20138.23,
+          "Over30": 0.0,
+          "PositiveAR": 20138.23,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C028",
+          "Revenue": 5638.35,
+          "GP": 783.01,
+          "Margin": 0.1389,
+          "OpenAR": 947.03,
+          "Over30": 0.0,
+          "PositiveAR": 947.03,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C017",
+          "Revenue": 4826.43,
+          "GP": 693.18,
+          "Margin": 0.1436,
+          "OpenAR": 4826.43,
+          "Over30": 0.0,
+          "PositiveAR": 4826.43,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C013",
+          "Revenue": 4080.02,
+          "GP": 566.61,
+          "Margin": 0.1389,
+          "OpenAR": 4080.02,
+          "Over30": 0.0,
+          "PositiveAR": 4080.02,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C030",
+          "Revenue": 3261.74,
+          "GP": 437.38,
+          "Margin": 0.1341,
+          "OpenAR": 0.0,
+          "Over30": 0.0,
+          "PositiveAR": 0.0,
+          "Over30Share": NaN
+        },
+        {
+          "CustomerCode": "C024",
+          "Revenue": 2402.33,
+          "GP": 588.41,
+          "Margin": 0.2449,
+          "OpenAR": 3532.3,
+          "Over30": 0.0,
+          "PositiveAR": 3532.3,
+          "Over30Share": 0.0
+        },
+        {
+          "CustomerCode": "C032",
+          "Revenue": 0.0,
+          "GP": 0.0,
+          "Margin": 0.0,
+          "OpenAR": 1643.07,
+          "Over30": 1643.07,
+          "PositiveAR": 1643.07,
+          "Over30Share": 1.0
+        }
+      ],
+      "ar_aging": {
+        "Not yet due": 939861.07,
+        "1-30 days": 153367.68,
+        "31-60 days": 62498.37,
+        "61-90 days": 14744.1,
+        "Over 90 days": 0.0,
+        "Credits and unapplied receipts": -16621.56
+      },
+      "quality": {
+        "unapproved_customer_houses_departed": 3,
+        "finance_lines_without_house_link": 0,
+        "departed_without_baseline_before_departure": 24,
+        "negative_gp_houses_in_period": 12,
+        "credit_note_lines_in_period": 4,
+        "unmapped_lane_revenue_lines": 0
+      }
+    },
+    "sources": {
+      "E01": "CW_Shipments_PILOTUSMODEL_ASOF_20261105T120000Z.csv",
+      "E02": "CW_Finance_PILOTUSMODEL_P202610_ASOF_20261105T121500Z.csv",
+      "E03": "CW_AROpen_PILOTUSMODEL_D20261031_ASOF_20261101T053000Z.csv",
+      "E04": "CW_JobStatus_PILOTUSMODEL_D20261031_ASOF_20261101T053000Z.csv",
+      "E05": "CW_Unbilled_PILOTUSMODEL_D20261031_ASOF_20261101T053000Z.csv",
+      "E06": "CW_Customers_PILOTUSMODEL_ASOF_20261101T053000Z.csv"
+    }
+  }
+}

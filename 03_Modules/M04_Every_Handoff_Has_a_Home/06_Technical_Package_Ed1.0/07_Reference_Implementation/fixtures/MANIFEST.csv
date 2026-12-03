@@ -1,0 +1,15 @@
+file,kind,channel_or_path,timeline_ref,expect,cases,purpose,sha256
+fixtures/orders/edi_rhein_EDI-MODEL-1001.json,order,edi,T01,created,H0-S1,The order behind the first proof.,c5050220064b4aa87a181eee5bb7b39b234f46fd88ea998e7547a84a9b5f5ba2
+fixtures/orders/email_rhein_MAIL-MODEL-88.json,order,email,T03,copy,H0-G03,Same facts by email after an authorized extraction.,6970771b4ab1b342bc8f34a9aeda4d48009fa0ec3e632f8d790e52677bec3fb8
+fixtures/orders/portal_rhein_PORTAL-MODEL-9.json,order,portal,,copy,H0-G03,"Same facts through the portal, with different spelling and spacing.",fd9562983a38011b85ab8125bd4a147ed307b7d2a012fff1dc7894632e661e86
+fixtures/orders/portal_rhein_PORTAL-MODEL-12_amendment.json,order,portal,,amendment,H0-G19,A changed delivery place after the pickup.,598519c5a228fda4ce0c5c24b17351b690c4b7a77d113d77ac0bcf957a1bf7f5
+fixtures/orders/edi_other_EDI-MODEL-1001.json,order,edi,,created,H0-G04; H0-G05,"Second organization, same transport message ID, same purchase order string.",bb18a2669aeb7fa846c51692c05701a0ebfc51c0a78ad038973c3c46bb955bcb
+fixtures/evidence/pickup_portal_PU-PORTAL-1.json,evidence,portal,T09,verified,H0-S2; H0-G07,"Pickup as captured in the portal, local time with an offset.",d2e544c844976b33e533e61593e4e53684994c541bf0fed4f008b24ff71cc3d1
+fixtures/evidence/pickup_api_edi_PU-EDI-1.json,evidence,api_edi,T09,coalesced,H0-S2; H0-G07,"Same pickup in the agreed API or EDI profile, compact UTC time.",a89a8292bd791dd20829a77dd2ea4fb1c280799b9a5364736ad56681056d3798
+fixtures/evidence/pickup_native_PU-NATIVE-1.json,evidence,native,T09,coalesced,H0-S2; H0-G07,Same pickup from a native platform path. Field names are fictional.,392ad12de32827488fee8689c7dbfbe8136e9bc2d64fe5984ed824a937296acf
+fixtures/evidence/pickup_unassigned_source_PU-SPARE-1.json,evidence,api_edi,,rejected:UNAUTHORIZED_SOURCE,H0-G08,A trucker that is not the assigned partner.,5a6ac2cbe16a6ae7cab09768b172d210fed77a532cd44e27e53a4e0f40778240
+fixtures/evidence/pickup_spoofed_sender_PU-SPOOF-1.json,evidence,api_edi,,rejected:SOURCE_MISMATCH,H0-G08,"Payload names the assigned partner, another account sends it.",2104f868e66c2739045aefa41318460f11777a4924fb87b95321ebb6dfcc190b
+fixtures/evidence/pickup_wrong_facility_PU-PORTAL-7.json,evidence,portal,,rejected:WRONG_PLACE,H0-G09,Pickup reported at another yard.,5e307396059c293a138d2ea3fb01dbbf16a91e9035b585bb554d4d156b46322e
+fixtures/evidence/pickup_other_container_PU-EDI-9.json,evidence,api_edi,,rejected:EQUIPMENT_MISMATCH,H0-G10,Pickup reported for a container that is not on the order.,991ec4b978e739308a26eb147cf3c9d2c466835f56b2878825e29cb7812ab9f7
+fixtures/evidence/pickup_planned_PU-PORTAL-PLN.json,evidence,portal,,planned,H0-G11,"A planned pickup time, never a milestone.",3b9bd5db9428e7e07ee3c611979a2aa5f738eea2229226fbb5a15144a5cd27f7
+fixtures/evidence/pickup_conflicting_actual_PU-EDI-2.json,evidence,api_edi,,held:CONFLICTING_ACTUAL,H0-G12,A second actual pickup at another time.,6eb2867ae1b2246cfbe1fc587181d1aa978efc5a026f5b10951f1dcbf06c1352

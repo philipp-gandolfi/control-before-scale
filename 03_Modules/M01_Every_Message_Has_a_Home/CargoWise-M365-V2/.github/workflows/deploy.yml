@@ -1,0 +1,96 @@
+# The deployment (Design 5.8): a separate, deliberate workflow that a person starts, for one environment and one
+# release. First what-if, kept as an artifact; then the deployment, after the environment's reviewers approve it.
+# OIDC to Azure with a federated credential for this repository and environment; no secret is stored. C5.
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: dev, test or prod
+        required: true
+        type: choice
+        options: [dev, test, prod]
+      release_run:
+        description: The run ID of the release workflow whose package is deployed
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  what-if:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: out
+          run-id: ${{ inputs.release_run }}
+          github-token: ${{ github.token }}
+      - name: The release's checksums
+        run: cd out && sha256sum -c SHA256SUMS
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: what-if, kept as an artifact
+        env:
+          RESOURCE_GROUP: ${{ vars.EMH_RESOURCE_GROUP }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          az deployment group what-if --resource-group "$RESOURCE_GROUP" --template-file out/main.json \
+            --parameters "@out/$ENVIRONMENT.parameters.json" --result-format FullResourcePayloads --no-pretty-print > what-if.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: what-if-${{ inputs.environment }}
+          path: what-if.json
+
+  deploy:
+    needs: what-if
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}-apply
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: out
+          run-id: ${{ inputs.release_run }}
+          github-token: ${{ github.token }}
+      - run: cd out && sha256sum -c SHA256SUMS
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: The resources
+        env:
+          RESOURCE_GROUP: ${{ vars.EMH_RESOURCE_GROUP }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          az deployment group create --resource-group "$RESOURCE_GROUP" --name "emh-$GITHUB_RUN_ID" \
+            --template-file out/main.json --parameters "@out/$ENVIRONMENT.parameters.json" --query properties.outputs > outputs.json
+      - name: The package, built remotely from requirements.txt
+        env:
+          RESOURCE_GROUP: ${{ vars.EMH_RESOURCE_GROUP }}
+        run: |
+          app=$(jq -r .functionApp.value outputs.json)
+          az functionapp deployment source config-zip --resource-group "$RESOURCE_GROUP" --name "$app" \
+            --src out/function-app.zip --build-remote true

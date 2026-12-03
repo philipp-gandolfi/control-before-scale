@@ -1,0 +1,54 @@
+{
+ "module": "M04_Every_Handoff_Has_a_Home",
+ "result": "PASS",
+ "files": 124,
+ "tests": {
+  "M04": {
+   "ok": true,
+   "ids_before": 113,
+   "ids_after": 113,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 113
+   },
+   "counts_after": {
+    "passed": 113
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "aa827dd6b35ad1c648f4391a421b5a8804c1a02abadb53b5f20ac5f2c1fcaeb4"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M04_Every_Handoff_Has_a_Home/06_Technical_Package_Ed1.0/SHA256SUMS.txt",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "7721faff2b9991301040a9ea3cd7ac9469939acac09e2938af630f2cb8dcf6e3",
+  "after_module_sha256": "0d71be5e9f436f8d92ae4019a697142867bca7b41761f9902f7396b8f1e8c2ba",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": [
+  {
+   "pair": "R59",
+   "new": "kinward_roles",
+   "identifier": true,
+   "capture_free": true
+  },
+  {
+   "pair": "R60",
+   "new": "test_overdue_window_is_open_until_kinward_sets_it",
+   "identifier": true,
+   "capture_free": true
+  }
+ ]
+}

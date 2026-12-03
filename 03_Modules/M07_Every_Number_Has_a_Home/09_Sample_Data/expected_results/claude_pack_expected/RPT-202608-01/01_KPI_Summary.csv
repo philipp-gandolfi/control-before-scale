@@ -1,0 +1,13 @@
+KPI_ID,Label,Unit,Value,DisplayValue,PriorValue,DisplayPriorValue,Change,ChangeUnit,DisplayChange,Target,WatchLevel,Better,Status,StatusReason,Numerator,Denominator,Coverage,Basis,DisplayNumerator,DisplayDenominator,DisplayCoverage
+KPI01,Departed shipments,count,143,143,,,,,,155,140,higher,Watch,,,,,ATD month,,,
+KPI02,Revenue,usd,680965.89,"$680,966",,,,,,750000,625000,higher,Watch,,,,,Finance period,,,
+KPI03,Gross profit,usd,105875.17,"$105,875",,,,,,115000,100000,higher,Watch,,,,,Finance period,,,
+KPI04,Gross margin,pct,0.155478,15.5%,,,,,,0.16,0.145,higher,Watch,,,,,Finance period,,,
+KPI05,Ocean FCL TEU,count,148,148,,,,,,170,140,higher,Watch,,,,,ATD month,,,
+KPI06,Air chargeable kg,count,41156,"41,156",,,,,,45000,38000,higher,Watch,,,,,ATD month,,,
+KPI07,Arrived by first ETA,pct,0.882353,88.2%,,,,,,0.85,0.75,higher,Not rated,"coverage 33.1%, minimum 80%",45,51,0.3312,"Month of first ETA, up to cutoff",45,51,33.1%
+KPI08,Open receivables,usd,1120390.44,"$1,120,390",,,,,,,,lower,Not rated,no target set,,,,Cutoff,,,
+KPI09,Receivables 30+ days late,pct,0.050863,5.1%,,,,,,0.08,0.12,lower,On plan,,56986.03,1120390.44,,Cutoff,"$56,986","$1,120,390",
+KPI10,Top-10 customer share,pct,0.696164,69.6%,,,,,,0.65,0.75,lower,Watch,,,,,Finance period,,,
+KPI11,Unbilled revenue,usd,47844.04,"$47,844",,,,,,90000,140000,lower,On plan,,,,,Cutoff,,,
+KPI12,Jobs closed late,pct,0.126506,12.7%,,,,,,0.08,0.12,lower,Critical,,21,166,,"Deadline month, up to cutoff",21,166,

@@ -1,0 +1,80 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/customer_notice.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "fact_key": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "RECEIPT",
+        "OPERATIONAL"
+      ],
+      "type": "string"
+    },
+    "last_verified": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "next_update_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notice_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "recipient": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sender": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sent_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shipment_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "DRAFT",
+        "REVIEW",
+        "BLOCKED",
+        "SENT"
+      ],
+      "type": "string"
+    },
+    "underway": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "fact_key",
+    "kind",
+    "last_verified",
+    "next_update_at",
+    "notice_id",
+    "recipient",
+    "sender",
+    "sent_at",
+    "shipment_id",
+    "state",
+    "underway"
+  ],
+  "title": "customer_notice v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

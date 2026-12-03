@@ -1,0 +1,83 @@
+{
+  "_note": "PROPOSAL. The first six build items. Each runs in shadow mode or as an internal task first. Customer-facing drafts stay human-approved in the pilot.",
+  "items": [
+    {
+      "id": "BL-01",
+      "item": "Shared mailbox provisioning and template drift",
+      "trigger": "Approved provisioning request; weekly drift check",
+      "input": "Registered team mailbox, role template version 3, desk client list",
+      "output": "Dry run, then folders and categories; drift report to the Desk Lead",
+      "authority": "Desk Lead approves; Microsoft 365 administrator applies",
+      "evidence": "Dry-run report, creation log, drift report",
+      "due": "Drift report Mondays by 8 a.m.; corrections within two business days",
+      "retry": "Idempotent by folder action key; a rerun creates nothing twice",
+      "exception_to": "Desk Lead for drift; Microsoft 365 administrator for errors",
+      "support": "Microsoft 365 & Exchange Administrator"
+    },
+    {
+      "id": "BL-02",
+      "item": "Match and review",
+      "trigger": "New message in the desk mailbox",
+      "input": "Message and the read-only job reference feed",
+      "output": "Proposed job match and class in shadow mode; review item for uncertain matches, identity conflicts and sensitive changes",
+      "authority": "No automatic filing in shadow mode; the desk assignee decides",
+      "evidence": "Shadow log of proposal against the human decision",
+      "due": "Review items follow the blueprint's waiting rules",
+      "retry": "Same message ID gives the same proposal",
+      "exception_to": "Review queue, triaged by the Duty Lead",
+      "support": "IT Integration Engineer"
+    },
+    {
+      "id": "BL-03",
+      "item": "Duty roster and overdue assignment",
+      "trigger": "Absence recorded; task overdue; group item unassigned at desk opening",
+      "input": "Roster with primary, deputy and availability; the queue",
+      "output": "Alert to the Duty Lead and an interim custody record; a person reassigns",
+      "authority": "Duty Lead",
+      "evidence": "Assignment log with acceptance times",
+      "due": "Unassigned critical item 30 minutes after opening alerts the Duty Lead; overdue at twice the due time goes to the Desk Lead",
+      "retry": "One alert per item and state",
+      "exception_to": "Desk Lead",
+      "support": "CargoWise Application Specialist; Microsoft 365 administrator for the Teams notice"
+    },
+    {
+      "id": "BL-04",
+      "item": "Quote expiry reminders",
+      "trigger": "Issued quote with a validity date",
+      "input": "Quote version, validity date, quote owner",
+      "output": "Reminders to the owner on day 7 of the validity and two business days before it ends, never after it; an Expired outcome the day after",
+      "authority": "Pricing owner",
+      "evidence": "Reminder log keyed by quote and date",
+      "due": "As in the message blueprint",
+      "retry": "One reminder per key",
+      "exception_to": "Review list when the validity date is missing",
+      "support": "CargoWise Application Specialist"
+    },
+    {
+      "id": "BL-05",
+      "item": "Verified-event checks",
+      "trigger": "Partner, carrier or terminal event",
+      "input": "Event, shipment, leg, container, place, time and feed health",
+      "output": "Verified milestone, unpublished until the rules allow; or quarantine with one exception; or a feed incident",
+      "authority": "Shipment Owner for the exception; IT for the feed",
+      "evidence": "Verdict with reasons",
+      "due": "Exception due in two business hours, never later than one hour before the cut-off",
+      "retry": "A duplicate event adds no fact",
+      "exception_to": "Shipment Owner; IT incident queue for a dead feed",
+      "support": "IT Integration Engineer with the CargoWise Application Specialist"
+    },
+    {
+      "id": "BL-06",
+      "item": "Billing readiness",
+      "trigger": "The event's evidence is verified: departure for freight, delivery and POD for destination",
+      "input": "Invoice event, prerequisites, accruals",
+      "output": "A billing task for Finance; never an invoice",
+      "authority": "Billing preparer marks ready; Finance Approver releases",
+      "evidence": "Readiness record and release audit",
+      "due": "Finance task due in one business day",
+      "retry": "One task per event",
+      "exception_to": "Finance Approver; the cost owner for an accrual mismatch",
+      "support": "CargoWise Application Specialist with Finance"
+    }
+  ]
+}

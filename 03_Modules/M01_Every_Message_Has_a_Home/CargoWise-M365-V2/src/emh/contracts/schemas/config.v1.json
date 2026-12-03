@@ -1,0 +1,618 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/config.v1.json",
+  "title": "config.v1",
+  "description": "Runtime configuration. Modes, stages and their tenant acceptance are switched here, never in code.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "stages",
+    "steps",
+    "mailboxes",
+    "calendar",
+    "review_list",
+    "readmodel",
+    "caps",
+    "budgets",
+    "languages",
+    "classifier",
+    "acceptance",
+    "list_projection",
+    "scorecard",
+    "teams_posts",
+    "edocs_write"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "config.v1"
+    },
+    "mode": {
+      "enum": [
+        "report",
+        "shadow",
+        "limited",
+        "write"
+      ]
+    },
+    "stages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "L1_categories",
+        "L2_drafts",
+        "L3_moves"
+      ],
+      "properties": {
+        "L1_categories": {
+          "type": "boolean"
+        },
+        "L2_drafts": {
+          "type": "boolean"
+        },
+        "L3_moves": {
+          "type": "boolean"
+        }
+      }
+    },
+    "steps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "IN1",
+        "IN2",
+        "IN3",
+        "IN4",
+        "IN5",
+        "IN6",
+        "IN7",
+        "IN8",
+        "IN9"
+      ],
+      "properties": {
+        "IN1": {
+          "type": "boolean"
+        },
+        "IN2": {
+          "type": "boolean"
+        },
+        "IN3": {
+          "type": "boolean"
+        },
+        "IN4": {
+          "type": "boolean"
+        },
+        "IN5": {
+          "type": "boolean"
+        },
+        "IN6": {
+          "type": "boolean"
+        },
+        "IN7": {
+          "type": "boolean"
+        },
+        "IN8": {
+          "type": "boolean"
+        },
+        "IN9": {
+          "type": "boolean"
+        }
+      }
+    },
+    "mailboxes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "team_code",
+          "kind",
+          "frozen"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+          },
+          "team_code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+          },
+          "kind": {
+            "const": "shared",
+            "description": "pilot: shared mailboxes only"
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "template": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9-]+@[0-9]+$"
+          }
+        }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_zone",
+        "business_days",
+        "opens",
+        "closes"
+      ],
+      "properties": {
+        "time_zone": {
+          "type": "string",
+          "pattern": "^[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}$"
+        },
+        "business_days": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ]
+          }
+        },
+        "opens": {
+          "type": "string",
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "closes": {
+          "type": "string",
+          "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$"
+        }
+      }
+    },
+    "review_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deadline_business_hours",
+        "fail_open"
+      ],
+      "properties": {
+        "deadline_business_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "fail_open": {
+          "const": true
+        }
+      }
+    },
+    "readmodel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_age_minutes"
+      ],
+      "properties": {
+        "max_age_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1440
+        }
+      }
+    },
+    "caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mime_bytes",
+        "parts",
+        "messages_per_mailbox_per_minute"
+      ],
+      "properties": {
+        "mime_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 157286400,
+          "description": "counted on the stream; 150 MB is Exchange Online's configurable ceiling (F34)"
+        },
+        "parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 250,
+          "description": "V2's review threshold; Exchange Online documents 250 parts (F41)"
+        },
+        "messages_per_mailbox_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph_calls_per_10min_per_mailbox",
+        "graph_concurrency_per_mailbox",
+        "graph_calls_per_10min_per_tenant"
+      ],
+      "properties": {
+        "graph_calls_per_10min_per_mailbox": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "graph_concurrency_per_mailbox": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "graph_calls_per_10min_per_tenant": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active",
+        "prepared"
+      ],
+      "properties": {
+        "active": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "en",
+              "es",
+              "fr"
+            ]
+          }
+        },
+        "prepared": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "de",
+              "pt"
+            ]
+          }
+        }
+      }
+    },
+    "classifier": {
+      "const": "none",
+      "description": "ENT12, ADR-006: no model in the pilot"
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "T3_rbac_denial",
+        "T2_sent_item_copies",
+        "EM05_Q02_list_unique",
+        "EM05_Q03_draft_property",
+        "EM08_Q14_draft_token_on_create",
+        "T25_category_reconcile",
+        "folder_property_write",
+        "clean_shadow_run",
+        "scorecard_send_lost_response"
+      ],
+      "properties": {
+        "T3_rbac_denial": {
+          "type": "boolean"
+        },
+        "T2_sent_item_copies": {
+          "type": "boolean"
+        },
+        "EM05_Q02_list_unique": {
+          "type": "boolean"
+        },
+        "EM05_Q03_draft_property": {
+          "type": "boolean"
+        },
+        "EM08_Q14_draft_token_on_create": {
+          "type": "boolean"
+        },
+        "T25_category_reconcile": {
+          "type": "boolean"
+        },
+        "folder_property_write": {
+          "type": "boolean"
+        },
+        "clean_shadow_run": {
+          "type": "boolean"
+        },
+        "scorecard_send_lost_response": {
+          "type": "boolean"
+        }
+      }
+    },
+    "list_projection": {
+      "type": "boolean"
+    },
+    "scorecard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "send_mail"
+      ],
+      "properties": {
+        "send_mail": {
+          "type": "boolean",
+          "description": "false: V2 leaves a draft, a person sends it"
+        }
+      }
+    },
+    "teams_posts": {
+      "const": false
+    },
+    "edocs_write": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "report",
+              "shadow"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stages": {
+            "properties": {
+              "L1_categories": {
+                "const": false
+              },
+              "L2_drafts": {
+                "const": false
+              },
+              "L3_moves": {
+                "const": false
+              }
+            }
+          },
+          "list_projection": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "not": {
+              "const": "report"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "acceptance": {
+            "properties": {
+              "T3_rbac_denial": {
+                "const": true
+              },
+              "T2_sent_item_copies": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stages": {
+            "properties": {
+              "L1_categories": {
+                "const": true
+              }
+            },
+            "required": [
+              "L1_categories"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "limited",
+              "write"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stages": {
+            "properties": {
+              "L2_drafts": {
+                "const": true
+              }
+            },
+            "required": [
+              "L2_drafts"
+            ]
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "limited",
+                  "write"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "acceptance": {
+                "properties": {
+                  "EM05_Q03_draft_property": {
+                    "const": true
+                  },
+                  "EM08_Q14_draft_token_on_create": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stages": {
+            "properties": {
+              "L3_moves": {
+                "const": true
+              }
+            },
+            "required": [
+              "L3_moves"
+            ]
+          }
+        }
+      },
+      "then": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "limited",
+                  "write"
+                ]
+              }
+            }
+          },
+          {
+            "properties": {
+              "acceptance": {
+                "properties": {
+                  "clean_shadow_run": {
+                    "const": true
+                  },
+                  "folder_property_write": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "list_projection": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "acceptance": {
+            "properties": {
+              "EM05_Q02_list_unique": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scorecard": {
+            "properties": {
+              "send_mail": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "acceptance": {
+            "properties": {
+              "scorecard_send_lost_response": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "edocs_write": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "write"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "write"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "edocs_write": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

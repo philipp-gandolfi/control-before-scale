@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model:kinward:every-handoff-has-a-home:feed.incident.v1",
+  "title": "feed.incident.v1",
+  "description": "One incident per feed outage, not one per container.",
+  "type": "object",
+  "required": [
+    "message",
+    "message_id",
+    "recorded_at",
+    "body"
+  ],
+  "properties": {
+    "message": {
+      "const": "feed.incident.v1"
+    },
+    "message_id": {
+      "$ref": "#/$defs/id"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "feed_id",
+        "incident_id",
+        "opened_at",
+        "failures",
+        "affected_orders",
+        "status",
+        "closed_at"
+      ],
+      "properties": {
+        "feed_id": {
+          "$ref": "#/$defs/id"
+        },
+        "incident_id": {
+          "$ref": "#/$defs/id"
+        },
+        "opened_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "failures": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "affected_orders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/order_key"
+          }
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "closed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9<][A-Za-z0-9<>@._:+-]{0,127}$"
+    },
+    "order_key": {
+      "type": "object",
+      "required": [
+        "org_id",
+        "namespace",
+        "customer_order_id"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9-]{1,60}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "customer_order_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._/-]{0,63}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "path": "api_edi",
+    "authenticated_source": "TRK-MODEL-ALB",
+    "transport_message_id": "PU-EDI-9",
+    "received_at": "2027-01-13T06:17:00Z"
+  },
+  "payload": {
+    "interchange_ref": "IFT-MODEL-000459",
+    "sender": "TRK-MODEL-ALB",
+    "booking_ref": "BK-MODEL-TRK-1",
+    "leg": "TRUCK",
+    "equipment": "MODU5500027",
+    "status_code": "PUC",
+    "classifier": "ACT",
+    "location": "KAISERAUGST-YARD",
+    "event_datetime": "202701130610",
+    "event_tz": "UTC"
+  }
+}

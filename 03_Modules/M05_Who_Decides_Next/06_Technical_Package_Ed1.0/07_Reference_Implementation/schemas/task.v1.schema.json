@@ -1,0 +1,75 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/task.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assignee": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "created": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "dedupe_key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "deputy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "desk": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "due": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "shipment_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "OPEN",
+        "DONE"
+      ],
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "assignee",
+    "created",
+    "dedupe_key",
+    "deputy",
+    "desk",
+    "due",
+    "evidence",
+    "kind",
+    "shipment_id",
+    "state",
+    "task_id"
+  ],
+  "title": "task v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

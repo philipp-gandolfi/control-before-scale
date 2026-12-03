@@ -1,0 +1,12 @@
+cw1kit, the conformance kit in Annex D ("Kinward Freight · CargoWise engineering pack")
+Copyright 2026 Gandolfi Insight, Pratteln, Switzerland
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The license covers the
+conformance kit: pyproject.toml, src/ and the Python files in tests/.
+
+The contract, rules, measure definitions and test data elsewhere in this pack are a
+proposal from Kinward Freight for the design partnership with WiseTech; their use follows the
+terms Kinward Freight and WiseTech agree (Annex C2).
+
+All data in this pack is synthetic (MODEL). CargoWise and eAdaptor are trademarks of
+WiseTech Global.

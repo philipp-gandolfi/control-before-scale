@@ -1,0 +1,31 @@
+M08  CONTROL TOWER
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+A build kit for a control tower on Microsoft 365 standard: SharePoint lists, an app, flows, a Power
+BI cockpit and a Python setup tool that shows a plan of every change before it makes one.
+03_Exhibit_B_Control_Tower.html is the clickable prototype.
+
+FOR
+IT, the Microsoft 365 administrator and the pilot team.
+
+START WITH
+Control_Tower_Build_Kit_v4.0.2/BK00_README.md, then the build files BK01 to BK11 in order.
+
+TESTS
+Suite M08: 69 tests with unittest. Working folder Control_Tower_Build_Kit_v4.0.2, environment
+tools/env/py-core.txt. One test is skipped on a computer without an IPv6 loopback; that is expected.
+In that folder alone:
+    python -m unittest discover -s tests
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- BK00_README.md cites a paper of the original delivery. It is not part of this kit.

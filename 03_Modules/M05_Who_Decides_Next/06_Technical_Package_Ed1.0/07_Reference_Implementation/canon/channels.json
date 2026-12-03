@@ -1,0 +1,86 @@
+{
+  "_note": "MODEL channel register for the pilot. Only an approved channel may carry the named purpose. A channel in test carries nothing a customer can see.",
+  "channels": [
+    {
+      "id": "CH-01",
+      "purpose": "customer_update",
+      "medium": "shared_mailbox",
+      "address": "oceanimport.hou01@kinward-model.example.org",
+      "owner": "HOU-DESK",
+      "status": "approved",
+      "note": "Desk sender identity; drafts approved by the Shipment Owner"
+    },
+    {
+      "id": "CH-02",
+      "purpose": "order_intake",
+      "medium": "shared_mailbox",
+      "address": "orders.hou01@kinward-model.example.org",
+      "owner": "HOU-INT",
+      "status": "approved",
+      "note": "Email orders; receipts linked to one candidate"
+    },
+    {
+      "id": "CH-03",
+      "purpose": "order_intake",
+      "medium": "EDI",
+      "address": "Northline TMS (MODEL)",
+      "owner": "HOU-INT",
+      "status": "approved",
+      "note": "EDI orders are receipts, never acceptances"
+    },
+    {
+      "id": "CH-04",
+      "purpose": "partner_evidence",
+      "medium": "partner_message",
+      "address": "Venmaas Haulage (MODEL)",
+      "owner": "ORG-INL",
+      "status": "approved",
+      "note": "Pickup evidence verified against leg 1"
+    },
+    {
+      "id": "CH-05",
+      "purpose": "partner_evidence",
+      "medium": "carrier_feed",
+      "address": "Ashbar Wake Ocean (MODEL)",
+      "owner": "HOU-DESK",
+      "status": "approved",
+      "note": "Departure and arrival; publication only for trusted event codes"
+    },
+    {
+      "id": "CH-06",
+      "purpose": "partner_evidence",
+      "medium": "terminal_feed",
+      "address": "Terminals (MODEL)",
+      "owner": "HOU-DESK",
+      "status": "approved",
+      "note": "Gate-in and discharge"
+    },
+    {
+      "id": "CH-07",
+      "purpose": "partner_evidence",
+      "medium": "partner_message",
+      "address": "Fenlug Cartage (MODEL)",
+      "owner": "HOU-DESK",
+      "status": "approved",
+      "note": "Delivery confirmation and POD"
+    },
+    {
+      "id": "CH-08",
+      "purpose": "billing",
+      "medium": "approved_billing_channel",
+      "address": "billing@northline-model.example.org",
+      "owner": "HOU-FAP",
+      "status": "approved",
+      "note": "Invoices only to the authorized billing contact"
+    },
+    {
+      "id": "CH-09",
+      "purpose": "customer_update",
+      "medium": "cargowise_trigger_email",
+      "address": "-",
+      "owner": "HOU-CW",
+      "status": "blocked",
+      "note": "Workflow triggers do not write to customers in the pilot"
+    }
+  ]
+}

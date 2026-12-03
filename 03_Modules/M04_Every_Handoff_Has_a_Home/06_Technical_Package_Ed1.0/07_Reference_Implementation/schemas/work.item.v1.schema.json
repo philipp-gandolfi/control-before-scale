@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model:kinward:every-handoff-has-a-home:work.item.v1",
+  "title": "work.item.v1",
+  "description": "One exception with an owner, a deputy and a recovery.",
+  "type": "object",
+  "required": [
+    "message",
+    "message_id",
+    "recorded_at",
+    "body"
+  ],
+  "properties": {
+    "message": {
+      "const": "work.item.v1"
+    },
+    "message_id": {
+      "$ref": "#/$defs/id"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "order": {
+      "$ref": "#/$defs/order_key"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "work_id",
+        "kind",
+        "owner_role",
+        "deputy_role",
+        "opened_at",
+        "status",
+        "detail",
+        "recovery",
+        "closed_at",
+        "resolution"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]{3,40}$"
+        },
+        "owner_role": {
+          "$ref": "#/$defs/role"
+        },
+        "deputy_role": {
+          "$ref": "#/$defs/role"
+        },
+        "opened_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        },
+        "recovery": {
+          "type": "string"
+        },
+        "closed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "resolution": {
+          "$ref": "#/$defs/nullable_text"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9<][A-Za-z0-9<>@._:+-]{0,127}$"
+    },
+    "nullable_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "order_key": {
+      "type": "object",
+      "required": [
+        "org_id",
+        "namespace",
+        "customer_order_id"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9-]{1,60}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "customer_order_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._/-]{0,63}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "role": {
+      "enum": [
+        "sponsor",
+        "integration_lead",
+        "integration_lead_deputy",
+        "account_manager",
+        "basel_export_desk",
+        "houston_import_desk",
+        "it",
+        "cargowise_integration",
+        "finance",
+        "message_pilot_owner"
+      ]
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

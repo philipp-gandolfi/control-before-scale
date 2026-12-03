@@ -1,0 +1,12 @@
+﻿ID,Measure,Definition,Source,Denominator,Class,Direction,Baseline,Midpoint,Day 90,Finance verified
+K01,Time to a named owner,Minutes from a work item's arrival to a named person accepting it,Queue log,Critical items in the cohort,Operations,Down,OPEN,,,
+K02,Time to handover acceptance,Business minutes from send to accepted checklist,Handover log,Handovers on the pilot lane,Operations,Down,OPEN,,,
+K03,First-pass handover acceptance,Share accepted without a returned checklist item,Handover log,Handovers on the pilot lane,Operations,Up,OPEN,,,
+K04,Unowned critical items past the window,Count of critical items without an owner after the window,Queue log,Absolute count,Control,Zero,OPEN,,,
+K05,Customer update compliance,Updates sent by the next-update time and matching the last verified fact,Notice log,Promised updates,Operations,Up,OPEN,,,
+K06,False customer milestones,Customer-visible milestones later reversed,Milestone audit,Absolute count,Control,Zero,OPEN,,,
+K07,Billing-ready first pass,Invoice events released without return to Operations,Billing audit,Invoice events in the cohort,Finance,Up or hold,OPEN,,,
+K08,Returns and rebills,Count and value of credit notes and rebills,Finance ledger,Invoices in the cohort,"Cash, Finance-verified",Down,OPEN,,,
+K09,Scope-error margin variance,"Quote-to-actual variance caused by scope or version error, as Finance defines it",Job costing,Jobs in the cohort,"Margin, Finance-verified",Down,OPEN,,,
+K10,Avoidable demurrage and detention,"Charges a pilot control could have prevented, counted by cause",Supplier invoices and job notes,Absolute value,"Cash, Finance-verified",Down,OPEN,,,
+K11,Automation volume,Share of steps done by a rule rather than a person,Workflow logs,All steps,Diagnostic only,"Context, not a target",OPEN,,,

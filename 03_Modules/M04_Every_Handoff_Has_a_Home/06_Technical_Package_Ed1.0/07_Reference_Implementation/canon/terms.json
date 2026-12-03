@@ -1,0 +1,69 @@
+{
+  "identifiers": {
+    "purchase_order_reference": {
+      "term": "purchase order reference",
+      "visibility": "public",
+      "example": "PO-MODEL-8801",
+      "definition": "The customer's own order reference. With the verified organization and the namespace it forms the order key from Every Order Has a Home."
+    },
+    "evidence_id": {
+      "term": "evidence ID",
+      "visibility": "public",
+      "definition": "The stable identity of one physical event. It is derived from the order key, leg, container, event, place and occurrence time, so the same pickup has the same evidence ID on every path."
+    },
+    "transport_message_id": {
+      "term": "transport message ID",
+      "visibility": "private",
+      "definition": "The ID a channel or a partner gives one message. It is scoped by the trusted sender and the intake context, kept for audit and never shown to the customer."
+    }
+  },
+  "customer_labels": {
+    "customer_receipt": "Saved",
+    "milestone:truck:pickup_completed": "Picked up"
+  },
+  "glossary": [
+    {"term": "Readback", "definition": "Kinward Freight reads the saved order back through the shipping view of the order's own organization and checks the organization, the purchase order and the stored facts. A receipt is shown only after a matching, authorized readback."},
+    {"term": "Technical receipt", "definition": "Internal record that one transport message arrived. It is not a customer status."},
+    {"term": "Saved", "definition": "The customer-visible receipt. It rests on an authorized readback."},
+    {"term": "Observation", "definition": "One partner message on one path, kept with its path, source and transport message ID for audit."},
+    {"term": "Evidence", "definition": "The normalized business fact behind a milestone. Several observations of the same physical event share one evidence ID."},
+    {"term": "Milestone", "definition": "A verified actual event published to the customer when it is in the pilot scope."},
+    {"term": "Held", "definition": "Stored but not published, with one work item for the owner. Out-of-order and missing-release holds recover by rule. Conflicts wait for Operations."},
+    {"term": "Work item", "definition": "One exception with an owner, a deputy and a recovery path."},
+    {"term": "Outbox", "definition": "The table that records each customer notice in the same transaction as its evidence."},
+    {"term": "Retry token", "definition": "The stable ID of one customer notice. A resend carries the same token, so a downstream channel that deduplicates on it shows one notice."},
+    {"term": "Parity fields", "definition": "The normalized fields compared across the native, API or EDI and portal paths. Path, transport message ID and raw payload are excluded and kept for audit."},
+    {"term": "Supported-channel register", "definition": "The Lead's list of which customer channel and which partner path may carry what. Each entry is OPEN until H0 records PASS or FAIL."},
+    {"term": "H0", "definition": "The first Kinward Freight test of this product in the authorized test company. Two success checks and the guardrail cases, each path recorded as PASS, FAIL or OPEN."},
+    {"term": "G0", "definition": "The authority gate. The sponsor names the Lead and the deputy and authorizes the H0 scope."},
+    {"term": "G1", "definition": "The release gate before one customer sees anything live."},
+    {"term": "System of record", "definition": "CargoWise. Adapters and portals are channels that supply the same evidence. They never become a second record."}
+  ],
+  "aliases": {
+    "legs": {
+      "truck": ["truck", "TRUCK", "Truck", "TRK"],
+      "barge": ["barge", "BARGE", "Barge", "BRG"],
+      "ocean": ["ocean", "OCEAN", "Ocean", "OCN"],
+      "dray": ["dray", "DRAY", "Dray", "Drayage", "DRY"]
+    },
+    "kinds": {
+      "pickup_completed": ["pickup_completed", "PUC", "Pickup completed", "PICKUP COMPLETED"],
+      "terminal_arrived": ["terminal_arrived", "TAR", "Terminal arrival"],
+      "loaded": ["loaded", "LOD", "Loaded"],
+      "departed": ["departed", "DEP", "Departed"],
+      "arrived": ["arrived", "ARR", "Arrived"],
+      "discharged": ["discharged", "DIS", "Discharged"],
+      "gated_out": ["gated_out", "GTO", "Gated out"],
+      "collected": ["collected", "COL", "Collected"],
+      "delivered": ["delivered", "DLV", "Delivered"]
+    },
+    "classifiers": {
+      "ACT": ["ACT", "Actual", "A"],
+      "EST": ["EST", "Estimated", "E"],
+      "PLN": ["PLN", "Planned", "P"]
+    },
+    "equipment_types": {
+      "40HC": ["40HC", "40' HC", "40 HC"]
+    }
+  }
+}

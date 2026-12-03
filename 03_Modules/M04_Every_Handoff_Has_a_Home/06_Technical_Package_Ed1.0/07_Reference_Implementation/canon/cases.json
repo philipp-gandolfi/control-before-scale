@@ -1,0 +1,197 @@
+{
+  "title": "H0: first Kinward Freight test of Every Handoff Has a Home",
+  "rule": "Two success checks sell the product. The guardrail cases protect it. Each row is OPEN until Kinward Freight runs it in its authorized test company. A row Kinward Freight cannot execute stays OPEN. An offline pass is never an H0 pass.",
+  "setup": {
+    "test_company": "OPEN (named at G0 by the CargoWise administrator)",
+    "organizations": ["ORG-MODEL-RHEIN", "ORG-MODEL-OTHER"],
+    "order": "ORG-MODEL-RHEIN / PO / PO-MODEL-8801, one 40HC container MODU4400018",
+    "readers": ["CON-MODEL-RHEIN-SHIP", "CON-MODEL-OTHER-SHIP", "CON-MODEL-RHEIN-BILL"],
+    "paths": ["native", "api_edi", "portal"]
+  },
+  "cases": [
+    {
+      "id": "H0-S1", "type": "success", "title": "Matched readback before booking",
+      "paths": ["customer view"],
+      "steps": "ORG-MODEL-RHEIN submits PO-MODEL-8801 on its registered channel. Kinward Freight reads the saved order back through the shipping view of ORG-MODEL-RHEIN before any booking is confirmed.",
+      "expected": ["One order and one technical receipt.", "The readback matches organization, namespace, purchase order and facts hash.", "The shipping contact of ORG-MODEL-RHEIN sees Saved with the readback time.", "The customer receipt ID differs from the technical receipt ID.", "No booking is confirmed yet.", "The shipping contact of ORG-MODEL-OTHER sees nothing."],
+      "tests": ["tests.test_readback.ReadbackTests.test_no_receipt_before_readback", "tests.test_readback.ReadbackTests.test_authorized_matching_readback_creates_one_receipt", "tests.test_readback.ReadbackTests.test_receipt_is_saved_before_booking_in_the_model_journey", "tests.test_projection.ProjectionTests.test_card_at_freeze_time_matches_canon", "tests.test_readback.ReadbackTests.test_prebooking_readback_authorizes_when_booking_is_already_stored"],
+      "gaps": ["GAP-09"], "review_rows": ["H0-1"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-S2", "type": "success", "title": "One authorized Kaiseraugst pickup",
+      "paths": ["native", "api_edi", "portal"],
+      "steps": "The assigned pickup partner reports pickup_completed for MODU4400018 on booking BK-MODEL-TRK-1 at KAISERAUGST-YARD. Run it on every path Kinward Freight can execute. Record each path separately.",
+      "expected": ["Verified evidence with the canon evidence ID.", "One notice for the pickup.", "The shipping contact sees Picked up with time, place and evidence ID on the same record as Saved.", "The parity hash is the same on every path that ran.", "Each path is recorded as PASS, FAIL or OPEN.", "Verified evidence waits for the prebooking Saved receipt before publication."],
+      "tests": ["tests.test_binding.BindingTests.test_assigned_partner_pickup_at_agreed_facility_verifies", "tests.test_parity.ParityTests.test_three_paths_share_one_parity_hash", "tests.test_parity.ParityTests.test_pickup_evidence_id_matches_canon", "tests.test_coalescing.CoalescingTests.test_same_pickup_on_three_paths_publishes_once", "tests.test_readback.ReadbackTests.test_verified_pickup_waits_for_prebooking_receipt_before_publication", "tests.test_binding.BindingTests.test_rejected_pickup_can_be_resent_after_booking"],
+      "gaps": ["GAP-03", "GAP-06", "GAP-07"], "review_rows": ["H0-5", "H0-14"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G01", "type": "guardrail", "title": "Duplicate order message",
+      "paths": ["intake that received H0-S1"],
+      "steps": "Send the same message again with the same transport message ID and content.",
+      "expected": ["Duplicate.", "One order.", "No new receipt and no new notice."],
+      "tests": ["tests.test_identity.IdentityTests.test_duplicate_message_is_one_receipt_and_no_new_notice", "tests.test_coalescing.CoalescingTests.test_exact_replay_is_a_duplicate"],
+      "gaps": [], "review_rows": ["H0-2"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G02", "type": "guardrail", "title": "Same transport ID, different content, same organization",
+      "paths": ["intake that received H0-S1"],
+      "steps": "ORG-MODEL-RHEIN resends EDI-MODEL-1001 with a changed facility.",
+      "expected": ["Held.", "Stored order and receipt unchanged.", "One work item for the Integration Lead."],
+      "tests": ["tests.test_identity.IdentityTests.test_reused_transport_id_with_new_content_is_held"],
+      "gaps": ["GAP-01"], "review_rows": [], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G03", "type": "guardrail", "title": "Same order by email after authorized extraction",
+      "paths": ["email"],
+      "steps": "The same facts arrive by email with a new message ID. First without an authorized extraction, then with one.",
+      "expected": ["Without authorization: held with one item for the email pilot owner.", "With authorization: a copy on the same order.", "Still one customer receipt."],
+      "tests": ["tests.test_identity.IdentityTests.test_copy_by_email_attaches_to_the_same_order", "tests.test_identity.IdentityTests.test_email_without_authorized_extraction_is_held_and_recovers"],
+      "gaps": [], "review_rows": ["H0-3"], "owner": "message_pilot_owner"
+    },
+    {
+      "id": "H0-G04", "type": "guardrail", "title": "Same transport ID from a second verified organization",
+      "paths": ["edi"],
+      "steps": "ORG-MODEL-OTHER sends EDI-MODEL-1001 with its own order under the same purchase order string.",
+      "expected": ["Two orders and two technical receipts.", "Neither is a duplicate.", "Each organization reads only its own record."],
+      "tests": ["tests.test_identity.IdentityTests.test_same_transport_id_in_second_org_keeps_both_orders", "tests.test_projection.ProjectionTests.test_other_org_contact_reads_nothing"],
+      "gaps": ["GAP-01"], "review_rows": ["H0-4"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G05", "type": "guardrail", "title": "Same purchase order from a second organization",
+      "paths": ["edi", "portal"],
+      "steps": "ORG-MODEL-OTHER submits PO-MODEL-8801 under a different transport message ID.",
+      "expected": ["A separate order keyed by the other organization.", "Reads across organizations return nothing."],
+      "tests": ["tests.test_identity.IdentityTests.test_same_po_from_second_org_is_a_separate_order", "tests.test_projection.ProjectionTests.test_other_org_contact_reads_nothing"],
+      "gaps": [], "review_rows": ["H0-4"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G06", "type": "guardrail", "title": "Readback that is not authorized",
+      "paths": ["customer view"],
+      "steps": "Read back through another organization's scope, without the shipping entitlement, with changed facts, for another purchase order and by an unlisted reader. Omit the observed key, then reuse a reference for a different check. Try a readback at or after the earliest booking. Then use a matching prebooking readback with its own reference.",
+      "expected": ["No receipt for any refused readback.", "One IT work item for the order.", "The correct readback creates one receipt and closes the item.", "A readback at or after the earliest booking is refused."],
+      "tests": ["tests.test_readback.ReadbackTests.test_readback_in_another_org_scope_is_refused", "tests.test_readback.ReadbackTests.test_readback_without_entitlement_is_refused", "tests.test_readback.ReadbackTests.test_readback_with_changed_facts_or_other_po_is_refused", "tests.test_readback.ReadbackTests.test_readback_by_unlisted_reader_is_refused", "tests.test_readback.ReadbackTests.test_failed_readback_recovers_and_closes_its_item", "tests.test_readback.ReadbackTests.test_readback_requires_the_observed_order_key", "tests.test_readback.ReadbackTests.test_readback_reference_replays_only_the_same_check", "tests.test_readback.ReadbackTests.test_readback_at_or_after_first_booking_is_refused", "tests.test_readback.ReadbackTests.test_existing_late_receipt_is_hidden_and_corrected_without_new_tokens"],
+      "gaps": ["GAP-09"], "review_rows": [], "owner": "it"
+    },
+    {
+      "id": "H0-G07", "type": "guardrail", "title": "Same pickup on three paths",
+      "paths": ["native", "api_edi", "portal"],
+      "steps": "Deliver the same physical pickup through every path Kinward Freight can execute, with different transport message IDs.",
+      "expected": ["One evidence ID and one milestone.", "One customer notice.", "Every observation kept with its path, source and transport message ID."],
+      "tests": ["tests.test_coalescing.CoalescingTests.test_same_pickup_on_three_paths_publishes_once", "tests.test_coalescing.CoalescingTests.test_each_observation_is_kept_for_audit", "tests.test_parity.ParityTests.test_parity_excludes_transport_identity"],
+      "gaps": ["GAP-02", "GAP-06"], "review_rows": ["H0-5"], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G08", "type": "guardrail", "title": "Pickup from a source that is not the assigned partner",
+      "paths": ["api_edi", "portal"],
+      "steps": "TRK-MODEL-SPARE reports the pickup on BK-MODEL-TRK-1. Separately, a payload names the assigned partner while another account sends it.",
+      "expected": ["Rejected, no milestone, no notice.", "One work item each, routed to the Duisburg export desk or IT.", "The assigned partner's report still verifies."],
+      "tests": ["tests.test_binding.BindingTests.test_pickup_from_unassigned_trucker_is_rejected", "tests.test_binding.BindingTests.test_recovery_after_unassigned_source", "tests.test_binding.BindingTests.test_payload_source_must_match_authenticated_source"],
+      "gaps": ["GAP-03"], "review_rows": [], "owner": "basel_export_desk"
+    },
+    {
+      "id": "H0-G09", "type": "guardrail", "title": "Pickup at the wrong facility",
+      "paths": ["portal"],
+      "steps": "The assigned partner reports the pickup at MODEL-OTHER-YARD.",
+      "expected": ["Rejected as WRONG_PLACE.", "One work item for the Duisburg export desk.", "No milestone and no notice."],
+      "tests": ["tests.test_binding.BindingTests.test_pickup_at_another_facility_is_rejected_for_basel_desk", "tests.test_binding.BindingTests.test_replayed_rejection_opens_no_second_item"],
+      "gaps": ["GAP-03"], "review_rows": [], "owner": "basel_export_desk"
+    },
+    {
+      "id": "H0-G10", "type": "guardrail", "title": "Wrong container, wrong leg or wrong event",
+      "paths": ["api_edi", "portal"],
+      "steps": "Report the pickup for MODU5500027, then an event that names the barge leg on the truck booking, then a gate-out on the truck leg.",
+      "expected": ["Each rejected with its own reason and one work item.", "No milestone and no notice.", "A corrected container report on the rejected message ID can verify and close its work item."],
+      "tests": ["tests.test_binding.BindingTests.test_pickup_for_another_container_is_rejected", "tests.test_binding.BindingTests.test_event_on_another_legs_booking_is_rejected", "tests.test_binding.BindingTests.test_kind_not_in_leg_is_rejected", "tests.test_binding.BindingTests.test_rejected_wrong_container_can_be_corrected_on_same_message"],
+      "gaps": ["GAP-03", "GAP-08"], "review_rows": [], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G11", "type": "guardrail", "title": "Planned versus actual",
+      "paths": ["portal"],
+      "steps": "Report a planned pickup time, then the actual pickup.",
+      "expected": ["The planned report is stored as planned, with no milestone, no notice and no work item.", "The actual pickup verifies and publishes once."],
+      "tests": ["tests.test_binding.BindingTests.test_planned_pickup_is_stored_without_a_milestone"],
+      "gaps": [], "review_rows": [], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G12", "type": "guardrail", "title": "Conflicting second actual",
+      "paths": ["api_edi"],
+      "steps": "After the pickup verifies, the partner reports the same pickup at another time.",
+      "expected": ["Held as CONFLICTING_ACTUAL for the Duisburg export desk.", "The first verified record stays.", "No second notice."],
+      "tests": ["tests.test_coalescing.CoalescingTests.test_conflicting_actual_is_held_for_operations"],
+      "gaps": ["GAP-02"], "review_rows": [], "owner": "basel_export_desk"
+    },
+    {
+      "id": "H0-G13", "type": "guardrail", "title": "Invoice stays out of the shipping projection",
+      "paths": ["billing view", "shipping view"],
+      "steps": "Finance releases INV-MODEL-300. The Lead tries to release one.",
+      "expected": ["The billing contact sees the invoice.", "The shipping projection has no invoice field at all.", "The Lead cannot release an invoice."],
+      "tests": ["tests.test_projection.ProjectionTests.test_shipping_projection_has_no_invoice_field_after_release", "tests.test_projection.ProjectionTests.test_billing_view_shows_invoice_only_after_finance_release", "tests.test_projection.ProjectionTests.test_only_finance_can_release_an_invoice"],
+      "gaps": ["GAP-04"], "review_rows": ["H0-13"], "owner": "finance"
+    },
+    {
+      "id": "H0-G14", "type": "guardrail", "title": "Restart and replay",
+      "paths": ["publication store"],
+      "steps": "After the pickup is published, restart the process and replay the order and the pickup on every path.",
+      "expected": ["No new receipt, evidence, milestone or notice.", "The shipping view is unchanged."],
+      "tests": ["tests.test_durability.DurabilityTests.test_restart_and_replay_add_nothing"],
+      "gaps": ["GAP-05"], "review_rows": [], "owner": "it"
+    },
+    {
+      "id": "H0-G15", "type": "guardrail", "title": "Interrupted write and resend",
+      "paths": ["publication store", "customer channel"],
+      "steps": "Fail the write after the evidence row, after the outbox row and before the receipt commit. Retry. Then crash after a send and resend.",
+      "expected": ["Nothing half-written survives a failure before commit.", "The retry records the fact and its notice once.", "A resend carries the same retry token, and a channel that deduplicates on it shows one notice."],
+      "tests": ["tests.test_durability.DurabilityTests.test_failure_after_evidence_rolls_back_evidence_and_outbox", "tests.test_durability.DurabilityTests.test_failure_after_outbox_rolls_back_both", "tests.test_durability.DurabilityTests.test_failure_before_receipt_commit_publishes_nothing", "tests.test_durability.DurabilityTests.test_retry_token_is_stable_and_downstream_dedupes", "tests.test_durability.DurabilityTests.test_deferred_pickup_and_saved_publish_together_on_retry"],
+      "gaps": ["GAP-05"], "review_rows": [], "owner": "it"
+    },
+    {
+      "id": "H0-G16", "type": "guardrail", "title": "Out-of-order event and recovery",
+      "paths": ["native"],
+      "steps": "Report the Houston gate-out before the ocean load, then the ocean sequence.",
+      "expected": ["The early gate-out is held, not delivered.", "It is promoted by rule once its predecessors verify, and its work item closes.", "An event earlier than its verified predecessor stays held."],
+      "tests": ["tests.test_guardrails.GuardrailTests.test_out_of_order_gate_out_is_held_and_not_delivery", "tests.test_guardrails.GuardrailTests.test_held_event_is_promoted_when_predecessors_verify", "tests.test_guardrails.GuardrailTests.test_event_earlier_than_its_predecessor_is_held"],
+      "gaps": [], "review_rows": ["H0-7", "H0-8"], "owner": "houston_import_desk"
+    },
+    {
+      "id": "H0-G17", "type": "guardrail", "title": "Feed failure and recovery",
+      "paths": ["adapter or native, whichever the barge uses"],
+      "steps": "One empty reply, failures up to the threshold, one more failure, then a good reply.",
+      "expected": ["The last verified record is unchanged.", "One IT incident at the threshold, not one per container.", "The good reply closes it.", "The threshold is configurable."],
+      "tests": ["tests.test_guardrails.GuardrailTests.test_empty_feed_keeps_the_last_verified_record", "tests.test_guardrails.GuardrailTests.test_failures_open_one_incident_at_the_threshold", "tests.test_guardrails.GuardrailTests.test_threshold_is_configurable", "tests.test_guardrails.GuardrailTests.test_feed_recovery_closes_the_incident"],
+      "gaps": [], "review_rows": ["H0-11"], "owner": "it"
+    },
+    {
+      "id": "H0-G18", "type": "guardrail", "title": "Terminal events and releases are not delivery",
+      "paths": ["native", "portal"],
+      "steps": "Duisburg terminal arrival, the ocean sequence through gate-out, collection before and after the three releases, delivery without and with a last-mile authorizer and a proof-of-delivery ID.",
+      "expected": ["No delivery from a terminal arrival, a gate-out or a release.", "Collection waits for the releases and is promoted when they are on file.", "Only an authorized last-mile confirmation with a proof-of-delivery ID verifies delivery.", "None of this appears in the pilot shipping view."],
+      "tests": ["tests.test_guardrails.GuardrailTests.test_terminal_arrival_is_not_delivery", "tests.test_guardrails.GuardrailTests.test_gate_out_in_sequence_is_not_delivery", "tests.test_guardrails.GuardrailTests.test_collection_waits_for_three_releases_then_promotes", "tests.test_guardrails.GuardrailTests.test_delivery_needs_last_mile_authorizer_and_pod", "tests.test_projection.ProjectionTests.test_shipping_view_shows_only_the_pilot_facts"],
+      "gaps": [], "review_rows": ["H0-6", "H0-8", "H0-9", "H0-10"], "owner": "houston_import_desk"
+    },
+    {
+      "id": "H0-G19", "type": "guardrail", "title": "Amendment after the pickup",
+      "paths": ["portal"],
+      "steps": "The customer changes the delivery place after the pickup verified.",
+      "expected": ["Stored facts unchanged.", "Verified pickup unchanged.", "The shipping view says a change is in review.", "One work item for the Duisburg export desk."],
+      "tests": ["tests.test_identity.IdentityTests.test_amendment_keeps_stored_facts_and_verified_pickup"],
+      "gaps": [], "review_rows": ["H0-12"], "owner": "basel_export_desk"
+    },
+    {
+      "id": "H0-G20", "type": "guardrail", "title": "Pause publication for the pilot scope",
+      "paths": ["publication control"],
+      "steps": "The Lead pauses ORG-MODEL-RHEIN, a fact is verified, then the Lead resumes. Pause again during the first send of a batch. An account manager tries to pause.",
+      "expected": ["No new notice attempt starts while paused. A send already started can finish.", "Resume sends each pending notice once.", "Only the Lead, the deputy or the sponsor can pause."],
+      "tests": ["tests.test_guardrails.GuardrailTests.test_lead_can_pause_and_resume_publication", "tests.test_guardrails.GuardrailTests.test_decision_rights_hold", "tests.test_guardrails.GuardrailTests.test_pause_during_first_send_stops_remaining_notices", "tests.test_guardrails.GuardrailTests.test_pause_applies_only_to_the_named_organization"],
+      "gaps": [], "review_rows": [], "owner": "integration_lead"
+    },
+    {
+      "id": "H0-G21", "type": "guardrail", "title": "Overdue pickup while the feed answers",
+      "paths": ["work queue"],
+      "steps": "No pickup arrives inside the agreed window (Kinward Freight sets it). Then the pickup verifies.",
+      "expected": ["One Operations item for the Duisburg export desk, not an IT incident.", "It closes when the pickup verifies.", "Without a window set by Kinward Freight the check refuses to run.", "An open feed incident holds overdue alerts for affected orders until the feed answers."],
+      "tests": ["tests.test_guardrails.GuardrailTests.test_overdue_pickup_is_one_operations_item_and_closes", "tests.test_guardrails.GuardrailTests.test_overdue_window_is_open_until_kinward_sets_it", "tests.test_guardrails.GuardrailTests.test_overdue_pickup_waits_for_affected_feed_to_recover"],
+      "gaps": [], "review_rows": [], "owner": "basel_export_desk"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "note": "Synthetic accounts for the prototype. Production reads accounts from CargoWise organizations and Kinward Freight's identity service.",
+  "accounts": [
+    {
+      "customer_code": "ALPHA-24017",
+      "organization": "MODEL-ALPHA",
+      "business_area": "MODEL-KINWARD-TEST",
+      "company": "Alpha Model Industries (test)",
+      "users": ["john.doe@alpha-model.example"]
+    },
+    {
+      "customer_code": "BETA-31552",
+      "organization": "MODEL-BETA",
+      "business_area": "MODEL-KINWARD-TEST",
+      "company": "Beta Model Trading (test)",
+      "users": ["jane.roe@beta-model.example"]
+    }
+  ]
+}

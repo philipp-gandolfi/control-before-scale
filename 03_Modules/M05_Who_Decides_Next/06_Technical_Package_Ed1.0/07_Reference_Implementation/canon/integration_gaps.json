@@ -1,0 +1,104 @@
+{
+  "_note": "Practitioner propositions about CargoWise, carried as tenant tests. Native behavior is OPEN at Kinward Freight until a week-zero demonstration shows it. Each gap has a manual control for the pilot.",
+  "gaps": [
+    {
+      "id": "G-01",
+      "rule": "Shipment Owner",
+      "proposition": "An operations staff field on the job, plus tasks for that staff code",
+      "limit": "A field is not a mandate: no deputy, limit or acceptance",
+      "control": "Roster and handover log kept by the Duty Lead",
+      "test": "W0-05",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-02",
+      "rule": "Desk queue",
+      "proposition": "Tasks assigned to a group survive an absence",
+      "limit": "No Duty Lead and no time-zone window",
+      "control": "Duty Lead triage at desk opening",
+      "test": "W0-05",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-03",
+      "rule": "Dynamic assignment",
+      "proposition": "Automatic task assignment rules in the workflow",
+      "limit": "Not tested at Kinward Freight; an automatic assignment can hide an absence",
+      "control": "Group assignment and human triage only",
+      "test": "W0-05",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-04",
+      "rule": "Received is not accepted",
+      "proposition": "Separate process types and an Accepted milestone",
+      "limit": "A label unless security or a task blocks the next step",
+      "control": "Staffed acceptance checkpoint; booking tasks withheld",
+      "test": "W0-03",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-05",
+      "rule": "Quote version",
+      "proposition": "Quote module with its own workflow",
+      "limit": "Issued version and calculation together are unconfirmed",
+      "control": "Read-back of the filed version before release",
+      "test": "W0-02",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-06",
+      "rule": "Bad pickup never a fact",
+      "proposition": "Pickup milestone not completed by the first cartage event and not published",
+      "limit": "Whether a first cartage event completes or publishes the pickup at Kinward Freight is not known",
+      "control": "Person completes pickup verified; unpublished",
+      "test": "W0-04",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-07",
+      "rule": "Delivery is not POD",
+      "proposition": "Delivery event and a document milestone for the POD eDoc type",
+      "limit": "Useless if an arrival trigger already emailed the customer",
+      "control": "Triggers to customers off",
+      "test": "W0-06",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-08",
+      "rule": "Billing-ready gate",
+      "proposition": "Internal milestone with conditions; Finance security on the receivable",
+      "limit": "A workflow condition does not replace the right to post",
+      "control": "Finance releases by checklist",
+      "test": "W0-07",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-09",
+      "rule": "One customer voice",
+      "proposition": "No dedicated one-voice control is known",
+      "limit": "Document and email actions can write to customers",
+      "control": "Outbound triggers off; human-approved drafts",
+      "test": "R05",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-10",
+      "rule": "Separated authorities",
+      "proposition": "Security groups, tolerances and customs module rights",
+      "limit": "A deputy does not inherit a limit by being assigned a task",
+      "control": "Mandate register with limits",
+      "test": "W0-07",
+      "status": "OPEN"
+    },
+    {
+      "id": "G-11",
+      "rule": "Dead feed versus late shipment",
+      "proposition": "Late-milestone exceptions",
+      "limit": "Whether a failed feed shows apart from late milestones is not known",
+      "control": "Integration health check before routing",
+      "test": "W0-04",
+      "status": "OPEN"
+    }
+  ]
+}

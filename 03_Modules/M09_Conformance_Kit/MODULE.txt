@@ -1,0 +1,41 @@
+M09  CONFORMANCE KIT
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+The machine-readable form of eight requirements for the vendor of the core system: 42 acceptance
+criteria across R1 to R8, rules, contracts and a conformance kit in Python that checks an
+implementation from the outside. It prescribes no build.
+
+FOR
+The vendor of the core system: product management, solution architecture, engineering, data, QA and
+security.
+
+START WITH
+CW1_Engineering_Pack/README.md.
+
+TESTS
+Suite M09: 305 tests with pytest. Working folder CW1_Engineering_Pack.
+In that folder alone, with Python 3.12 or later:
+    python -m pip install -e ".[test,http]"
+    pytest
+This gives 305 passed. With ".[test]" alone, pytest skips the test of the optional HTTP receiver:
+304 passed, 1 skipped.
+From the root of the kit, with the exact package versions in tools/env/py-m09.txt:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Two licenses. The conformance kit, that is pyproject.toml, src/ and the Python files in tests/ of
+CW1_Engineering_Pack, is licensed under the Apache License 2.0; see CW1_Engineering_Pack/LICENSE and
+CW1_Engineering_Pack/NOTICE. The requirements, contracts, rules, measure definitions, test data and
+other texts of this folder, this file included, are part of the licensee's kit from Gandolfi
+Insight. The licensee may pass this folder unchanged to the vendor of its core system, which may use
+those parts only for the conformance and design work agreed with the licensee. Keep LICENSE and
+NOTICE with the folder. It holds no customer figures, no prices and no board document.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- The pack was written as Annex D to a paper of the original delivery. The paper is not part of this
+  kit.

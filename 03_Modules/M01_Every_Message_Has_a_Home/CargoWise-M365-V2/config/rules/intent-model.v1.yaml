@@ -1,0 +1,37 @@
+# MODEL rule set for intent (IN5). Phrases are synthetic examples in EN, ES and FR, not tuned on any corpus.
+# Increment C2 replaces this file with the reviewed rule set; every change is a pull request with a second person.
+schema_version: rules.v1
+ruleset: intent-model
+version: "2026-11-28.1"
+rules:
+  - id: auto-submitted
+    priority: 10
+    when: {header_not: {auto_submitted: ["no"]}}
+    then: {class: noise_auto_reply}
+  - id: delivery-status-report
+    priority: 20
+    when: {content_type_prefix: "multipart/report"}
+    then: {class: noise_ndr}
+  - id: list-mail
+    priority: 30
+    when: {header_present: [list_unsubscribe]}
+    then: {class: noise_newsletter}
+  - id: quote-request
+    priority: 100
+    when:
+      language: [en, es, fr]
+      new_part_any: ["rate request", "request a quote", "quotation for", "solicitud de cotización", "cotización para", "demande de devis", "devis pour"]
+    then: {class: quote_or_rate_request}
+  - id: status-inquiry
+    priority: 110
+    when:
+      language: [en, es, fr]
+      new_part_any: ["where is", "status of", "any update", "dónde está", "estado de", "alguna novedad", "où en est", "des nouvelles"]
+    then: {class: status_inquiry}
+  - id: document-received
+    priority: 120
+    when:
+      language: [en, es, fr]
+      has_attachments: true
+      new_part_any: ["please find attached", "attached is", "adjunto", "adjuntamos", "ci-joint", "veuillez trouver"]
+    then: {class: document_received}

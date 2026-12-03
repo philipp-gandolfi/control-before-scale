@@ -1,0 +1,28 @@
+No,Question,Answer,RoleCode
+1,What is the Control Tower for?,"It runs the change: your program tasks, questions, blockers and weekly progress. CargoWise runs the freight.",CTL
+2,Where do I start?,Open the Control Tower in Teams. My Desk shows your role's work first.,CHAMP
+3,"What do Booked, In Transit and Delivered mean?","A program task is Booked when it lands on your desk, In Transit once work has started, and Delivered when it is finished. The six gates measure the whole program, not one task.",CTL
+4,What does Delivered record?,"Your name, the time and any evidence you added. If it was a mistake, tap Undo within five seconds, or Reopen under Delivered today.",CTL
+5,Do I need evidence for every program task?,No. Add evidence only where the task asks for it.,CTL
+6,Where do shipment documents and rates go?,In CargoWise and the approved operational systems. Never in the Control Tower.,CW
+7,Who answers my question?,Choose a role. Its holder or deputy answers; you do not need to find the right person.,CTL
+8,Does every answer become an FAQ?,"Yes, unless the person answering switches Add to FAQ off. Never put customer, shipment or rate details in a question or an answer.",CTL
+9,What if I cannot open my program task?,"Ask IT & Integration. Give the task title and the error, without customer information.",IT
+10,What happens when a question passes 48 hours?,It is marked Escalated and the Control Tower follows up. The role it was sent to still replies.,CTL
+11,What is the touchless rate?,"The share of process steps completed without manual work, measured by branch, product and week.",CTL
+12,Which steps count?,"Order intake, rate, carrier booking, documents, status, customs data, invoice and cost match.",CW
+13,Is a touchless step a touchless shipment?,No. A shipment can have automated steps and manual ones. The rate counts steps.,CTL
+14,What are we aiming for?,Day 120: 68% total and 84% in general cargo. Day 365: 95% in standard products. Project logistics is measured on its own.,CEO
+15,What happens when evidence is missing?,"A step the data cannot prove counts as manual, and the gap gets an owner.",CW
+16,When do I log a touch?,Whenever you step in by hand. Pick the main cause and keep the freight details in CargoWise.,BM
+17,Does a required check count as a manual touch?,"Yes. Log the real cause, such as Customs review required. A necessary check is still a manual step.",OPS
+18,What if no code fits?,"Choose Other reason and add a short note without shipment, customer or rate data.",CTL
+19,Can I quote from a carrier sheet that is not in CargoWise?,No. A rate that is not in CargoWise is not sold. Ask Rates & Master Data to load it first.,RATES
+20,Can the AI change rates or master data?,No. It prepares and flags. People approve.,RATES
+21,What happens when the AI is unsure?,The field goes to a person for review. The AI does not guess.,OPS
+22,Do customers have to use a new portal?,"No. EDI or API, portal, or email with PDF or Excel all work. Each route needs a tested handoff.",IT
+23,What if a direct lane is down?,"Use its recovery procedure, log the manual touch, and let IT restore and reconcile the lane.",IT
+24,Which code for a PDF we cannot read?,IN02 · Document unreadable. Ask for a legible copy and keep the document in CargoWise.,OPS
+25,Who checks an invoice difference?,"Finance & Billing, for differences outside the tolerance.",FIN
+26,Who hears about a blocker?,The owning role first. An unresolved blocker goes up the same day; the CEO decides within 48 hours.,BM
+27,What happens after Day 120?,"The CEO makes the Go or No-Go call. Then the next branches join in waves, trained by champions.",CEO

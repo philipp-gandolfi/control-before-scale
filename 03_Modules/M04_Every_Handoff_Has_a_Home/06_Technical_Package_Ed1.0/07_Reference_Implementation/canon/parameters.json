@@ -1,0 +1,26 @@
+{
+  "feed_failure_threshold": {
+    "value": 3,
+    "status": "PROPOSAL",
+    "owner": "it",
+    "rule": "Consecutive failed retrievals on one feed before one IT incident. A valid empty reply resets the count and keeps the last verified record. Configurable."
+  },
+  "time_compare_precision": {
+    "value": "minute",
+    "status": "PROPOSAL",
+    "owner": "integration_lead",
+    "rule": "Occurrence times are compared and published at minute precision in UTC. Each observation keeps its raw time for audit."
+  },
+  "pickup_overdue_window_minutes": {
+    "value": null,
+    "status": "OPEN",
+    "owner": "basel_export_desk",
+    "rule": "Kinward Freight sets the window. Tests pass a MODEL value explicitly. While the feed answers, an overdue pickup is an Operations item, not an IT incident."
+  },
+  "evidence_id_hex_length": {
+    "value": 12,
+    "status": "PROPOSAL",
+    "owner": "it",
+    "rule": "Length of the hash part of evidence IDs, receipt IDs, retry tokens and work item IDs in the model. Production may choose a longer value."
+  }
+}

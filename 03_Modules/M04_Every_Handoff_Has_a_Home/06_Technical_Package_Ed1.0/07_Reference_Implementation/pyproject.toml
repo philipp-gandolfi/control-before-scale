@@ -1,0 +1,16 @@
+[project]
+name = "handoff-home"
+version = "0.1.0-prework"
+description = "Every Handoff Has a Home: offline reference implementation (MODEL data only)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+check = ["coverage>=7", "jsonschema>=4", "pytest>=8"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/handoff_home"]
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:"]

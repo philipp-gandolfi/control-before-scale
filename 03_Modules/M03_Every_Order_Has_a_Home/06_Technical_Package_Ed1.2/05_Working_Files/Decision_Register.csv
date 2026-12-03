@@ -1,0 +1,11 @@
+﻿ID,Decision,Accountable role,Due at,Evidence required,Status,Decision and date,Evidence reference
+D01,Authorize the A0 test session and name the pilot owner and backup,Leadership sponsor,G0,Signed motion; named coverage at both ends of the lane,OPEN,,
+D02,Commission Stage 1 from Gandolfi Insight or run A0 with Kinward Freight's own team,Leadership sponsor,G0,"Accepted offer from Gandolfi Insight, or a written decision to proceed internally",OPEN,,
+D03,"Confirm Enterprise, license and test scope",CargoWise administrator,G0,Applicable entitlement; permitted test roles; read and write operations,OPEN,,
+D04,"Choose one lane, carrier and customer scope",Pilot owner,G0,Comparable volume; an eligible account; support at origin and destination,OPEN,,
+D05,Establish the order reference and the accepted-quote evidence,CargoWise administrator,A0,A0-1.1 to A0-1.8 recorded; CargoWise_Mapping.csv approved,OPEN,,
+D06,Confirm carrier evidence and the supported route,Integration owner,A0,A0-2.1 to A0-2.8 recorded; Carrier_Profile.csv approved,OPEN,,
+D07,"Select the existing customer view, CargoWise Neo or a bounded change",Pilot owner,A0,"A0 result under eoh.acceptance; entitlement; support owner; the uncovered gap, if any",OPEN,,
+D08,Approve access and Finance release rules,IT access owner,G1,Access_Matrix.csv signed by IT and Finance; R05 passed,OPEN,,
+D09,"Sign baseline, targets, windows and fallback",Pilot owner,G1,Measurement charter; baseline in Pilot_Scorecard.csv; approved windows in Carrier_Profile.csv; R07 passed,OPEN,,
+D10,"Choose the next lane, a targeted repair or closure",Leadership sponsor,G2,Scorecard over the charter period; exceptions; release history; handover owner,OPEN,,

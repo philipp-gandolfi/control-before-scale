@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/work-item.v1.json",
+  "title": "Work item",
+  "description": "One exception in the existing Kinward Freight work queue, with one accountable owner and a backup.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "item_id",
+    "kind",
+    "owner_role",
+    "owner",
+    "backup",
+    "opened_at",
+    "due_at",
+    "refs",
+    "reason",
+    "next_action",
+    "status",
+    "closed_at",
+    "closure"
+  ],
+  "properties": {
+    "contract": {
+      "const": "work-item.v1"
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "kind": {
+      "enum": [
+        "intake",
+        "master_data",
+        "amendment",
+        "missing_milestone",
+        "evidence_review",
+        "feed_incident",
+        "invoice",
+        "publication_hold"
+      ]
+    },
+    "owner_role": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "backup": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "opened_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "due_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[ -~]{1,80}$",
+        "description": "Printable ASCII reference"
+      }
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "next_action": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "status": {
+      "enum": [
+        "open",
+        "closed"
+      ]
+    },
+    "closed_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closure": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

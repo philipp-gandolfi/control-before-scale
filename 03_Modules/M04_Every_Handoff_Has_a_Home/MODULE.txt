@@ -1,0 +1,34 @@
+M04  EVERY HANDOFF HAS A HOME
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+Each handoff between desks along a shipment gets an owner, a deadline and the evidence it needs. One
+canon (canon/*.json) holds scope, facts, identity, route, time, labels, access, cases and open
+points; the model rules, the SQLite store, the documents and the working files are built from it.
+
+FOR
+Developers, the CargoWise administrator, the pilot owner and Operations.
+
+START WITH
+06_Technical_Package_Ed1.0/00_Start_Here.txt, then 07_Reference_Implementation/README.md and
+canon/README.md.
+
+TESTS
+Suite M04: 113 tests with unittest. Working folder
+06_Technical_Package_Ed1.0/07_Reference_Implementation, environment tools/env/py-core.txt.
+In that folder alone:
+    python -B -m unittest discover -s tests -t .
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- The tools that rendered the original delivery (render_pdfs.py, make_zip.py) still name its
+  leadership pages and offer. They are kept because the tested build depends on them; their outputs
+  are not part of this kit.

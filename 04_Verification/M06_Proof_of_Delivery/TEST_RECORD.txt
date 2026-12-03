@@ -1,0 +1,85 @@
+M06  PROOF OF DELIVERY · TEST RECORD
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+This record sets out how the workbook ProofOfDelivery.xlsx was tested in the original delivery and
+what is still open. It is translated and shortened from the test report of 25 November 2026. The
+84 formula and check cases and the test script belong to that delivery and are not part of this
+kit, so the kit cannot rerun the formula test. The 25 host cases are part of the kit:
+HOST_CASES.json holds them in English with their protocol, fixtures and expected values, together
+with fixture F08 for case E03. All test data were invented and marked MODEL.
+
+
+WHAT WAS TESTED
+
+The formulas of the workbook, version 1.0, in LibreOffice 24.2. For every case, a script wrote the
+inputs into Settings and the tables, recalculated the workbook and read Calc_Items, Calc_KPI, all
+ck_ names, ck_TopLate, the 26 checks and the order of the views. Every value was compared twice:
+with the expected value in the test plan and with an independent check model written from the
+build specification without looking at the workbook's formulas.
+
+
+RESULT
+
+Formula and check cases       84 of 84 passed: 49 formula cases (F01 to F49) and 35 check cases
+                              (C01 to C32, C04_DATE, C04_NUMBER and C22_EQUAL)
+Counter-checks                35 of 35 passed, one near miss for each check case
+Additional cases              3 of 3 passed: snapshot comparison, a run without snapshot, ranks
+                              and the edges of the 90-day window
+Values compared               30,949: 8,604 against the test plan, 22,345 against the check model
+Deviations                    0, after one correction of the test plan (below)
+Cells with an Excel error     none in any case; final check of the delivered file: 471,752
+                              formulas, 0 errors
+Load test                     all tables filled to capacity, among them 2,000 Catalog rows,
+                              100,000 Snapshot rows and 50,000 Log rows
+Full recalculation            about 3 seconds at full capacity, 0.6 seconds after one entry
+                              (LibreOffice, two processor cores)
+Excel limits                  longest formula 937 characters, deepest nesting 12 levels; Excel
+                              allows 8,192 and 64
+
+The correction. Case C04_DATE writes PlannedEnd as text on purpose, and the plan expected only
+check CHK04. Text is not a date, so the effective end is missing and the measure stays Booked;
+check CHK14 must report it as well. The workbook calculates this way. The plan and the check model
+were corrected; case C04_NUMBER is treated the same way.
+
+
+OPEN: ACCEPTANCE IN EXCEL
+
+Only a Windows PC with desktop Excel 2016 or later can check these points.
+
+1. The workbook opens without a repair message, recalculates on opening, and the calculation time
+   holds.
+2. The host checks H01 to H23 for the VBA layer: import and compile the modules, install the
+   buttons in ck_ButtonArea (VBA_Source/Installation.md and VBA_Source/Host_Checks_H01_H23.md).
+3. The 25 host cases in HOST_CASES.json:
+   Import (9)          I01 valid import with new ids
+                       I02 an error changes only the import report
+                       I03 a new edition keeps rows and execution data
+                       I04 POD and Proven protect the five protected fields
+                       I05 an id missing from the manifest is kept
+                       I06 the backup fails before anything is taken over
+                       I07 an existing id gets its missing execution row
+                       I08 cancelling on warnings keeps the old report too
+                       I09 a runtime error after written values rolls everything back
+   Edit log (6)        L01 known old date value and an unchanged entry
+                       L02 201 cells create one bulk entry
+                       L03 an old value outside the selection stays unknown
+                       L04 the log uses the Windows login
+                       L05 an invalid LogUserSource falls back to the login
+                       L06 exactly 200 cells create 200 edit rows
+   Snapshot (4)        S01 replace a month
+                       S02 replace an older month
+                       S03 append a new month only
+                       S04 decline the replacement of a snapshot month
+   Monthly report (3)  M01 with classic Outlook; the draft is checked, not sent
+                       M02 without classic Outlook
+                       M03 decline a replacement
+   Environment (3)     E01 Excel 2016 opens the workbook without repair
+                       E02 LibreOffice calculates the formula fixtures
+                       E03 the core works with macros disabled
+4. The AutoFilter on Register with sheet protection, the input help and the printing of the views
+   down to the last used row.
+
+Case M01 compares the monthly brief byte by byte with M01_Brief_expected.txt: UTF-8 with BOM,
+CRLF line endings, 117 lines for workbook 1.0. Case E02 needs the formula fixtures F01 to F49,
+which are not part of this kit; the LibreOffice run recorded above stands for it. The decision on
+acceptance and its result belong to the company that runs the workbook.

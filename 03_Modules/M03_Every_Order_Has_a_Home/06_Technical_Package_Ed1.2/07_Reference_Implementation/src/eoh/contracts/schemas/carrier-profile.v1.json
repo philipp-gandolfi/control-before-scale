@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/carrier-profile.v1.json",
+  "title": "Carrier profile",
+  "description": "The pinned, approved profile of one carrier connection. Credentials never appear here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "provider",
+    "lane",
+    "enterprise",
+    "path",
+    "interface",
+    "booking_evidence",
+    "event_classes",
+    "delivery_mode",
+    "failure_window_minutes",
+    "reconciliation_times_local",
+    "time_zone",
+    "milestone_windows_hours",
+    "secret_reference",
+    "approved_by",
+    "approved_at"
+  ],
+  "properties": {
+    "contract": {
+      "const": "carrier-profile.v1"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "lane": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "enterprise": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "path": {
+      "enum": [
+        "cargowise-native",
+        "approved-edi",
+        "direct-provider"
+      ]
+    },
+    "interface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "revision"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        }
+      },
+      "description": "The pinned interface, for example DCSA Track & Trace 2.2.0 and the carrier's profile revision"
+    },
+    "booking_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[ -~]{1,80}$",
+        "description": "Printable ASCII reference"
+      }
+    },
+    "event_classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "shipment",
+          "transport",
+          "equipment"
+        ]
+      }
+    },
+    "delivery_mode": {
+      "enum": [
+        "poll",
+        "push",
+        "edi"
+      ]
+    },
+    "poll_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "overlap_minutes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failure_window_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reconciliation_times_local": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      }
+    },
+    "time_zone": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+/[A-Za-z_]+$"
+    },
+    "milestone_windows_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "loaded",
+        "arrived"
+      ],
+      "properties": {
+        "loaded": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "arrived": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "secret_reference": {
+      "type": "string",
+      "pattern": "^vault:[A-Za-z0-9/_-]+$",
+      "description": "A pointer into Kinward Freight's secret store, never the secret"
+    },
+    "approved_by": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "approved_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    }
+  }
+}

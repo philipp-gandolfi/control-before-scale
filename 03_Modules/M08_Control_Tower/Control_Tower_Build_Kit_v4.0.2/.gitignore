@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.part
+BK09_log_*.txt
+BK09_plan_*.txt

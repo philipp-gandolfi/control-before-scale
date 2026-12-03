@@ -1,0 +1,47 @@
+# R1 Intake once: rules the intake must enforce. Outcomes and tests, not a build.
+# Source: "From Case Study to Co-Author", chapter 03 and Annex A; Run It Like a Shipment, Ed. 1.0.
+status: PROPOSAL
+requirement: R1
+tests: tests/features/R1-intake-once.feature
+
+lanes:
+  - code: edi_api
+    who_uses_it: large customers with structured messages
+  - code: portal
+    who_uses_it: customers entering orders in a portal or structured form
+  - code: ai_inbox
+    who_uses_it: everyone else, by email with a PDF or a spreadsheet
+single_door: all lanes land the job in CargoWise through one intake (eAdaptor in Kinward Freight's design)
+
+checks_before_the_job_is_usable:
+  - id: R1-CHK-1
+    check: required fields present for the service ordered
+    on_fail: step.exception, reason family data_unavailable
+  - id: R1-CHK-2
+    check: party, location and service resolved against CargoWise master data
+    on_fail: step.exception, reason family data_unavailable or data_conflict; never create a party
+  - id: R1-CHK-3
+    check: resent order recognized
+    duplicate_key: [customer organization, customer reference, intake lane]   # assumption A-02
+    on_match: update the existing job; record the message as a new source
+    cross_lane_match: flag as a possible duplicate for a person to decide; no automatic merge
+
+field_states:
+  confirmed: the system stands behind the value; the source reference is stored on the field
+  unconfirmed: the value is proposed but not confirmed; it is shown with its source beside it
+  corrected: a person changed the value; actor, reason and time are stored
+rules:
+  - A value the reader is unsure of is stored as unconfirmed, never as confirmed.
+  - Correcting one field never requires re-entering confirmed fields.
+  - Any human change to a confirmed field makes the order intake step manual for the touchless measure.
+
+intake_agent_constraints:
+  owner: a named person who can explain the agent's scope, inspect its behavior and stop it
+  may: [read, prepare, propose values, flag uncertain fields]
+  may_not:
+    - approve its own work
+    - change a rate
+    - change a customer record
+    - send anything in the forwarder's name beyond approved automatic messages
+
+measure: M-R1-01

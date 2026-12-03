@@ -1,0 +1,70 @@
+# MODEL pilot configuration for HOU-01 in shadow mode (config.v1, revision 5).
+schema_version: config.v1
+mode: shadow
+stages:
+  L1_categories: false
+  L2_drafts: false
+  L3_moves: false
+steps:
+  IN1: true
+  IN2: true
+  IN3: true
+  IN4: true
+  IN5: true
+  IN6: true
+  IN7: true
+  IN8: true
+  IN9: true
+mailboxes:
+- code: OCEAN-IMPORT-HOU01
+  team_code: OCEAN-IMPORT
+  kind: shared
+  frozen: false
+  template: ocean-import-clerk@5
+calendar:
+  time_zone: America/Chicago
+  business_days:
+  - Mon
+  - Tue
+  - Wed
+  - Thu
+  - Fri
+  opens: 08:00
+  closes: '17:00'
+review_list:
+  deadline_business_hours: 8
+  fail_open: true
+readmodel:
+  max_age_minutes: 60
+caps:
+  mime_bytes: 157286400
+  parts: 100
+  messages_per_mailbox_per_minute: 120
+budgets:
+  graph_calls_per_10min_per_mailbox: 8000
+  graph_concurrency_per_mailbox: 4
+  graph_calls_per_10min_per_tenant: 20000
+languages:
+  active:
+  - en
+  - es
+  - fr
+  prepared:
+  - de
+  - pt
+classifier: none
+acceptance:
+  T3_rbac_denial: true
+  T2_sent_item_copies: true
+  EM05_Q02_list_unique: false
+  EM05_Q03_draft_property: false
+  EM08_Q14_draft_token_on_create: false
+  T25_category_reconcile: false
+  folder_property_write: false
+  clean_shadow_run: false
+  scorecard_send_lost_response: false
+list_projection: false
+scorecard:
+  send_mail: false
+teams_posts: false
+edocs_write: false

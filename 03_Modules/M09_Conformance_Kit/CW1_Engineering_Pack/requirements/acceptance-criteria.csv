@@ -1,0 +1,43 @@
+criterion_id,requirement_id,priority,criterion,verification,cw1_class,cw1_answer,wisetech_owner,kinward_owner,status
+R1-AC1,R1,Must,A repeated customer reference on the same lane does not create a second job.,tests/features/R1-intake-once.feature @R1-AC1,,,,,PROPOSAL
+R1-AC2,R1,Must,"A field the system cannot confirm is stored as unconfirmed, not guessed.",tests/features/R1-intake-once.feature @R1-AC2,,,,,PROPOSAL
+R1-AC3,R1,Must,A person can correct one flagged field without re-entering confirmed fields.,tests/features/R1-intake-once.feature @R1-AC3,,,,,PROPOSAL
+R1-AC4,R1,Must,The source message or document stays attached to the job and to the field it informed.,tests/features/R1-intake-once.feature @R1-AC4,,,,,PROPOSAL
+R1-AC5,R1,Must,"Every lane resolves party, location and service against CargoWise master data before the job is usable. A failed match stops the step; it never invents a party.",tests/features/R1-intake-once.feature @R1-AC5,,,,,PROPOSAL
+R2-AC1,R2,Must,A quote or a job charge can draw on a rate only if the rate is approved and valid on the job date.,tests/features/R2-governed-rates.feature @R2-AC1,,,,,PROPOSAL
+R2-AC2,R2,Must,A file ingest produces a review set. It does not overwrite live rows until a named role accepts it.,tests/features/R2-governed-rates.feature @R2-AC2,,,,,PROPOSAL
+R2-AC3,R2,Must,A replacement states the window it replaces and cannot silently shorten or extend another window.,tests/features/R2-governed-rates.feature @R2-AC3,,,,,PROPOSAL
+R2-AC4,R2,Must,The owning business unit is recorded on the row. Other units can rate with it but cannot change it.,tests/features/R2-governed-rates.feature @R2-AC4,,,,,PROPOSAL
+R2-AC5,R2,Must,"When no valid rate exists, the step stops as an exception with a reason. It never falls through to a hand-typed rate without a recorded override.",tests/features/R2-governed-rates.feature @R2-AC5,,,,,PROPOSAL
+R3-AC1,R3,Should,"Each agreed measure has one definition, one denominator and one place where it is calculated.",tests/features/R3-one-steering-line.feature @R3-AC1,,,,,PROPOSAL
+R3-AC2,R3,Should,"A board figure can be traced to the branch and the step that produced it, or it is marked as not traceable.",tests/features/R3-one-steering-line.feature @R3-AC2,,,,,PROPOSAL
+R3-AC3,R3,Should,"Product classes such as standard, general cargo and project logistics can be filtered without mixing their rates.",tests/features/R3-one-steering-line.feature @R3-AC3,,,,,PROPOSAL
+R3-AC4,R3,Should,A source week that has not arrived shows as not received. The previous week is never repeated as current.,tests/features/R3-one-steering-line.feature @R3-AC4,,,,,PROPOSAL
+R3-AC5,R3,Should,"A change of definition is versioned, with its effective date visible beside the trend.",tests/features/R3-one-steering-line.feature @R3-AC5,,,,,PROPOSAL
+R4-AC1,R4,Must,"The system applies a versioned default table, keyed at least by Incoterm, that the customer owns and can change by effective date.",tests/features/R4-profit-split.feature @R4-AC1,,,,,PROPOSAL
+R4-AC2,R4,Must,"An override stores the rule result, the new result, the reason, the actor and the time on the job.",tests/features/R4-profit-split.feature @R4-AC2,,,,,PROPOSAL
+R4-AC3,R4,Must,An override outside the governed band cannot post without a completed approval workflow. Kinward Freight proposes a band of plus or minus 10%.,tests/features/R4-profit-split.feature @R4-AC3,,,,,PROPOSAL
+R4-AC4,R4,Must,Both units read the same posted figures. No spreadsheet is needed to explain a difference.,tests/features/R4-profit-split.feature @R4-AC4,,,,,PROPOSAL
+R4-AC5,R4,Must,"A correction is a new posting linked to the original, never a silent edit.",tests/features/R4-profit-split.feature @R4-AC5,,,,,PROPOSAL
+R5-AC1,R5,Should,The extract delivers new and changed records since a watermark and can be reconciled to a full snapshot.,tests/features/R5-analysis-extract.feature @R5-AC1,,,,,PROPOSAL
+R5-AC2,R5,Should,Every field maps to a CargoWise source field under a schema version.,tests/features/R5-analysis-extract.feature @R5-AC2,,,,,PROPOSAL
+R5-AC3,R5,Should,"An agreed sample of jobs matches the job on screen for the fields in scope, or the difference is explained.",tests/features/R5-analysis-extract.feature @R5-AC3,,,,,PROPOSAL
+R5-AC4,R5,Should,The default steering extract excludes document bodies and free-text customer messages.,tests/features/R5-analysis-extract.feature @R5-AC4,,,,,PROPOSAL
+R5-AC5,R5,Should,Consumers are registered. An unregistered destination cannot pull the extract.,tests/features/R5-analysis-extract.feature @R5-AC5,,,,,PROPOSAL
+R6-AC1,R6,Must,"The step set is fixed: order intake, rate, carrier booking, documents, status, customs data, invoice, cost match. A step that does not apply to a job is marked not applicable and leaves the denominator.","tests/features/R6-touchless-measured.feature @R6-AC1; golden: C07, C12",,,,,PROPOSAL
+R6-AC2,R6,Must,"Each completion records an actor type of human, agent or system, a time in UTC and an actor identity. Agent and system are never merged into ""automatic.""","tests/features/R6-touchless-measured.feature @R6-AC2; contract example invalid/02; golden: C01, C02, C18",,,,,PROPOSAL
+R6-AC3,R6,Must,A human completion or override requires a reason code from a versioned set.,"tests/features/R6-touchless-measured.feature @R6-AC3; contract example invalid/01; golden: C03, C06",,,,,PROPOSAL
+R6-AC4,R6,Must,A step without a completion record counts as manual. It is neither dropped nor imputed.,"tests/features/R6-touchless-measured.feature @R6-AC4; golden: C05, C11",,,,,PROPOSAL
+R6-AC5,R6,Must,"Repeated touches add events, not steps. Each step counts once in the denominator.",tests/features/R6-touchless-measured.feature @R6-AC5; golden: C04,,,,,PROPOSAL
+R6-AC6,R6,Must,"CargoWise returns the rate for a stated scope (branch, product class, week) without a customer-built engine. A customer cockpit may display it; it does not recalculate it.",tests/features/R6-touchless-measured.feature @R6-AC6; golden: expected-rates.csv,,,,,PROPOSAL
+R7-AC1,R7,Must,"The event contract in Annex B is published on a supported channel, not only as a file the customer builds.",tests/features/R7-governed-events.feature @R7-AC1,,,,,PROPOSAL
+R7-AC2,R7,Must,A subscriber is an explicit grant. The default is none.,tests/features/R7-governed-events.feature @R7-AC2,,,,,PROPOSAL
+R7-AC3,R7,Must,"The default payload excludes commercial amounts, cargo descriptions and document bodies. Evidence references resolve only inside CargoWise.","tests/features/R7-governed-events.feature @R7-AC3; contract examples invalid/03, invalid/08",,,,,PROPOSAL
+R7-AC4,R7,Must,Events are append-only. A correction is a new event that cites the one it corrects.,"tests/features/R7-governed-events.feature @R7-AC4; golden: C13, C14",,,,,PROPOSAL
+R7-AC5,R7,Must,"A delivery failure is visible to the subscriber's owner, and the job never waits for a customer's program.",tests/features/R7-governed-events.feature @R7-AC5,,,,,PROPOSAL
+R7-AC6,R7,Must,Every message carries its schema version. A breaking change is a new version.,tests/features/R7-governed-events.feature @R7-AC6; contract: schema_version const,,,,,PROPOSAL
+R8-AC1,R8,Must (gate); Should (project logistics),"A customer-defined compliance condition can block a named milestone. An override needs a named role, a reason and a record. A silent bypass fails the test.",tests/features/R8-hard-cases.feature @R8-AC1,,,,,PROPOSAL
+R8-AC2,R8,Must (gate); Should (project logistics),"Classification and risk reviews write their result onto the job, with the source relied on.",tests/features/R8-hard-cases.feature @R8-AC2,,,,,PROPOSAL
+R8-AC3,R8,Must (gate); Should (project logistics),"Project jobs carry a product class that removes them from the general-cargo denominator, and their applicable steps are declared.",tests/features/R8-hard-cases.feature @R8-AC3; golden: C12,,,,,PROPOSAL
+R8-AC4,R8,Must (gate); Should (project logistics),Standard and project rates can be requested separately for the same week. Neither is a blend.,tests/features/R8-hard-cases.feature @R8-AC4; golden: expected-rates.csv scopes,,,,,PROPOSAL
+R8-AC5,R8,Must (gate); Should (project logistics),"The gate and the class are configuration and data, not code written for one customer.",tests/features/R8-hard-cases.feature @R8-AC5,,,,,PROPOSAL

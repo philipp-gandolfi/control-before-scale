@@ -1,0 +1,1379 @@
+{
+ "kit": "Kinward Freight Control Tower · Build Kit v4",
+ "made": "2026-11-26",
+ "note": "Generated from the kit's single source. Do not edit by hand: change BK01 and regenerate.",
+ "lists": [
+  {
+   "title": "Branches",
+   "kind": "list",
+   "url": "/Lists/Branches",
+   "description": "One row per branch, plus ALL for company roles.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": true,
+     "validation": {
+      "formula": "=AND(EXACT([BranchCode],UPPER([BranchCode])),LEN([BranchCode])>=2,LEN([BranchCode])<=12,ISERROR(FIND(\" \",[BranchCode])))",
+      "message": "Use 2 to 12 capitals, no spaces."
+     }
+    },
+    {
+     "name": "City",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Country",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Wave",
+     "type": "Choice",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "default": "Pilot",
+     "choices": [
+      "Pilot",
+      "Wave 1",
+      "Wave 2",
+      "Wave 3",
+      "Wave 4"
+     ]
+    },
+    {
+     "name": "CurrentGate",
+     "type": "Choice",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "default": "Booked",
+     "choices": [
+      "Booked",
+      "Picked up",
+      "In Transit",
+      "Arrived",
+      "Delivered",
+      "Proof of Delivery"
+     ]
+    },
+    {
+     "name": "Active",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "1"
+    },
+    {
+     "name": "GoLive",
+     "type": "DateTime",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "Title",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "Wave",
+      "CurrentGate",
+      "Active",
+      "GoLive"
+     ]
+    }
+   ],
+   "seed": {
+    "file": "BK02_seed_Branches.csv",
+    "key": "BranchCode"
+   }
+  },
+  {
+   "title": "Roles",
+   "kind": "list",
+   "url": "/Lists/Roles",
+   "description": "The twelve roles of the Landscape Map.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "RoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": true,
+     "validation": {
+      "formula": "=AND(EXACT([RoleCode],UPPER([RoleCode])),LEN([RoleCode])>=2,LEN([RoleCode])<=12,ISERROR(FIND(\" \",[RoleCode])))",
+      "message": "Use 2 to 12 capitals, no spaces."
+     }
+    },
+    {
+     "name": "ShortName",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "HolderTitle",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Mission",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "CustodianRoleCode",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Layer",
+     "type": "Choice",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "choices": [
+      "Steering",
+      "Branch",
+      "Build",
+      "Operations",
+      "Outside"
+     ]
+    },
+    {
+     "name": "IsDigital",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "IsExternal",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "SortRank",
+     "type": "Number",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "SortRank",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "RoleCode",
+      "ShortName",
+      "Layer",
+      "SortRank"
+     ]
+    }
+   ],
+   "seed": {
+    "file": "BK02_seed_Roles.csv",
+    "key": "RoleCode"
+   }
+  },
+  {
+   "title": "ReasonCodes",
+   "kind": "list",
+   "url": "/Lists/ReasonCodes",
+   "description": "The twenty reasons for a manual touch. Codes are never renamed.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Code",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": true,
+     "validation": {
+      "formula": "=AND(EXACT([Code],UPPER([Code])),LEN([Code])>=3,LEN([Code])<=24,ISERROR(FIND(\" \",[Code])))",
+      "message": "Use 3 to 24 capitals, no spaces."
+     }
+    },
+    {
+     "name": "Step",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "choices": [
+      "Order intake",
+      "Rate",
+      "Carrier booking",
+      "Documents",
+      "Status",
+      "Customs data",
+      "Invoice",
+      "Cost match",
+      "Any step"
+     ]
+    },
+    {
+     "name": "OwnerRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Active",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "1"
+    },
+    {
+     "name": "SortRank",
+     "type": "Number",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "SortRank",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "Code",
+      "Step",
+      "OwnerRoleCode",
+      "Active"
+     ]
+    }
+   ],
+   "seed": {
+    "file": "BK02_seed_ReasonCodes.csv",
+    "key": "Code"
+   }
+  },
+  {
+   "title": "Milestones",
+   "kind": "list",
+   "url": "/Lists/Milestones",
+   "description": "Six rows, the six gates. No more.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Code",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": true
+    },
+    {
+     "name": "GateDay",
+     "type": "Number",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "TargetTotal",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "TargetGC",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "TargetNote",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "IsGate",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "1"
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "GateDay",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "Code",
+      "GateDay",
+      "TargetTotal",
+      "TargetGC",
+      "TargetNote"
+     ]
+    }
+   ],
+   "seed": {
+    "file": "BK02_seed_Milestones.csv",
+    "key": "Code"
+   }
+  },
+  {
+   "title": "RoleHolders",
+   "kind": "list",
+   "url": "/Lists/RoleHolders",
+   "description": "Who holds which role in which branch. The Control Tower Lead keeps it.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Branch",
+     "type": "Lookup",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "lookup": {
+      "list": "Branches",
+      "show": "Title",
+      "restrict": true
+     }
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Role",
+     "type": "Lookup",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "lookup": {
+      "list": "Roles",
+      "show": "Title",
+      "restrict": true
+     }
+    },
+    {
+     "name": "RoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Person",
+     "type": "User",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "PersonEmail",
+     "type": "Text",
+     "required": false,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "IsPrimary",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "1"
+    },
+    {
+     "name": "ActiveFrom",
+     "type": "DateOnly",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "default": "[today]"
+    },
+    {
+     "name": "ActiveTo",
+     "type": "DateOnly",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "Holders",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "BranchCode",
+       "ascending": true
+      },
+      {
+       "column": "RoleCode",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "RoleCode",
+      "PersonEmail",
+      "IsPrimary",
+      "ActiveFrom",
+      "ActiveTo"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tasks",
+   "kind": "list",
+   "url": "/Lists/Tasks",
+   "description": "The program tasks. Never a shipment.",
+   "versions": 50,
+   "members": "Work",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "TaskCode",
+     "type": "Text",
+     "required": false,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Branch",
+     "type": "Lookup",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "lookup": {
+      "list": "Branches",
+      "show": "Title",
+      "restrict": true
+     }
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "OwnerRole",
+     "type": "Lookup",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "lookup": {
+      "list": "Roles",
+      "show": "Title",
+      "restrict": false
+     }
+    },
+    {
+     "name": "OwnerRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Assignee",
+     "type": "User",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "AssigneeEmail",
+     "type": "Text",
+     "required": false,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "RequestedBy",
+     "type": "User",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "RequestedByEmail",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "RequestedByRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Status",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "default": "Booked",
+     "choices": [
+      "Booked",
+      "In Transit",
+      "Delivered"
+     ]
+    },
+    {
+     "name": "Due",
+     "type": "DateTime",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "MilestoneCode",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Hot",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "ProofRequired",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "ProofHint",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "ProofOnFile",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "ProofLink",
+     "type": "URL",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "ClosedOn",
+     "type": "DateTime",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "NotifySent",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    },
+    {
+     "name": "Notes",
+     "type": "Note",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "Open",
+     "default": true,
+     "filter": {
+      "op": "Neq",
+      "column": "Status",
+      "value": "Delivered",
+      "type": "Choice"
+     },
+     "sort": [
+      {
+       "column": "Due",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "TaskCode",
+      "BranchCode",
+      "OwnerRoleCode",
+      "Status",
+      "Due",
+      "Created"
+     ]
+    },
+    {
+     "title": "Delivered",
+     "default": false,
+     "filter": {
+      "op": "Eq",
+      "column": "Status",
+      "value": "Delivered",
+      "type": "Choice"
+     },
+     "sort": [
+      {
+       "column": "Created",
+       "ascending": false
+      }
+     ],
+     "columns": [
+      "Title",
+      "TaskCode",
+      "BranchCode",
+      "OwnerRoleCode",
+      "Status",
+      "Due",
+      "Created"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Questions",
+   "kind": "list",
+   "url": "/Lists/Questions",
+   "description": "Questions to a role, never to a person.",
+   "versions": 50,
+   "members": "Work",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Body",
+     "type": "Note",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "ToRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "AskedBy",
+     "type": "User",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "AskedByEmail",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "AskedByRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Assignee",
+     "type": "User",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "AssigneeEmail",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Status",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "default": "Open",
+     "choices": [
+      "Open",
+      "Answered",
+      "Escalated"
+     ]
+    },
+    {
+     "name": "Due",
+     "type": "DateTime",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Escalated",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "0"
+    }
+   ],
+   "views": [
+    {
+     "title": "Waiting",
+     "default": true,
+     "filter": {
+      "op": "Neq",
+      "column": "Status",
+      "value": "Answered",
+      "type": "Choice"
+     },
+     "sort": [
+      {
+       "column": "Due",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "ToRoleCode",
+      "Status",
+      "Due",
+      "Created"
+     ]
+    },
+    {
+     "title": "Answered",
+     "default": false,
+     "filter": {
+      "op": "Eq",
+      "column": "Status",
+      "value": "Answered",
+      "type": "Choice"
+     },
+     "sort": [
+      {
+       "column": "Created",
+       "ascending": false
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "ToRoleCode",
+      "Status",
+      "Due",
+      "Created"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Answers",
+   "kind": "list",
+   "url": "/Lists/Answers",
+   "description": "This list is the FAQ. There is no second FAQ list.",
+   "versions": 50,
+   "members": "Work",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Body",
+     "type": "Note",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "QuestionLink",
+     "type": "Lookup",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "lookup": {
+      "list": "Questions",
+      "show": "Title",
+      "restrict": true
+     }
+    },
+    {
+     "name": "QuestionId",
+     "type": "Number",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "QuestionTitle",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "RoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "AnsweredBy",
+     "type": "User",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "InFAQ",
+     "type": "Boolean",
+     "required": false,
+     "indexed": false,
+     "unique": false,
+     "default": "1"
+    }
+   ],
+   "views": [
+    {
+     "title": "FAQ",
+     "default": true,
+     "filter": {
+      "op": "Eq",
+      "column": "InFAQ",
+      "value": "1",
+      "type": "Boolean"
+     },
+     "sort": [
+      {
+       "column": "Created",
+       "ascending": false
+      }
+     ],
+     "columns": [
+      "Title",
+      "QuestionTitle",
+      "RoleCode",
+      "InFAQ",
+      "Created"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "TouchLog",
+   "kind": "list",
+   "url": "/Lists/TouchLog",
+   "description": "One row per manual touch. Created by the app, never edited.",
+   "versions": 50,
+   "members": "Log",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Reason",
+     "type": "Lookup",
+     "required": false,
+     "indexed": true,
+     "unique": false,
+     "lookup": {
+      "list": "ReasonCodes",
+      "show": "Title",
+      "restrict": true
+     }
+    },
+    {
+     "name": "ReasonCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Step",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "choices": [
+      "Order intake",
+      "Rate",
+      "Carrier booking",
+      "Documents",
+      "Status",
+      "Customs data",
+      "Invoice",
+      "Cost match",
+      "Any step"
+     ]
+    },
+    {
+     "name": "Note",
+     "type": "Text",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "WeekStart",
+     "type": "DateTime",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "Recent",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "Created",
+       "ascending": false
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "ReasonCode",
+      "Step",
+      "WeekStart",
+      "Created"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Decisions",
+   "kind": "list",
+   "url": "/Lists/Decisions",
+   "description": "Decisions the stewards keep. No app screen in the pilot.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": false,
+     "indexed": true,
+     "unique": false,
+     "validation": {
+      "formula": "=OR([BranchCode]=\"\",AND(EXACT([BranchCode],UPPER([BranchCode])),LEN([BranchCode])<=12,ISERROR(FIND(\" \",[BranchCode]))))",
+      "message": "Blank, or up to 12 capitals without spaces."
+     }
+    },
+    {
+     "name": "DecidedBy",
+     "type": "User",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Status",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "default": "Proposed",
+     "choices": [
+      "Proposed",
+      "Made",
+      "Superseded"
+     ]
+    },
+    {
+     "name": "Due",
+     "type": "DateOnly",
+     "required": false,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Body",
+     "type": "Note",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "DecidedOn",
+     "type": "DateOnly",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "Title",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "Status",
+      "Due",
+      "Created"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Risks",
+   "kind": "list",
+   "url": "/Lists/Risks",
+   "description": "Risks the stewards keep. No app screen in the pilot.",
+   "versions": 50,
+   "members": "Read",
+   "columns": [
+    {
+     "name": "Title",
+     "type": "Text",
+     "required": true,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": false,
+     "indexed": true,
+     "unique": false,
+     "validation": {
+      "formula": "=OR([BranchCode]=\"\",AND(EXACT([BranchCode],UPPER([BranchCode])),LEN([BranchCode])<=12,ISERROR(FIND(\" \",[BranchCode]))))",
+      "message": "Blank, or up to 12 capitals without spaces."
+     }
+    },
+    {
+     "name": "OwnerRoleCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Status",
+     "type": "Choice",
+     "required": true,
+     "indexed": true,
+     "unique": false,
+     "default": "Open",
+     "choices": [
+      "Open",
+      "Watching",
+      "Closed"
+     ]
+    },
+    {
+     "name": "Impact",
+     "type": "Choice",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "choices": [
+      "Low",
+      "Medium",
+      "High"
+     ]
+    },
+    {
+     "name": "Due",
+     "type": "DateOnly",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    },
+    {
+     "name": "Body",
+     "type": "Note",
+     "required": false,
+     "indexed": false,
+     "unique": false
+    }
+   ],
+   "views": [
+    {
+     "title": "All Items",
+     "default": true,
+     "filter": null,
+     "sort": [
+      {
+       "column": "Title",
+       "ascending": true
+      }
+     ],
+     "columns": [
+      "Title",
+      "BranchCode",
+      "OwnerRoleCode",
+      "Status",
+      "Impact",
+      "Due"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evidence",
+   "kind": "library",
+   "url": "/Evidence",
+   "description": "Program evidence only: a test result, a signed decision. Never a shipment document.",
+   "versions": 100,
+   "members": "Log",
+   "columns": [
+    {
+     "name": "TaskCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "BranchCode",
+     "type": "Text",
+     "required": true,
+     "indexed": true,
+     "unique": false
+    },
+    {
+     "name": "Kind",
+     "type": "Choice",
+     "required": true,
+     "indexed": false,
+     "unique": false,
+     "choices": [
+      "File",
+      "Photo"
+     ]
+    }
+   ],
+   "views": []
+  },
+  {
+   "title": "TouchlessDrops",
+   "kind": "library",
+   "url": "/TouchlessDrops",
+   "description": "One file a week from the Touchless Engine. Owners add, members read.",
+   "versions": 100,
+   "members": "Read",
+   "columns": [],
+   "views": []
+  }
+ ],
+ "levels": {
+  "Work": {
+   "from": "Contribute",
+   "remove": [
+    "DeleteListItems",
+    "DeleteVersions"
+   ],
+   "description": "Contribute without Delete Items and Delete Versions. Control Tower, BK01 section 4."
+  },
+  "Log": {
+   "from": "Contribute",
+   "remove": [
+    "EditListItems",
+    "DeleteListItems",
+    "DeleteVersions"
+   ],
+   "description": "Contribute without Edit Items, Delete Items and Delete Versions. Control Tower, BK01 section 4."
+  }
+ },
+ "files": {
+  "tasks": "BK02_seed_Tasks.csv",
+  "faq": "BK02_seed_FAQ.csv",
+  "holders_template": "BK02_seed_RoleHolders_template.csv"
+ },
+ "expected": {
+  "Branches": 2,
+  "Roles": 12,
+  "ReasonCodes": 20,
+  "Milestones": 6,
+  "Tasks": 72,
+  "FAQ": 27
+ },
+ "time": {
+  "due_hour_utc": 12,
+  "site_time_zone": "(UTC-06:00) Central Time (US and Canada)",
+  "site_time_zone_id": 11
+ }
+}

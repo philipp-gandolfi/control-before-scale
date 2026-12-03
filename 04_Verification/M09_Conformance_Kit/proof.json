@@ -1,0 +1,66 @@
+{
+ "module": "M09_Conformance_Kit",
+ "result": "PASS",
+ "files": 79,
+ "tests": {
+  "M09": {
+   "ok": true,
+   "ids_before": 305,
+   "ids_after": 305,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 305
+   },
+   "counts_after": {
+    "passed": 305
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "66cfffd21b9fa44224ccc40a94a17afe19c750e61e4fb8a094b389b06b9690c2"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M09_Conformance_Kit/CW1_Engineering_Pack/MANIFEST.sha256",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "b4e78bdb6a54ac5f7b882d788882ed5b9509052f5197a049512d4bca8d1a4b68",
+  "after_module_sha256": "088a16e3ccea362ce3c9a42f4588d1d492396393473970df8031391e10d2e78b",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": [
+  {
+   "pair": "R61",
+   "new": "data_or_policy_at_kinward",
+   "identifier": true,
+   "capture_free": true
+  },
+  {
+   "pair": "R62",
+   "new": "use_at_kinward",
+   "identifier": true,
+   "capture_free": true
+  },
+  {
+   "pair": "R63",
+   "new": "kinward_owner",
+   "identifier": true,
+   "capture_free": true
+  },
+  {
+   "pair": "R64",
+   "new": "proposed_by_kinward",
+   "identifier": true,
+   "capture_free": true
+  }
+ ]
+}

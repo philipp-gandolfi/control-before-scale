@@ -1,0 +1,149 @@
+# The gates of Engineering Standard 3 on every pull request and on main (Design 5.7). C5.
+# No secrets and no Azure here: a pull request from a fork gets neither OIDC nor a secret (Engineering Standard 5).
+# Every action is pinned by its commit SHA; the comment names the release it was taken from (November 29, 2026).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.10"
+  PYTHON_VERSION: "3.13"
+
+jobs:
+  gates:
+    name: tests, coverage, ruff, mypy, layers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install from the lock file only
+        run: uv sync --locked --all-extras --python "$PYTHON_VERSION"
+      - name: Every gate, with its real output in TESTS_RUN.md
+        run: uv run --locked python -I tools/tests_run.py --python-only
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: tests-run
+          path: TESTS_RUN.md
+
+  supply-chain:
+    name: gitleaks, pip-audit, bandit, SBOM, RFC 2606
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: gitleaks 8.30.1, checked against its published checksum
+        run: |
+          curl -sSfLo gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner --exit-code 1 .
+      - run: uv sync --locked --all-extras --python "$PYTHON_VERSION"
+      - name: pip-audit, bandit, SBOM freshness, the domain scan
+        run: uv run --locked python -I tools/supply_chain.py --check
+
+  infrastructure:
+    name: bicep build and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Bicep 0.49.2 (the hash recorded in TESTS_RUN.md)
+        run: |
+          curl -sSfLo bicep https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64
+          echo "0ab9de90c2493f206f8281bae74f9ee2d5ed3605548dab1adf41fef185e1f7c5  bicep" | sha256sum -c -
+          chmod +x bicep
+          ./bicep build infra/main.bicep --stdout > /dev/null
+          ./bicep lint infra/main.bicep
+          for p in infra/params/*.bicepparam; do ./bicep build-params "$p" --stdout > /dev/null; done
+
+  powershell:
+    name: Pester and PSScriptAnalyzer on PowerShell 7.6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PowerShell 7.6.10, checked against its published hash
+        run: |
+          curl -sSfLo pwsh.tar.gz https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/powershell-7.6.10-linux-x64.tar.gz
+          echo "e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d  pwsh.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pwsh" && tar -xzf pwsh.tar.gz -C "$RUNNER_TEMP/pwsh"
+          echo "$RUNNER_TEMP/pwsh" >> "$GITHUB_PATH"
+      - name: Pester 5.9.1 and PSScriptAnalyzer 1.25.0
+        shell: pwsh
+        run: |
+          Install-PSResource -Name Pester -Version 5.9.1 -TrustRepository -Scope CurrentUser
+          Install-PSResource -Name PSScriptAnalyzer -Version 1.25.0 -TrustRepository -Scope CurrentUser
+          $findings = Invoke-ScriptAnalyzer -Path exchange/EmhExchange -Recurse -Settings exchange/PSScriptAnalyzerSettings.psd1
+          $findings | Format-Table -AutoSize
+          if ($findings) { throw "PSScriptAnalyzer: $($findings.Count) findings" }
+          $config = New-PesterConfiguration
+          $config.Run.Path = 'exchange/tests'
+          $config.Run.Exit = $true
+          Invoke-Pester -Configuration $config
+
+  sql-server:
+    name: the T-SQL schema and the store's conformance suite on SQL Server (O16, O28)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2025-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: ${{ format('Emh-{0}-{1}!x', github.run_id, github.run_attempt) }}
+        ports:
+          - 1433:1433
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Schema, the runtime role's login, then the tests that must fail and pass
+        env:
+          SQLCMDPASSWORD: ${{ format('Emh-{0}-{1}!x', github.run_id, github.run_attempt) }}
+          CI_PASSWORD: ${{ format('Ci-{0}-{1}!y', github.run_id, github.run_attempt) }}
+        run: |
+          container=$(docker ps --filter "ancestor=mcr.microsoft.com/mssql/server:2025-latest" --format '{{.ID}}')
+          for i in $(seq 1 30); do docker exec "$container" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q "SELECT 1" > /dev/null 2>&1 && break; sleep 2; done
+          for f in tests/sql/prepare.sql docs/sql/azure-sql.v1.sql tests/sql/runtime_ci.sql tests/sql/schema_test.sql; do
+            docker cp "$f" "$container":/tmp/$(basename "$f")
+          done
+          sqlcmd() { docker exec -e SQLCMDPASSWORD "$container" /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa "$@"; }
+          sqlcmd -d master -i /tmp/prepare.sql
+          sqlcmd -d emh -i /tmp/azure-sql.v1.sql
+          sqlcmd -d master -v CI_PASSWORD="$CI_PASSWORD" -i /tmp/runtime_ci.sql
+          sqlcmd -d emh -i /tmp/schema_test.sql
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Install from the lock file only
+        run: uv sync --locked --all-extras --python "$PYTHON_VERSION"
+      - name: The conformance suite as the runtime role, on SQLite and on SQL Server
+        env:
+          EMH_SQLSERVER_CONNECTION: ${{ format('Server=localhost,1433;Database=emh;UID=emh_ci;PWD=Ci-{0}-{1}!y;Encrypt=yes;TrustServerCertificate=yes', github.run_id, github.run_attempt) }}
+        run: uv run --locked python -I -m pytest tests/store -q -p no:cacheprovider

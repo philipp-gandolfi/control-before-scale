@@ -1,0 +1,443 @@
+{
+  "_note": "Mapping of the 25 catalogue profiles for the HR annex. Titles, grades and reporting lines stay in force during the pilot. Recruiting titles are examples a branch may use locally.",
+  "changes": {
+    "C1": {
+      "title": "Commercial Duty Owner",
+      "text": "Managed accounts keep a portfolio Account Manager. Unassigned spot business gets a Commercial Duty Owner on the pricing desk, named for the shift, with a written limit."
+    },
+    "C2": {
+      "title": "One customer voice",
+      "text": "The Shipment Owner, or a deputy who has accepted the file, sends operational updates. The Account Owner speaks on price, scope and the relationship. Documentation prepares evidence and does not write to the customer. A control desk speaks only after accepting the Shipment Owner mandate."
+    },
+    "C3": {
+      "title": "Handover on a clock",
+      "text": "The sender keeps custody until the receiver accepts the checklist. When the published window ends, the receiving Duty Lead takes interim custody and the record names that person."
+    },
+    "C4": {
+      "title": "Work-Package Owner",
+      "text": "In project logistics a Work-Package Owner, normally the Project Lead or a Project Logistics Specialist, owns the plan, the client-facing schedule and the decision to hold a move with an open precondition. Shipment Owners still own each movement and do not each brief the client."
+    }
+  },
+  "profiles": [
+    {
+      "n": 1,
+      "title": "Branch Operations Manager",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Desk Lead in a small branch",
+      "never_with": "Finance release on files the branch operates",
+      "mandates": [
+        "Executive or branch sponsor in the pilot"
+      ],
+      "changes": [],
+      "recruiting_example": "Operations Manager"
+    },
+    {
+      "n": 2,
+      "title": "Ocean Freight Desk Lead",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language",
+        "Combinable locally"
+      ],
+      "combinable": "Duty Lead; Order Acceptance Holder; senior casework in a small branch",
+      "never_with": "Invoice release on the desk's files",
+      "mandates": [
+        "Duty Lead",
+        "Order Acceptance Holder"
+      ],
+      "changes": [
+        "C3"
+      ],
+      "recruiting_example": "Ocean Desk Supervisor"
+    },
+    {
+      "n": 3,
+      "title": "Account Manager, Freight Forwarding",
+      "global_family": "Commercial",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Commercial Duty Owner when rostered",
+      "never_with": "Pricing approval of the same quote",
+      "mandates": [
+        "Account Owner",
+        "Commercial Duty Owner"
+      ],
+      "changes": [
+        "C1",
+        "C2"
+      ],
+      "recruiting_example": "Account Executive, Freight"
+    },
+    {
+      "n": 4,
+      "title": "Customer Service & Order Intake Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Combinable locally"
+      ],
+      "combinable": "Intake inside the import or export specialist's job in a small branch",
+      "never_with": "Order acceptance without explicit delegation",
+      "mandates": [
+        "Order intake"
+      ],
+      "changes": [
+        "C2"
+      ],
+      "recruiting_example": "Customer Service Representative"
+    },
+    {
+      "n": 5,
+      "title": "Pricing & Quotation Specialist",
+      "global_family": "Commercial",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Commercial Duty Owner for spot business",
+      "never_with": "Approval of an exception on a quote the person wrote",
+      "mandates": [
+        "Pricing Approver (Senior)",
+        "Commercial Duty Owner"
+      ],
+      "changes": [
+        "C1"
+      ],
+      "recruiting_example": "Pricing Analyst"
+    },
+    {
+      "n": 6,
+      "title": "Carrier Procurement & Rates Specialist",
+      "global_family": "Commercial",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Pricing in a small branch where delegation allows",
+      "never_with": "Approval of a rate record the person maintains",
+      "mandates": [
+        "Rate Owner",
+        "Rate Approver"
+      ],
+      "changes": [],
+      "recruiting_example": "Procurement Specialist"
+    },
+    {
+      "n": 7,
+      "title": "Master Data Specialist",
+      "global_family": "Data and Technology",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "Payment data changes without the independent process",
+      "mandates": [
+        "Data Steward"
+      ],
+      "changes": [],
+      "recruiting_example": "Data Steward"
+    },
+    {
+      "n": 8,
+      "title": "Ocean Export Operations Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language",
+        "Combinable locally"
+      ],
+      "combinable": "Intake and documentation in a small branch",
+      "never_with": "Invoice release; regulated release",
+      "mandates": [
+        "Shipment Owner"
+      ],
+      "changes": [
+        "C2",
+        "C3"
+      ],
+      "recruiting_example": "Freight Forwarder, Ocean Export"
+    },
+    {
+      "n": 9,
+      "title": "Ocean Import Operations Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language",
+        "Combinable locally"
+      ],
+      "combinable": "Intake and documentation in a small branch",
+      "never_with": "Invoice release; regulated release",
+      "mandates": [
+        "Shipment Owner",
+        "Deputy"
+      ],
+      "changes": [
+        "C2",
+        "C3"
+      ],
+      "recruiting_example": "Freight Forwarder, Ocean Import"
+    },
+    {
+      "n": 10,
+      "title": "Air Freight Operations Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language",
+        "Combinable locally"
+      ],
+      "combinable": "Intake and documentation in a small branch",
+      "never_with": "Invoice release; regulated release",
+      "mandates": [
+        "Shipment Owner"
+      ],
+      "changes": [
+        "C2",
+        "C3"
+      ],
+      "recruiting_example": "Freight Forwarder, Air"
+    },
+    {
+      "n": 11,
+      "title": "Project Logistics Operations Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Documentation where the package is the unit of work",
+      "never_with": "Overriding a lift plan, an engineering approval or a permit",
+      "mandates": [
+        "Work-Package Owner",
+        "Shipment Owner"
+      ],
+      "changes": [
+        "C2",
+        "C4"
+      ],
+      "recruiting_example": "Project Forwarder"
+    },
+    {
+      "n": 12,
+      "title": "Inland Transport & Carrier Coordinator",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Combinable locally"
+      ],
+      "combinable": "Inside the import or export job in a small branch",
+      "never_with": "Publishing a pickup the evidence does not support",
+      "mandates": [
+        "Inland evidence"
+      ],
+      "changes": [
+        "C3"
+      ],
+      "recruiting_example": "Dispatcher, Drayage"
+    },
+    {
+      "n": 13,
+      "title": "Shipment Documentation Specialist",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Combinable locally"
+      ],
+      "combinable": "Inside the import or export job in a small branch",
+      "never_with": "Writing operational updates to the customer",
+      "mandates": [
+        "Release of documents where formally delegated"
+      ],
+      "changes": [
+        "C2"
+      ],
+      "recruiting_example": "Documentation Coordinator"
+    },
+    {
+      "n": 14,
+      "title": "Operational Control Desk Coordinator",
+      "global_family": "Freight Operations",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Only where cross-desk or cross-time-zone work is real; otherwise the roster is the control desk",
+      "never_with": "A customer voice without the accepted Shipment Owner mandate",
+      "mandates": [
+        "Coverage mandate"
+      ],
+      "changes": [
+        "C2"
+      ],
+      "recruiting_example": "Control Tower Coordinator"
+    },
+    {
+      "n": 15,
+      "title": "Customs & Trade Compliance Specialist",
+      "global_family": "Compliance and Information",
+      "markers": [
+        "Separate authority"
+      ],
+      "combinable": "Shared regional cover or the broker route",
+      "never_with": "Shipment ownership of the same file",
+      "mandates": [
+        "Regulated release under local authorization"
+      ],
+      "changes": [],
+      "recruiting_example": "Customs Specialist"
+    },
+    {
+      "n": 16,
+      "title": "Freight Billing & Cost Control Specialist",
+      "global_family": "Finance",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "Shipment ownership of the same file",
+      "mandates": [
+        "Billing preparer",
+        "Finance release where assigned"
+      ],
+      "changes": [],
+      "recruiting_example": "Billing Specialist"
+    },
+    {
+      "n": 17,
+      "title": "Freight Controller / Finance Business Partner",
+      "global_family": "Finance",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Regional",
+      "never_with": "Operating any file it approves",
+      "mandates": [
+        "Finance controls above limits"
+      ],
+      "changes": [],
+      "recruiting_example": "Finance Business Partner"
+    },
+    {
+      "n": 18,
+      "title": "Freight Process Owner / Operational Excellence Lead",
+      "global_family": "Process and Change",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Part time in the pilot",
+      "never_with": "A seat in the live decision path",
+      "mandates": [
+        "Process rules"
+      ],
+      "changes": [],
+      "recruiting_example": "Operational Excellence Lead"
+    },
+    {
+      "n": 19,
+      "title": "CargoWise Application Specialist",
+      "global_family": "Data and Technology",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "Promoting a change without business sign-off",
+      "mandates": [
+        "Configuration in test"
+      ],
+      "changes": [],
+      "recruiting_example": "CargoWise Analyst"
+    },
+    {
+      "n": 20,
+      "title": "IT Integration Engineer, Freight Systems",
+      "global_family": "Data and Technology",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "Expanding access or publication without approval",
+      "mandates": [
+        "Feed incidents"
+      ],
+      "changes": [],
+      "recruiting_example": "Integration Engineer"
+    },
+    {
+      "n": 21,
+      "title": "Microsoft 365 & Exchange Administrator",
+      "global_family": "Data and Technology",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "New mailbox scope without business and control approval",
+      "mandates": [
+        "Mailbox administration"
+      ],
+      "changes": [],
+      "recruiting_example": "Messaging Administrator"
+    },
+    {
+      "n": 22,
+      "title": "Customer & Partner Integration Lead",
+      "global_family": "Process and Change",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Project role for a lane or customer pilot",
+      "never_with": "Live customer participation without sponsor approval",
+      "mandates": [
+        "Publication pause"
+      ],
+      "changes": [],
+      "recruiting_example": "Integration Project Lead"
+    },
+    {
+      "n": 23,
+      "title": "Control Tower Lead, Change Delivery",
+      "global_family": "Process and Change",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Only for a funded multi-branch rollout; not in this pilot",
+      "never_with": "Running live operations",
+      "mandates": [
+        "Program decisions prepared for the sponsor"
+      ],
+      "changes": [],
+      "recruiting_example": "Change Program Lead"
+    },
+    {
+      "n": 24,
+      "title": "Records & Information Governance Specialist",
+      "global_family": "Compliance and Information",
+      "markers": [
+        "Global language",
+        "Separate authority"
+      ],
+      "combinable": "Shared across branches",
+      "never_with": "Approving its own records exceptions",
+      "mandates": [
+        "Records rules where delegated"
+      ],
+      "changes": [],
+      "recruiting_example": "Records Specialist"
+    },
+    {
+      "n": 25,
+      "title": "HR Business Partner, Operations",
+      "global_family": "People",
+      "markers": [
+        "Global language"
+      ],
+      "combinable": "Regional",
+      "never_with": "Regrading during the pilot",
+      "mandates": [
+        "Observes the pilot; no regrading"
+      ],
+      "changes": [],
+      "recruiting_example": "HR Business Partner"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+WHO DECIDES NEXT? SCOPE AND STAGES
+Gandolfi Insight. Ed1.0, Dec. 1, 2026.
+
+IN THIS PACKAGE
+- The operating standard: 15 decision rights, the roster with 23 model mandates, the handover clock, one customer voice, invoice events with their own prerequisites.
+- The model shipment: Northline Components, PO NL-44821, one 40-foot high-cube container from Venlo via Antwerp to Houston, 42 timed steps. MODEL data only.
+- The technical design with 18 decisions, 12 data contracts with JSON Schemas and 17 working files.
+- The reference implementation in Python with 398 tests, full branch coverage and 108 rule mutants, plus the roster check as an Office Script for Excel.
+- The pilot material: run sheet, acceptance cases, baseline scorecard, week-zero demonstrations, desk simulation, recovery exercise.
+
+NOT IN THIS PACKAGE
+- Any connection to Kinward Freight's CargoWise, Outlook, Teams or customer systems. No credentials, no real data.
+- Changes to the live CargoWise system template. The pilot works on a copied, versioned test template.
+- Workflow messages that write to customers. Customer updates are drafted and approved by people.
+- Job titles, grades, pay or staffing changes. The HR annex maps; it does not decide.
+- Production adapters, operation, support and maintenance.
+
+STAGES
+Stage 0  This package. Delivered.
+Stage 1  Week-zero proof. Test data for the authorized test company, the nine
+         demonstrations facilitated by video, the dated evidence record and a
+         go or no-go recommendation. Offered at a fixed fee in a separate
+         offer from Gandolfi Insight, only if commissioned.
+Stage 2  The 90-day pilot on one desk and one lane, run by Kinward Freight with the
+         branch sponsor. Its own decision.
+Stage 3  The Day 90 choice: expand to the other end of the lane or one more
+         desk, redesign or stop. Its own decision.
+Later    Integration investment and production adapters, job changes through
+         local HR, network rollout. Each needs its own decision.
+
+ASSUMPTIONS
+- One lane, one desk, FCL ocean import, Houston and its origin export counterpart.
+- Desk calendars: HOU-01 Central Time, ORG-01 Central European Time, 8 a.m. to 5 p.m. on weekdays. Fixed offsets for the model window, Nov. 2, 2026, to March 13, 2027.
+- Holidays count as business days until the branch names them (open point O-07).
+- The handover window, two business hours after the later of the send time and the receiving desk's opening, on the receiving desk's calendar, is a rule to test, not a finding.
+- Claims about Kinward Freight's current practice and systems are OPEN until verified.

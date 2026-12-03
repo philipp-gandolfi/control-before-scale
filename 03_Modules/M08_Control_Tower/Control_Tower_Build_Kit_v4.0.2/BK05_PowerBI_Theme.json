@@ -1,0 +1,16 @@
+{
+  "name": "Kinward Freight Control Tower",
+  "dataColors": ["#007DBA", "#183650", "#5BC2E7", "#56677A", "#8FA3B8", "#DFEEFF"],
+  "foreground": "#15222E",
+  "background": "#FFFFFF",
+  "tableAccent": "#183650",
+  "good": "#183650",
+  "neutral": "#56677A",
+  "bad": "#B42318",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Bold", "fontSize": 32, "color": "#183650" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#183650" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#15222E" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#56677A" }
+  }
+}

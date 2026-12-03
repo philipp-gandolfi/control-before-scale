@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/carrier-evidence.v1.json",
+  "title": "Carrier evidence",
+  "description": "One normalized carrier fact. Publisher identity and the three times stay separate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "publisher",
+    "event_id",
+    "kind",
+    "classifier",
+    "event_time",
+    "created_time",
+    "received_at",
+    "carrier_booking_ref",
+    "location",
+    "equipment_refs",
+    "source_format"
+  ],
+  "properties": {
+    "contract": {
+      "const": "carrier-evidence.v1"
+    },
+    "publisher": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "kind": {
+      "enum": [
+        "booking_confirmed",
+        "departure",
+        "arrival",
+        "loaded",
+        "discharged",
+        "gated_out"
+      ]
+    },
+    "classifier": {
+      "enum": [
+        "ACT",
+        "EST",
+        "PLN",
+        "REQ"
+      ]
+    },
+    "event_time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "created_time": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "received_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "carrier_booking_ref": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "location": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "equipment_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}[UJZ][0-9]{7}$"
+      }
+    },
+    "source_format": {
+      "enum": [
+        "DCSA-TNT-2.2.0",
+        "DCSA-TNT-3.0.0",
+        "EDI-IFTSTA",
+        "EDI-IFTMBC",
+        "X12-315",
+        "X12-301",
+        "CARGOWISE-NATIVE"
+      ]
+    }
+  }
+}

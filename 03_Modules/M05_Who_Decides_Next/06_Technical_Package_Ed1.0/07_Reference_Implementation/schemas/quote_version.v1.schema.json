@@ -1,0 +1,140 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/quote_version.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approver": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "calculation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "charges": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "amount_usd": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "invoice_event": {
+            "enum": [
+              "FREIGHT",
+              "DESTINATION"
+            ],
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount_usd",
+          "code",
+          "invoice_event",
+          "text"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "currency": {
+      "enum": [
+        "USD"
+      ],
+      "type": "string"
+    },
+    "equipment": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "incoterm": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "firm",
+        "budgetary"
+      ],
+      "type": "string"
+    },
+    "missing_charges": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "named_place": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "price_exception": {
+      "type": "boolean"
+    },
+    "quote_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "read_back": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "issued",
+        "withdrawn",
+        "superseded"
+      ],
+      "type": "string"
+    },
+    "valid_through": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "approver",
+    "author",
+    "calculation_ref",
+    "charges",
+    "currency",
+    "equipment",
+    "incoterm",
+    "kind",
+    "missing_charges",
+    "named_place",
+    "price_exception",
+    "quote_id",
+    "read_back",
+    "status",
+    "valid_through",
+    "version"
+  ],
+  "title": "quote_version v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

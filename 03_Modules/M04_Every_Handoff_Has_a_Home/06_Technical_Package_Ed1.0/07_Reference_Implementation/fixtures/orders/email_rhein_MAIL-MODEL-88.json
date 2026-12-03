@@ -1,0 +1,23 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "channel": "email",
+    "verified_org": "ORG-MODEL-RHEIN",
+    "transport_message_id": "<MAIL-MODEL-88@example.invalid>",
+    "received_at": "2027-01-12T09:02:00Z",
+    "extraction": {
+      "extractor": "MSG-EXTRACTOR-MODEL",
+      "authorized": true
+    }
+  },
+  "payload": {
+    "purchase_order": "po-model-8801",
+    "quote_id": "Q-MODEL-2207",
+    "quote_edition": "1",
+    "container_type": "40' HC",
+    "container_number": "MODU 440001 8",
+    "pickup_location": "Kaiseraugst yard",
+    "delivery_location": "Houston consignee",
+    "consignee": "ORG-MODEL-CNE-HOU"
+  }
+}

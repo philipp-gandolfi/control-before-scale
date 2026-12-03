@@ -1,0 +1,4 @@
+﻿ID,Effect,Inputs (MODEL),Result,What it is
+A1,Avoidable demurrage and detention,2 preventable events a month at $750 each,"$1,500 a month","Cash, only if the events are real and the control is what stops them"
+A2,Exception hunting,8 exceptions a week at 25 minutes each,200 minutes a week,"Capacity, about 3 hours 20 minutes a week; not a headcount saving"
+A3,Earlier destination invoices,"2 days sooner on about $200,000 of eligible monthly billing, 30-day month","about $13,000 once","Working-capital timing once, not profit, and only if collections shift"

@@ -1,0 +1,15 @@
+﻿Metric ID,Measure,Unit,Channel or scope,Calculation and population,Baseline window,Baseline numerator,Baseline denominator or sample size,Baseline value,Pilot window,Pilot numerator,Pilot denominator or sample size,Pilot value,Approved target,Evidence reference,Status
+K01,"Visible receipt, median",Minutes,Portal or Neo,"Durable receipt to the first customer-visible confirmation of receipt. Baseline: today's first acknowledgment by email, telephone or portal",,,,,,,,,,,OPEN
+K01,"Visible receipt, 90th percentile",Minutes,Portal or Neo,As above,,,,,,,,,,,OPEN
+K01,"Visible receipt, median",Minutes,EDI,As above,,,,,,,,,,,OPEN
+K01,"Visible receipt, 90th percentile",Minutes,EDI,As above,,,,,,,,,,,OPEN
+K01,"Visible receipt, median",Minutes,Email,As above,,,,,,,,,,,OPEN
+K01,"Visible receipt, 90th percentile",Minutes,Email,As above,,,,,,,,,,,OPEN
+K01Q,Unassigned or excluded receipts,Count,All,Counted separately by channel and reason,,,,,,,,,,,OPEN
+K02,Status inquiries per 100 active shipments,Per 100,All,"Distinct status inquiries on the same desk by email, telephone and portal, divided by active in-scope shipments in a comparable window, times 100",,,,,,,,,,,OPEN
+K03,Manual touches per completed order,Per order,All,"Staff actions from intake to released invoice, including exceptions and partner follow-up, divided by completed orders",,,,,,,,,,,OPEN
+K04,Due exceptions handled on time,Percent,All,Due exceptions acted on within their window divided by all due exceptions. IT and Operations reported separately,,,,,,,,,,,OPEN
+K05,Unsupported binding status,Count,All,Customer-visible booking or delivery claims without source evidence in the reviewed sample. Target zero; one pauses publication,,,,,,,,,,,OPEN
+K06,Cross-account exposure,Count,All,Confirmed views or notices outside the verified organization or role. Target zero; one pauses publication,,,,,,,,,,,OPEN
+K07,Duplicate effective order or booking,Count,All,Unintended duplicate effective records or bookings. Target zero; one pauses publication,,,,,,,,,,,OPEN
+K08,Order flow in the window,Count,All,"Orders received, delivered and invoiced in the window, shown as three counts so the sample behind K03 is visible",,,,,,,,,,,OPEN

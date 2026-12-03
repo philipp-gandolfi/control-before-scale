@@ -1,0 +1,151 @@
+[project]
+name = "emh"
+version = "0.7.0.dev2"
+description = "Every Message Has a Home: CargoWise and Microsoft 365, V2 (increment C4, filing, on C3, C2 and C1)"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { text = "LicenseRef-GandolfiInsight-Company (LICENSE.txt at the root of the kit)" }
+dependencies = [
+  "pydantic>=2.13,<3",
+  "PyYAML>=6.0,<7",
+  "jsonschema>=4.26,<5",
+  # C2: the Graph read adapter (ADR-005), exact version; uv.lock carries the hashes of it and its dependencies (C5, O4)
+  "httpx==0.29.0",
+  # C5: redaction before the exporter (ADR-018), exact versions
+  "opentelemetry-api==1.45.2",
+  "opentelemetry-sdk==1.45.2",
+]
+
+[project.scripts]
+emh = "emh.app.cli:main"
+
+[project.optional-dependencies]
+# C5: the Function app (app/function_app.py). The Azure Monitor exporter is still a beta; ADR-018 pins it exactly.
+functions = [
+  "azure-functions==2.4.0",
+  "azure-identity==1.27.0",
+  "azure-servicebus==7.15.0",
+  "azure-monitor-opentelemetry-exporter==1.0.0b59",
+  # C5 v3: the SQL store on Azure SQL (O16), Microsoft's driver; it carries its own ODBC driver, exact version
+  "mssql-python==1.16.0",
+]
+dev = [
+  "pytest>=9.1,<10",
+  "mypy>=2.3,<3",
+  "ruff>=0.16,<0.17",
+  # C1 v4 (O1, O2, O3, O8), exact versions; their hashes are in uv.lock (C5, O4)
+  "hypothesis==6.170.23",
+  "coverage==7.17.5",  # reads pyproject.toml through tomllib on Python 3.13, no [toml] extra needed
+  "mutmut==3.9.0",
+  "types-PyYAML==6.0.12.20261122",
+  "types-jsonschema==4.26.0.20261006",
+  # C2: layer boundaries (Engineering Standard 1.1), exact version
+  "import-linter==2.17",
+  # C5: the supply chain (O4), exact versions
+  "bandit==1.9.4",
+  "pip-audit==2.10.1",
+  "cyclonedx-bom==9.0.0",
+  "check-jsonschema==0.40.0",
+  # C5 v3: the syntax check of every T-SQL statement of the store, exact version
+  "sqlglot==30.35.0",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"emh.contracts" = ["schemas/*.json"]
+"emh.adapters.sql" = ["schema.sql"]
+"emh.obs" = ["catalog.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tools", "tests/support", "app"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+# O2: branch coverage of the package with coverage.py; tools/tests_run.py gates on report.fail_under.
+branch = true
+source = ["src/emh", "app"]
+relative_files = true
+
+[tool.coverage.report]
+fail_under = 95
+precision = 1
+show_missing = true
+
+[tool.mutmut]
+# O3: mutation testing of the domain core. mutmut copies src/ and mutates only src/emh/domain;
+# tools/mutation_gate.py runs it and gates on tool.emh.mutation.threshold.
+source_paths = ["src/"]
+only_mutate = ["src/emh/domain/*"]
+also_copy = ["config/", "corpus/", "data/", "tools/"]
+
+[tool.emh.mutation]
+threshold = 80  # percent, mutation score as defined in MUTANTS.md
+equivalents = "MUTANTS.md"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["src", "app"]
+# O8: jsonschema and PyYAML are checked against their stub packages (types-jsonschema, types-PyYAML);
+# there is no ignore_missing_imports override any more.
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.ruff]
+line-length = 130
+target-version = "py313"
+src = ["src", "tests", "app"]
+extend-exclude = ["tools/build_contracts.py", "mutants"]  # mutants/: mutmut's working copy (O3), never in the package
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "PL", "C4", "PT", "RET", "ARG", "DTZ", "N"]
+ignore = ["PLR2004", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/{inbound/test_in4_separate_refs,inbound/test_pipeline,inbound/test_in6_in7_units,release/test_release_gates,v1risks/test_v1_risks}.py" = ["E501"]  # whole MODEL mails on one line read better than split ones
+"tests/**" = ["S101", "PLR2004", "S311", "PLC0415", "PT018"]  # PT018: compound asserts read better in state checks
+
+[tool.importlinter]
+# Engineering Standard 1.1: import-linter enforces the boundaries (C2). Run with `python3 -I tools/lint_layers.py`.
+root_package = "emh"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "The app over the adapters, over templates, filing and measurement, over the effects and the receiving end, over observability and the ports, the contracts and the domain"
+type = "layers"
+layers = [
+  "emh.app", "emh.adapters", "emh.templates | emh.filing | emh.measure", "emh.effects | emh.inbound | emh.notify",
+  "emh.obs | emh.ports", "emh.contracts", "emh.domain",
+]
+
+[[tool.importlinter.contracts]]
+id = "no-network-in-core"
+name = "Only the Graph adapter talks to the network"
+type = "forbidden"
+source_modules = [
+  "emh.domain", "emh.contracts", "emh.inbound", "emh.ports", "emh.effects", "emh.templates", "emh.notify", "emh.filing",
+  "emh.measure", "emh.adapters.memory", "emh.adapters.sql", "emh.adapters.fakes", "emh.adapters.cargowise", "emh.adapters.files",
+  "emh.adapters.sharepoint", "emh.obs",
+]
+forbidden_modules = ["httpx", "socket", "http", "urllib", "ssl", "smtplib", "ftplib", "requests", "subprocess"]
+
+[[tool.importlinter.contracts]]
+id = "writers-only-from-the-app"
+name = "Only the app imports a writing adapter (O19): the subscription writer of C5 and the effect writers of C7, protected"
+type = "protected"
+protected_modules = ["emh.adapters.graph.subscriptions", "emh.adapters.graph.writers"]
+allowed_importers = ["emh.app"]

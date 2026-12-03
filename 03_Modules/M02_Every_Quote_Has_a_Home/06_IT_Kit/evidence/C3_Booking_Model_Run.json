@@ -1,0 +1,37 @@
+{
+  "environment": "synthetic",
+  "quote_reference": "EQ-42E1289DB45B4136B90B4C7FE40457CA",
+  "quote_version": 1,
+  "portal_edi_arrival_gap_ms": 70,
+  "order_reference": "EQ-BKG-A6BB5E65AAFF49C8932CD4E8ADF144A4",
+  "first_archive_ack_lost": true,
+  "first_read_after_restart": "PROCESSING",
+  "archive_write_count": 1,
+  "archive_record_count": 1,
+  "status_after_booking_by_channel": {
+    "portal": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-A6BB5E65AAFF49C8932CD4E8ADF144A4",
+      "booking_number": "MODEL-CW-BKG-000001",
+      "capacity": "PENDING",
+      "reason": null
+    },
+    "edi": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-A6BB5E65AAFF49C8932CD4E8ADF144A4",
+      "booking_number": "MODEL-CW-BKG-000001",
+      "capacity": "PENDING",
+      "reason": null
+    },
+    "verified_email": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-A6BB5E65AAFF49C8932CD4E8ADF144A4",
+      "booking_number": "MODEL-CW-BKG-000001",
+      "capacity": "PENDING",
+      "reason": null
+    }
+  },
+  "capacity_after_separate_event": "CONFIRMED",
+  "expired_technical_receipts": 3,
+  "late_original_booking_number": "MODEL-CW-BKG-000001"
+}

@@ -1,0 +1,68 @@
+{
+  "mark": "MODEL",
+  "rule": "Sequences are per leg. A later event never proves a missing earlier one. A place written as @order.<field> is the agreed place on the order.",
+  "legs": [
+    {
+      "leg_id": "truck",
+      "label": "Truck",
+      "from": "KAISERAUGST-YARD",
+      "to": "DEDUI",
+      "assigned_partner": "TRK-MODEL-ALB",
+      "desk": "basel_export_desk",
+      "events": [
+        {"kind": "pickup_completed", "place": "@order.pickup_place"},
+        {"kind": "terminal_arrived", "place": "DEDUI"}
+      ]
+    },
+    {
+      "leg_id": "barge",
+      "label": "Barge",
+      "from": "DEDUI",
+      "to": "NLRTM",
+      "assigned_partner": "BRG-MODEL-RHEIN",
+      "desk": "basel_export_desk",
+      "events": [
+        {"kind": "loaded", "place": "DEDUI"},
+        {"kind": "departed", "place": "DEDUI"},
+        {"kind": "arrived", "place": "NLRTM"}
+      ]
+    },
+    {
+      "leg_id": "ocean",
+      "label": "Ocean",
+      "from": "NLRTM",
+      "to": "USHOU",
+      "assigned_partner": "OCN-MODEL-GULF",
+      "desk": "houston_import_desk",
+      "events": [
+        {"kind": "loaded", "place": "NLRTM"},
+        {"kind": "departed", "place": "NLRTM"},
+        {"kind": "arrived", "place": "USHOU"},
+        {"kind": "discharged", "place": "USHOU"},
+        {"kind": "gated_out", "place": "USHOU"}
+      ]
+    },
+    {
+      "leg_id": "dray",
+      "label": "Drayage",
+      "from": "USHOU",
+      "to": "HOUSTON-CONSIGNEE",
+      "assigned_partner": "DRY-MODEL-GULF",
+      "desk": "houston_import_desk",
+      "releases_before": {"collected": ["customs", "line", "terminal"]},
+      "events": [
+        {"kind": "collected", "place": "USHOU"},
+        {"kind": "delivered", "place": "@order.delivery_place", "requires": {"authorizer": "last_mile", "pod_id": true}}
+      ]
+    }
+  ],
+  "release_kinds": ["customs", "line", "terminal"],
+  "release_status": "PROPOSAL. Whether Houston dray waits on three separate releases is OPEN (Houston import desk).",
+  "stations": [
+    {"n": 1, "place": "KAISERAUGST-YARD", "role": "The pickup partner", "in_first_proof": true},
+    {"n": 2, "place": "DEDUI", "role": "Onto the barge", "in_first_proof": false},
+    {"n": 3, "place": "NLRTM", "role": "Onto the vessel", "in_first_proof": false},
+    {"n": 4, "place": "USHOU", "role": "Off the vessel", "in_first_proof": false},
+    {"n": 5, "place": "HOUSTON-CONSIGNEE", "role": "The last mile", "in_first_proof": false}
+  ]
+}

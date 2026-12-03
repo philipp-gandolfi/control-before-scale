@@ -1,0 +1,18 @@
+# MODEL measurement charter for the Monday Scorecard of HOU-01 (Design 6.4 and 6.5), schema scorecard.v1-settings,
+# local to the package. Kinward Freight signs the charter in week 0 (P1, T11); until then `signed: false` and every value is
+# MODEL. Synthetic codes only; no person is named here or anywhere in a scorecard.
+schema_version: scorecard.v1-settings
+charter_version: model-1
+signed: false
+first_week: 2026-W49                 # the pilot's first `report` week (MODEL): its report is due Monday 2026-12-07 08:00
+baseline_weeks: [2026-W49, 2026-W50] # the `report` and `shadow` weeks (Design 6.3)
+min_group: 5                         # people: a smaller team is never shown (Design 6.4)
+min_shipments: 20                    # the smallest cell of the per-shipment metric (MODEL; Kinward Freight sets it)
+teams:                               # people per team, from Kinward Freight (T11); a team not listed is never shown
+  OCEAN-IMPORT: 9
+audiences: [branch_manager, operations, it]
+comparison_mailbox: null             # Kinward Freight names it (Design 6.5); counted in `report` on its own
+min_coverage: 0.95                   # the share of pilot mailboxes with a fresh delta round
+max_backlog_minutes: 60
+site: /sites/HOU01-Operations/Scorecards   # one file per week and audience below it (MODEL path)
+service_mailbox: OPS-REPORTS-HOU01         # holds the draft with the link; a person sends it (ENT19, G-B01)

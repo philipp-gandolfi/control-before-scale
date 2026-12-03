@@ -1,0 +1,21 @@
+Code,Title,Step,OwnerRoleCode,Active,SortRank
+IN01,Required order data missing,Order intake,OPS,Yes,10
+IN02,Document unreadable,Order intake,OPS,Yes,20
+IN03,Extraction uncertain,Order intake,IT,Yes,30
+IN04,Intake mapping missing,Order intake,IT,Yes,40
+IN05,Possible duplicate order,Order intake,IT,Yes,50
+MD01,Master record missing,Order intake,RATES,Yes,60
+MD02,Master record conflict,Order intake,RATES,Yes,70
+RT01,Rate missing or expired,Rate,RATES,Yes,80
+RT02,Rate terms incomplete,Rate,RATES,Yes,90
+RT03,Rate amendment conflict,Rate,RATES,Yes,100
+BK01,Booking needs a person,Carrier booking,OPS,Yes,110
+DC01,Document data conflict,Documents,OPS,Yes,120
+ST01,Status missing or late,Status,IT,Yes,130
+CU01,Customs review required,Customs data,OPS,Yes,140
+BL01,Invoice validation failed,Invoice,FIN,Yes,150
+BL02,Cost outside tolerance,Cost match,FIN,Yes,160
+SY01,Connection unavailable,Any step,IT,Yes,170
+WF01,Workflow rule gap,Any step,CW,Yes,180
+EX01,Approved special handling,Any step,BM,Yes,190
+OT01,Other reason,Any step,CTL,Yes,200

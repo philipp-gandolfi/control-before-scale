@@ -1,0 +1,155 @@
+{
+ "M01": {
+  "module": "M01_Every_Message_Has_a_Home",
+  "workdir": "CargoWise-M365-V2",
+  "env": "py-m01",
+  "kind": "pytest",
+  "count": 1554,
+  "skipped": 0,
+  "ids_sha256": "16f501a22f2c9e439687e4db9e7281af5b244786bd0389d07ee9e86fa92ec7fe",
+  "may_skip": []
+ },
+ "M02_pkg": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": ".",
+  "env": "py-m02",
+  "kind": "unittest",
+  "count": 4,
+  "skipped": 0,
+  "ids_sha256": "40ee149e076c06431e071271dc446c339af0c660a8e9426706486fb3cc01c48b",
+  "may_skip": []
+ },
+ "M02_model": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source",
+  "env": "py-m02",
+  "kind": "unittest",
+  "count": 77,
+  "skipped": 0,
+  "ids_sha256": "9a1f3cd0033c209d11145ba09f433a0ac25e075b879a8721e5ad9cb98d7024c4",
+  "may_skip": []
+ },
+ "M02_c2": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source",
+  "env": "py-m02",
+  "kind": "unittest",
+  "count": 31,
+  "skipped": 0,
+  "ids_sha256": "1480f1b2dcb05e17be383be11e1ad5cd0891ac3dbb14afc618aeca461b6a2c30",
+  "may_skip": []
+ },
+ "M02_c3": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source",
+  "env": "py-m02",
+  "kind": "unittest",
+  "count": 21,
+  "skipped": 0,
+  "ids_sha256": "2d096a38f1293af37fbfef4f792b39c5adcf44ee668db0975262a25c7b2efcaa",
+  "may_skip": []
+ },
+ "M02_portal": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source",
+  "env": "py-m02",
+  "kind": "unittest",
+  "count": 25,
+  "skipped": 0,
+  "ids_sha256": "f5ae4934ed1f3b0d0eb858213350655746ae40306f76ace286ae501b3c16a0c7",
+  "may_skip": []
+ },
+ "M02_web": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source/web",
+  "env": "py-m02",
+  "kind": "playwright",
+  "count": 4,
+  "skipped": 0,
+  "ids_sha256": "48ab873fdbb00d4dc8bb29441940889b71e87a913a060c3d59a67294796ca740",
+  "may_skip": []
+ },
+ "M02_typecheck": {
+  "module": "M02_Every_Quote_Has_a_Home",
+  "workdir": "06_IT_Kit/source/web",
+  "env": null,
+  "kind": "npm",
+  "count": 1,
+  "skipped": 0,
+  "ids_sha256": "7a9b4169a9c3fcad4d33d734710043f7c2d2b200d53324a8c909073ba94fbed6",
+  "may_skip": []
+ },
+ "M03": {
+  "module": "M03_Every_Order_Has_a_Home",
+  "workdir": "06_Technical_Package_Ed1.2/07_Reference_Implementation",
+  "env": "py-core",
+  "kind": "pytest",
+  "count": 348,
+  "skipped": 0,
+  "ids_sha256": "0d871acec9be3be46069d38658b695f5200b66f94ba4ad527b8697fd673dac33",
+  "may_skip": []
+ },
+ "M04": {
+  "module": "M04_Every_Handoff_Has_a_Home",
+  "workdir": "06_Technical_Package_Ed1.0/07_Reference_Implementation",
+  "env": "py-core",
+  "kind": "unittest",
+  "count": 113,
+  "skipped": 0,
+  "ids_sha256": "aa827dd6b35ad1c648f4391a421b5a8804c1a02abadb53b5f20ac5f2c1fcaeb4",
+  "may_skip": []
+ },
+ "M05": {
+  "module": "M05_Who_Decides_Next",
+  "workdir": "06_Technical_Package_Ed1.0/07_Reference_Implementation",
+  "env": "py-core",
+  "kind": "unittest",
+  "count": 398,
+  "skipped": 0,
+  "ids_sha256": "c085afad1eb4a40e4ea70c2cf2085cce4ce024cb35798c66614726941c496338",
+  "may_skip": []
+ },
+ "M06": {
+  "module": "M06_Proof_of_Delivery",
+  "workdir": ".",
+  "env": null,
+  "kind": "manual",
+  "count": 0,
+  "skipped": 0,
+  "note": "not automated; the host checks H01 to H23 stay manual",
+  "may_skip": []
+ },
+ "M07": {
+  "module": "M07_Every_Number_Has_a_Home",
+  "workdir": "09_Sample_Data",
+  "env": "py-m07",
+  "kind": "check",
+  "count": 1,
+  "skipped": 0,
+  "ids_sha256": "2b7af2dcc748d04517e5920f41d5b3ba4b8bf7326e1c76af56b441828a1ccfea",
+  "may_skip": []
+ },
+ "M08": {
+  "module": "M08_Control_Tower",
+  "workdir": "Control_Tower_Build_Kit_v4.0.2",
+  "env": "py-core",
+  "kind": "unittest",
+  "count": 69,
+  "skipped": 1,
+  "ids_sha256": "a0b62b937963d837e2b51c9aadf79e73ef5f80f340308b38e851ca650b148fa3",
+  "may_skip": [
+   "test_setup.Round2.test_loopback_listens_on_both_addresses_when_the_pc_has_ipv6"
+  ],
+  "may_skip_reason": "runs only where the computer has an IPv6 loopback; skipped elsewhere by design"
+ },
+ "M09": {
+  "module": "M09_Conformance_Kit",
+  "workdir": "CW1_Engineering_Pack",
+  "env": "py-m09",
+  "kind": "pytest",
+  "count": 305,
+  "skipped": 0,
+  "ids_sha256": "66cfffd21b9fa44224ccc40a94a17afe19c750e61e4fb8a094b389b06b9690c2",
+  "may_skip": []
+ }
+}

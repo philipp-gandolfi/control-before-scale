@@ -1,0 +1,33 @@
+M01  EVERY MESSAGE HAS A HOME
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+A reference implementation in Python for the shared customer mailbox. It links each message to its
+shipment job in CargoWise, files it in Microsoft 365, prepares the reply draft and keeps the
+evidence of every step. Every write to the tenant stays off until IT has passed its tenant tests.
+
+FOR
+Developers, the CargoWise administrator, IT security, records management and Finance.
+
+START WITH
+CargoWise-M365-V2/README.md, then L02_Technical_Design_v3.md with Appendix D (the data contracts),
+L02_Fact_Sheet_EN_v2.md and L04_Questions_and_Tenant_Checklist_v2.md.
+
+TESTS
+Suite M01: 1,554 tests with pytest. Working folder CargoWise-M365-V2, environment
+tools/env/py-m01.txt.
+In that folder alone, this runs every gate of the module in about three minutes and rewrites
+TESTS_RUN.md:
+    python3 -I tools/tests_run.py
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- Reviewer A, Reviewer B and Reviewer C name the reviewers of the design rounds.

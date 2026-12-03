@@ -1,0 +1,12 @@
+﻿ID,Operating rule,CargoWise proposition,Limit,Manual control in the pilot,Test,Status
+G-01,Shipment Owner,"An operations staff field on the job, plus tasks for that staff code","A field is not a mandate: no deputy, limit or acceptance",Roster and handover log kept by the Duty Lead,W0-05,OPEN
+G-02,Desk queue,Tasks assigned to a group survive an absence,No Duty Lead and no time-zone window,Duty Lead triage at desk opening,W0-05,OPEN
+G-03,Dynamic assignment,Automatic task assignment rules in the workflow,Not tested at Kinward Freight; an automatic assignment can hide an absence,Group assignment and human triage only,W0-05,OPEN
+G-04,Received is not accepted,Separate process types and an Accepted milestone,A label unless security or a task blocks the next step,Staffed acceptance checkpoint; booking tasks withheld,W0-03,OPEN
+G-05,Quote version,Quote module with its own workflow,Issued version and calculation together are unconfirmed,Read-back of the filed version before release,W0-02,OPEN
+G-06,Bad pickup never a fact,Pickup milestone not completed by the first cartage event and not published,Whether a first cartage event completes or publishes the pickup at Kinward Freight is not known,Person completes pickup verified; unpublished,W0-04,OPEN
+G-07,Delivery is not POD,Delivery event and a document milestone for the POD eDoc type,Useless if an arrival trigger already emailed the customer,Triggers to customers off,W0-06,OPEN
+G-08,Billing-ready gate,Internal milestone with conditions; Finance security on the receivable,A workflow condition does not replace the right to post,Finance releases by checklist,W0-07,OPEN
+G-09,One customer voice,No dedicated one-voice control is known,Document and email actions can write to customers,Outbound triggers off; human-approved drafts,R05,OPEN
+G-10,Separated authorities,"Security groups, tolerances and customs module rights",A deputy does not inherit a limit by being assigned a task,Mandate register with limits,W0-07,OPEN
+G-11,Dead feed versus late shipment,Late-milestone exceptions,Whether a failed feed shows apart from late milestones is not known,Integration health check before routing,W0-04,OPEN

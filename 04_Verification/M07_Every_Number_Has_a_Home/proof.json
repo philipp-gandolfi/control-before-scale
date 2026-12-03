@@ -1,0 +1,35 @@
+{
+ "module": "M07_Every_Number_Has_a_Home",
+ "result": "PASS",
+ "files": 254,
+ "tests": {
+  "M07": {
+   "ok": true,
+   "ids_before": 1,
+   "ids_after": 1,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 1
+   },
+   "counts_after": {
+    "passed": 1
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "2b7af2dcc748d04517e5920f41d5b3ba4b8bf7326e1c76af56b441828a1ccfea"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [],
+ "inputs": {
+  "before_module_sha256": "da7a9541421112f72b5b7c52aea1d33c70975123f3872f0c312881f41689b3cd",
+  "after_module_sha256": "b054b4b12b6c8fcdab2c12e6ec6b836e1e8b75e5ac22de72ee3f044814f1f42c",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": []
+}

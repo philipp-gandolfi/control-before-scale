@@ -1,0 +1,11 @@
+TradeLane,Mode,HousesWithRevenue,Revenue,GrossProfit,GrossMarginPct,ArrivalsMeasured,ArrivalsOnTime,DisplayRevenue,DisplayGrossProfit,DisplayGrossMarginPct
+"Europe - US, air",AIR,27,132344.19,22169.92,16.8,16,15,"$132,344","$22,170",16.8%
+"Asia - US, air",AIR,31,104429.3,19029.48,18.2,16,14,"$104,429","$19,029",18.2%
+"North Europe - US Gulf, ocean",SEA,23,111874.93,17226.84,15.4,19,15,"$111,875","$17,227",15.4%
+"Asia - US Gulf, ocean",SEA,29,125312.43,14615.74,11.7,27,4,"$125,312","$14,616",11.7%
+"Asia - US West Coast, ocean",SEA,24,115313.16,12367.59,10.7,22,13,"$115,313","$12,368",10.7%
+"Mediterranean - US Southeast, ocean",SEA,13,76415.55,12079.89,15.8,13,10,"$76,416","$12,080",15.8%
+"US - Mexico, air",AIR,9,42818.51,7602.5,17.8,5,5,"$42,819","$7,603",17.8%
+"US - Mexico, road",ROAD,15,41060.39,5575.68,13.6,10,10,"$41,060","$5,576",13.6%
+"US Gulf - South America, ocean",SEA,7,40287.33,5572.97,13.8,6,6,"$40,287","$5,573",13.8%
+"North Europe - US Midwest, ocean",SEA,14,21918.25,4841.84,22.1,13,10,"$21,918","$4,842",22.1%

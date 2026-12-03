@@ -1,0 +1,283 @@
+{
+  "conf_s1": {
+    "eventID": "MODEL-EV-0001",
+    "eventType": "SHIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2026-12-03T21:39:00Z",
+    "eventCreatedDateTime": "2026-12-03T21:39:00Z",
+    "shipmentEventTypeCode": "CONF",
+    "documentTypeCode": "BKG",
+    "documentID": "CBR-MODEL-01"
+  },
+  "conf_s2": {
+    "eventID": "MODEL-EV-0002",
+    "eventType": "SHIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2026-12-04T16:14:00Z",
+    "eventCreatedDateTime": "2026-12-04T16:14:00Z",
+    "shipmentEventTypeCode": "CONF",
+    "documentTypeCode": "BKG",
+    "documentID": "CBR-MODEL-02"
+  },
+  "load_s1_a": {
+    "eventID": "MODEL-EV-0003",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2026-12-10T11:30:00Z",
+    "eventCreatedDateTime": "2026-12-10T11:45:00Z",
+    "equipmentEventTypeCode": "LOAD",
+    "equipmentReference": "MDLU1000014",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "DEHAM",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "load_s1_b": {
+    "eventID": "MODEL-EV-0004",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2026-12-10T11:38:00Z",
+    "eventCreatedDateTime": "2026-12-10T11:45:00Z",
+    "equipmentEventTypeCode": "LOAD",
+    "equipmentReference": "MDLU1000020",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "DEHAM",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "eta_s1_jan2": {
+    "eventID": "MODEL-EV-0005",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "EST",
+    "eventDateTime": "2027-01-02T14:00:00Z",
+    "eventCreatedDateTime": "2026-12-10T11:45:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "eta_s1_jan4": {
+    "eventID": "MODEL-EV-0006",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "EST",
+    "eventDateTime": "2027-01-04T14:00:00Z",
+    "eventCreatedDateTime": "2026-12-12T12:50:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "eta_s1_late": {
+    "eventID": "MODEL-EV-0007",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "EST",
+    "eventDateTime": "2027-01-02T14:00:00Z",
+    "eventCreatedDateTime": "2026-12-11T18:30:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "load_s2": {
+    "eventID": "MODEL-EV-0008",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2026-12-13T19:40:00Z",
+    "eventCreatedDateTime": "2026-12-13T20:05:00Z",
+    "equipmentEventTypeCode": "LOAD",
+    "equipmentReference": "MDLU1000035",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "DEHAM",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-02"
+      }
+    ]
+  },
+  "eta_s2": {
+    "eventID": "MODEL-EV-0009",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "EST",
+    "eventDateTime": "2027-01-05T16:00:00Z",
+    "eventCreatedDateTime": "2026-12-13T20:05:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-02"
+      }
+    ]
+  },
+  "arri_s1": {
+    "eventID": "MODEL-EV-0010",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-04T18:40:00Z",
+    "eventCreatedDateTime": "2027-01-04T18:45:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "disc_s1_a": {
+    "eventID": "MODEL-EV-0011",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-05T14:10:00Z",
+    "eventCreatedDateTime": "2027-01-05T14:15:00Z",
+    "equipmentEventTypeCode": "DISC",
+    "equipmentReference": "MDLU1000014",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "disc_s1_b": {
+    "eventID": "MODEL-EV-0012",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-05T14:25:00Z",
+    "eventCreatedDateTime": "2027-01-05T14:30:00Z",
+    "equipmentEventTypeCode": "DISC",
+    "equipmentReference": "MDLU1000020",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "gtot_s1_a": {
+    "eventID": "MODEL-EV-0013",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-05T16:20:00Z",
+    "eventCreatedDateTime": "2027-01-05T16:25:00Z",
+    "equipmentEventTypeCode": "GTOT",
+    "equipmentReference": "MDLU1000014",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "gtot_s1_b": {
+    "eventID": "MODEL-EV-0014",
+    "eventType": "EQUIPMENT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-05T16:35:00Z",
+    "eventCreatedDateTime": "2027-01-05T16:40:00Z",
+    "equipmentEventTypeCode": "GTOT",
+    "equipmentReference": "MDLU1000020",
+    "emptyIndicatorCode": "LADEN",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-01"
+      }
+    ]
+  },
+  "arri_s2": {
+    "eventID": "MODEL-EV-0015",
+    "eventType": "TRANSPORT",
+    "eventClassifierCode": "ACT",
+    "eventDateTime": "2027-01-05T21:30:00Z",
+    "eventCreatedDateTime": "2027-01-05T21:35:00Z",
+    "transportEventTypeCode": "ARRI",
+    "transportCall": {
+      "UNLocationCode": "USHOU",
+      "facilityTypeCode": "POTE",
+      "modeOfTransport": "VESSEL"
+    },
+    "documentReferences": [
+      {
+        "documentReferenceType": "BKG",
+        "documentReferenceValue": "CBR-MODEL-02"
+      }
+    ]
+  }
+}

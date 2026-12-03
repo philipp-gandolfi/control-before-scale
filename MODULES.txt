@@ -1,0 +1,35 @@
+MODULES
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+Each folder in 03_Modules holds one module. MODULE.txt on top says what it does, who reads it, where
+to start, how its tests run and which license applies. The code part below it is unchanged in its
+layout. M01 to M08 follow the business flow and are for the company. M09 is for the vendor of the
+core system.
+
+Module                          What it does                                        Tests       License
+M01 Every Message Has a Home    files each customer message to its shipment job,    1,554       company
+                                with the reply draft and the evidence
+M02 Every Quote Has a Home      quote model and customer door: API, sign-in, form     163       company
+M03 Every Order Has a Home      one reference from the order to delivery and          348       company
+                                the released invoice
+M04 Every Handoff Has a Home    an owner, a deadline and evidence for each handoff    113       company
+M05 Who Decides Next?           who decides, who covers, the limit and the evidence   398       company
+                                at every step that changes cost, risk or service
+M06 Proof of Delivery           tracks each board decision like a shipment, up to   by hand     company
+                                its proof of delivery; Excel, optional VBA layer
+M07 Every Number Has a Home     the CEO's monthly figures, from the export to the       1       company
+                                letter; reference check of all twelve KPIs
+M08 Control Tower               build kit on Microsoft 365 standard, with a setup      69       company
+                                tool that plans every change before it makes one
+M09 Conformance Kit             eight requirements and 42 acceptance criteria for     305       Apache 2.0
+                                the core system, with a kit that tests from outside
+
+M02 counts five Python suites (158), four browser tests and the TypeScript check as one id. The
+test of M07 compares all twelve KPIs over three MODEL months between two independent computations
+and counts as one id. M09 counts 305 with its optional HTTP extra installed, 304 without it. M06 is
+accepted by hand in desktop Excel on Windows: host checks H01 to H23 and 25 host cases in
+04_Verification/M06_Proof_of_Delivery/HOST_CASES.json; TEST_RECORD.txt there holds its formula
+tests.
+
+Reference environment: CargoWise as the core system and Microsoft 365 as the office platform.
+02_Architecture says what changes in another environment.

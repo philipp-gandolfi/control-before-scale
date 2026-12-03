@@ -1,0 +1,21 @@
+decision,roles
+name_lead_and_deputy,sponsor
+authorize_test_scope,sponsor
+approve_customer_trial,sponsor
+pause_publication,integration_lead; integration_lead_deputy; sponsor
+resume_publication,integration_lead; integration_lead_deputy; sponsor
+maintain_channel_register,integration_lead
+run_h0_and_keep_evidence_record,integration_lead
+invite_customer,account_manager
+accept_order,basel_export_desk
+decide_amendment,basel_export_desk
+confirm_booking,basel_export_desk; houston_import_desk
+choose_conflict_survivor,basel_export_desk; houston_import_desk
+approve_credentials_and_entitlements,it; cargowise_integration
+approve_connection,it; cargowise_integration
+approve_write,it; cargowise_integration
+approve_new_production_edi_profile,it
+map_native_fields,cargowise_integration
+name_publication_store,it
+release_invoice,finance
+set_billing_visibility,finance

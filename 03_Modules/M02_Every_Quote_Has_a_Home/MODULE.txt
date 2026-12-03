@@ -1,0 +1,42 @@
+M02  EVERY QUOTE HAS A HOME
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+A working reference model of the quote logic and a prototype of the customer door: a quote API,
+sign-in by customer code or as a guest, an email after filing and a web form for any website. A
+folder stands in for the CargoWise archive.
+
+FOR
+IT, developers and the web team.
+
+START WITH
+03_CargoWise_Acceptance.txt for the cases B-A0 in the test tenant, then 06_IT_Kit/README.txt and
+06_IT_Kit/Architecture_and_Release_Checks.txt. 08_Pilot_Working_Files holds the registers and
+templates the cases fill in. 07_Demo/Every_Quote_Demo.html shows the door in a browser.
+
+TESTS
+Five Python suites with 158 tests (unittest), 4 browser tests (Playwright with Chromium) and the
+TypeScript check. Working folders 06_IT_Kit/source and 06_IT_Kit/source/web, environment
+tools/env/py-m02.txt, Node.js 20 or later for the web part.
+In this folder alone, follow the commands in 06_IT_Kit/README.txt.
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- In the board document, this module joins the pilot only if the cases B-A0 show a path in the test
+  tenant before day 60 (Section 10.3). The criteria are in 03_CargoWise_Acceptance.txt.
+- 03_CargoWise_Acceptance.txt and 08_Pilot_Working_Files/README.txt cite 02_Houston_Pilot_Plan.txt,
+  and 06_IT_Kit/Architecture_and_Release_Checks.txt cites 05_Rate_Coverage_Policy.txt. Both belong
+  to the original delivery and are not part of this kit; Section 10 and Appendix F of the board
+  document take the place of the pilot plan.
+- After the names were changed for the case, the web bundle in 06_IT_Kit/source/web/dist, the files
+  in 07_Demo, the recording in 06_IT_Kit/evidence and the test data in
+  06_IT_Kit/evidence/BA0_Test_Data were rebuilt with the module's own commands. 04_Verification
+  lists them.

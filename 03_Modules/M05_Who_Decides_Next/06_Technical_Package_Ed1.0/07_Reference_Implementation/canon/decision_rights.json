@@ -1,0 +1,252 @@
+{
+  "_note": "PROPOSAL. The decision-rights matrix for the pilot desk and lane. Each row is a moment that changes cost, risk or service. Limits are MODEL values for the local annex to replace. The engine reads the action codes; the PDF and the CSV read the text.",
+  "rows": [
+    {
+      "id": "DR-01",
+      "moment": "Firm quote",
+      "action": "ISSUE_FIRM_QUOTE",
+      "decides": "Pricing Approver",
+      "mandates": [
+        "PRICING_APPROVER"
+      ],
+      "deputy": "Named second approver",
+      "limit": "Margin floor and price exceptions within the pricing authority matrix",
+      "limit_usd": null,
+      "evidence": "Exact issued version and internal calculation filed and read back before release",
+      "escalate": "Pricing manager",
+      "never_with": "Author of the same quote",
+      "window": "Pricing desk hours"
+    },
+    {
+      "id": "DR-02",
+      "moment": "Commercial commitment",
+      "action": "COMMIT_COMMERCIAL_TERMS",
+      "decides": "Account Owner; Commercial Duty Owner for unassigned spot business",
+      "mandates": [
+        "ACCOUNT_OWNER",
+        "COMMERCIAL_DUTY_OWNER"
+      ],
+      "deputy": "Named alternate account manager",
+      "limit": "Commercial delegation per shipment",
+      "limit_usd": 2500,
+      "evidence": "Written agreement on scope, price and terms; Pricing approval above the limit",
+      "escalate": "Pricing Approver, then commercial manager",
+      "never_with": "-",
+      "window": "Commercial desk hours"
+    },
+    {
+      "id": "DR-03",
+      "moment": "Order received",
+      "action": "RECORD_RECEIPT",
+      "decides": "Order intake specialist or trained desk assignee",
+      "mandates": [
+        "ORDER_INTAKE"
+      ],
+      "deputy": "Duty Lead",
+      "limit": "No acceptance power",
+      "limit_usd": null,
+      "evidence": "Verified customer and references; every submission linked as a receipt to one candidate",
+      "escalate": "Order Acceptance Holder for conflicts",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-04",
+      "moment": "Order accepted",
+      "action": "ACCEPT_ORDER",
+      "decides": "Order Acceptance Holder",
+      "mandates": [
+        "ORDER_ACCEPTANCE"
+      ],
+      "deputy": "Senior specialist with the acceptance mandate",
+      "limit": "The exact issued quote version and its scope",
+      "limit_usd": null,
+      "evidence": "No open conflict, approvals resolved, quote valid; decision recorded against the version",
+      "escalate": "Pricing Approver for any scope change",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-05",
+      "moment": "Booking confirmed",
+      "action": "CONFIRM_BOOKING",
+      "decides": "Shipment Owner or delegated booking operator",
+      "mandates": [
+        "SHIPMENT_OWNER"
+      ],
+      "deputy": "Qualified deputy",
+      "limit": "Approved services on the accepted order",
+      "limit_usd": null,
+      "evidence": "Carrier confirmation for the right job and leg",
+      "escalate": "Desk Lead",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-06",
+      "moment": "Recovery spend",
+      "action": "APPROVE_RECOVERY_SPEND",
+      "decides": "Shipment Owner within own limit",
+      "mandates": [
+        "SHIPMENT_OWNER",
+        "DUTY_LEAD",
+        "DESK_LEAD",
+        "BRANCH_OPERATIONS"
+      ],
+      "deputy": "Deputy under the deputy's own limit",
+      "limit": "Per event, by holder",
+      "limit_usd": 250,
+      "evidence": "Recovery choice, cost and reason on the job",
+      "escalate": "Desk Lead; Account Owner if the customer pays",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-07",
+      "moment": "Partner evidence verified",
+      "action": "VERIFY_PARTNER_EVIDENCE",
+      "decides": "Inland coordinator or Shipment Owner",
+      "mandates": [
+        "INLAND_EVIDENCE",
+        "SHIPMENT_OWNER"
+      ],
+      "deputy": "Desk deputy",
+      "limit": "Verification only",
+      "limit_usd": null,
+      "evidence": "Match on shipment, leg, equipment, location and actual time",
+      "escalate": "Shipment Owner",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-08",
+      "moment": "Customer update",
+      "action": "PUBLISH_OPERATIONAL_UPDATE",
+      "decides": "Current Shipment Owner or explicitly delegated deputy",
+      "mandates": [
+        "SHIPMENT_OWNER"
+      ],
+      "deputy": "Deputy only after accepting the file",
+      "limit": "Verified facts only; no price, scope or terms",
+      "limit_usd": null,
+      "evidence": "Last verified fact, action underway, next update time; human-approved draft",
+      "escalate": "Account Owner for commercial matters",
+      "never_with": "Second sender on the same fact",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-09",
+      "moment": "Handover accepted",
+      "action": "ACCEPT_HANDOVER",
+      "decides": "Receiving owner; at expiry the receiving Duty Lead",
+      "mandates": [
+        "SHIPMENT_OWNER",
+        "DUTY_LEAD"
+      ],
+      "deputy": "Rostered deputy",
+      "limit": "Window: two business hours after the later of the send time and the receiving desk's opening, on the receiving desk's calendar",
+      "limit_usd": null,
+      "evidence": "Checklist read back: references, leg evidence, documents, open actions, next update, assignee, deputy, due times",
+      "escalate": "Receiving Desk Lead",
+      "never_with": "-",
+      "window": "Receiving desk hours"
+    },
+    {
+      "id": "DR-10",
+      "moment": "Work assigned or absence covered",
+      "action": "ASSIGN_WORK",
+      "decides": "Rostered Duty Lead",
+      "mandates": [
+        "DUTY_LEAD",
+        "DESK_LEAD"
+      ],
+      "deputy": "Desk Lead",
+      "limit": "Qualified and available assignees only",
+      "limit_usd": null,
+      "evidence": "Named assignee, deputy and due time on every critical item",
+      "escalate": "Branch operations manager",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-11",
+      "moment": "Regulated release",
+      "action": "RECORD_REGULATED_RELEASE",
+      "decides": "Authorized customs route",
+      "mandates": [
+        "TRADE_RELEASE"
+      ],
+      "deputy": "Equivalently authorized specialist or broker route",
+      "limit": "Local authorization",
+      "limit_usd": null,
+      "evidence": "Decision, basis and remaining conditions recorded; Operations acts on the record",
+      "escalate": "Trade compliance manager",
+      "never_with": "Shipment Owner of the same file",
+      "window": "Broker hours"
+    },
+    {
+      "id": "DR-12",
+      "moment": "Proof of delivery released",
+      "action": "RELEASE_POD",
+      "decides": "Current Shipment Owner",
+      "mandates": [
+        "SHIPMENT_OWNER"
+      ],
+      "deputy": "Qualified deputy",
+      "limit": "Only after delivery and POD are verified",
+      "limit_usd": null,
+      "evidence": "POD received, verified and linked to the delivery event",
+      "escalate": "Desk Lead",
+      "never_with": "-",
+      "window": "Desk hours"
+    },
+    {
+      "id": "DR-13",
+      "moment": "Billing ready",
+      "action": "MARK_BILLING_READY",
+      "decides": "Freight billing specialist",
+      "mandates": [
+        "BILLING_PREPARER"
+      ],
+      "deputy": "Trained finance peer",
+      "limit": "Creates a billing task, never an invoice",
+      "limit_usd": null,
+      "evidence": "Right party, charges inside the accepted scope, the event's evidence, accruals matched",
+      "escalate": "Finance Approver",
+      "never_with": "-",
+      "window": "Finance hours"
+    },
+    {
+      "id": "DR-14",
+      "moment": "Invoice released",
+      "action": "RELEASE_INVOICE",
+      "decides": "Finance Approver",
+      "mandates": [
+        "FINANCE_RELEASE"
+      ],
+      "deputy": "Second finance approver",
+      "limit": "One release per invoice event",
+      "limit_usd": null,
+      "evidence": "Billing-ready event, authorized recipient, release audit",
+      "escalate": "Freight controller",
+      "never_with": "Shipment Owner or deputy of the same file",
+      "window": "Finance hours"
+    },
+    {
+      "id": "DR-15",
+      "moment": "Credit note",
+      "action": "ISSUE_CREDIT_NOTE",
+      "decides": "Finance Approver within limit",
+      "mandates": [
+        "FINANCE_RELEASE"
+      ],
+      "deputy": "Second finance approver",
+      "limit": "Per credit note",
+      "limit_usd": 500,
+      "evidence": "Reason, cost owner and approval on the job",
+      "escalate": "Freight controller",
+      "never_with": "Shipment Owner of the same file",
+      "window": "Finance hours"
+    }
+  ]
+}

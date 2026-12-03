@@ -1,0 +1,811 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/readmodel.v1.json",
+  "title": "readmodel.v1",
+  "description": "The CargoWise snapshot V2 decides against. A PROPOSAL until the CargoWise administrator delivers an export definition.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "environment",
+    "snapshot",
+    "branch",
+    "jobs",
+    "organizations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "readmodel.v1"
+    },
+    "environment": {
+      "enum": [
+        "production",
+        "fixture"
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exported_at",
+        "row_counts",
+        "sha256"
+      ],
+      "properties": {
+        "exported_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "row_counts": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "jobs",
+              "organizations",
+              "milestones",
+              "document_requests",
+              "notices"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "time_zone"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{2}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "time_zone": {
+          "type": "string",
+          "pattern": "^[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}$"
+        }
+      }
+    },
+    "organizations": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z0-9-]{2,32}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role",
+          "domain"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "role": {
+            "enum": [
+              "customer",
+              "shipper",
+              "consignee",
+              "ocean_carrier",
+              "air_carrier",
+              "road_carrier",
+              "partner_agent",
+              "customs_broker",
+              "authority",
+              "supplier",
+              "internal",
+              "system"
+            ]
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}\\.)+[A-Za-z]{2,63}$"
+          },
+          "verified_phone_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^phone:[0-9a-f]{16}$",
+            "description": "W20; a reference, never the digits"
+          }
+        }
+      }
+    },
+    "jobs": {
+      "type": "array"
+    },
+    "evaluation_window": {
+      "type": "object",
+      "description": "test fixtures only"
+    },
+    "label": {
+      "type": "string",
+      "description": "test fixtures only"
+    },
+    "model_version": {
+      "type": "string",
+      "description": "test fixtures only"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "test fixtures only"
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "test fixtures only"
+    }
+  },
+  "$defs": {
+    "job_production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_number",
+        "mode",
+        "status",
+        "branch_code"
+      ],
+      "properties": {
+        "job_number": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3,32}$"
+        },
+        "mode": {
+          "enum": [
+            "ocean",
+            "air",
+            "road"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "branch_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{2}$"
+        },
+        "customer_org_code": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "carrier_org_code": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "party_org_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "house_bill_of_lading": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "master_bill_of_lading": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "road_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "air_waybills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "purchase_orders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "supplier_invoice_references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "eta": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event",
+              "at"
+            ],
+            "properties": {
+              "event": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{2,64}$"
+              },
+              "at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "document_type": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          }
+        },
+        "missing_documents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "document_requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "request_id",
+              "job",
+              "document_type",
+              "sent_at"
+            ],
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "job": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "document_type": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "owner_role": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "sent_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "due_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "outbound_message_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "in_reply_to": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        "recent_proactive_notifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "notification_id",
+              "job",
+              "sent_at",
+              "channel"
+            ],
+            "properties": {
+              "notification_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "job": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "sent_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "channel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_role": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_org_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "trigger_milestone": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "topic": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "outbound_message_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "dispatch_result": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_acknowledged_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "reported_eta": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      }
+    },
+    "job_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_number",
+        "mode",
+        "status",
+        "branch_code"
+      ],
+      "properties": {
+        "job_number": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{3,32}$"
+        },
+        "mode": {
+          "enum": [
+            "ocean",
+            "air",
+            "road"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "branch_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}-[0-9]{2}$"
+        },
+        "customer_org_code": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "carrier_org_code": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "party_org_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "house_bill_of_lading": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "master_bill_of_lading": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "road_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "air_waybills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "purchase_orders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "supplier_invoice_references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "eta": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "event",
+              "at"
+            ],
+            "properties": {
+              "event": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{2,64}$"
+              },
+              "at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "document_type": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          }
+        },
+        "missing_documents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "document_requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "request_id",
+              "job",
+              "document_type",
+              "sent_at"
+            ],
+            "properties": {
+              "request_id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "job": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "document_type": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "owner_role": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "sent_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "due_at": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "outbound_message_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "in_reply_to": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "expected_state_at_snapshot": {
+                "type": "string",
+                "maxLength": 48
+              },
+              "expected_followup_at_snapshot": {
+                "type": "string",
+                "maxLength": 48
+              },
+              "anchor_fixture_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            }
+          }
+        },
+        "recent_proactive_notifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "notification_id",
+              "job",
+              "sent_at",
+              "channel"
+            ],
+            "properties": {
+              "notification_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "job": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "sent_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "channel": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_role": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_org_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "trigger_milestone": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "topic": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "outbound_message_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "dispatch_result": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "recipient_acknowledged_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              },
+              "reported_eta": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 128
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "const": "production"
+          }
+        },
+        "required": [
+          "environment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "jobs": {
+            "items": {
+              "$ref": "#/$defs/job_production"
+            }
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "evaluation_window"
+              ]
+            },
+            {
+              "required": [
+                "label"
+              ]
+            },
+            {
+              "required": [
+                "model_version"
+              ]
+            },
+            {
+              "required": [
+                "purpose"
+              ]
+            },
+            {
+              "required": [
+                "synthetic"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "jobs": {
+            "items": {
+              "$ref": "#/$defs/job_fixture"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

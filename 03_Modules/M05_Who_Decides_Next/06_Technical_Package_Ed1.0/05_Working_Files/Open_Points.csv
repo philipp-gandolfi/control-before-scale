@@ -1,0 +1,13 @@
+﻿ID,Open point,Owner,By,Blocks,Status
+O-01,"Today's desk practice in Houston: roles, deputies, queue and absence cover",Branch sponsor,Kickoff,Baseline,OPEN
+O-02,"Houston's willingness, capacity and systems to host the pilot",Branch sponsor,Decision meeting,Start,OPEN
+O-03,"CargoWise edition, rights, templates, event mappings and portal publication at Kinward Freight",CargoWise administrator,Week zero,Configuration,OPEN
+O-04,Legal entities and CargoWise Enterprises at both ends of the lane,CargoWise administrator with IT,Week zero,Lane scope,OPEN
+O-05,"Finance definitions: cohort, source, denominator, base period, billing-ready",Finance reviewer,Before kickoff,Any savings claim,OPEN
+O-06,Numeric authority limits and deputies for the local annex,Branch sponsor with Finance and Pricing,Kickoff,Deputy authority,OPEN
+O-07,HOU-01 holiday calendar (open point O12 in the message blueprint),Branch sponsor,Kickoff,Clock accuracy on holidays,OPEN
+O-08,"Approval of the shared mailbox, sender identity and membership",Microsoft 365 administrator,Week zero,Customer updates from the desk,OPEN
+O-09,Approved anonymized replays for validation,Branch sponsor with Records,Week zero,Validation beyond MODEL,OPEN
+O-10,Local HR consultation for any later substantive job change,HR business partner,Before any change,"Retitling, after the pilot",OPEN
+O-11,Capacity estimate and any backfill request,Branch sponsor,Before the pilot opens,Start,OPEN
+O-12,Customs broker route and authorization for the pilot entries,Trade compliance,Week zero,Regulated release steps T33 and T35 in a Kinward Freight replay,OPEN

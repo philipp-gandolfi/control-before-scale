@@ -1,0 +1,129 @@
+{
+  "canon": "Every Handoff Has a Home",
+  "canon_version": "1.0.0-prework",
+  "mark": "MODEL",
+  "note": "Every identifier, organization, partner, event and time in the canon is invented for the model. Brochure display labels are supplied at build time through labels.json and never replace a technical ID.",
+  "organizations": {
+    "ORG-MODEL-RHEIN": {
+      "role": "shipper in the first proof",
+      "label_slot": "shipper"
+    },
+    "ORG-MODEL-OTHER": {
+      "role": "second model organization for identity and access cases",
+      "label_slot": null
+    },
+    "ORG-MODEL-CNE-HOU": {
+      "role": "consignee at the Houston door",
+      "label_slot": "consignee"
+    }
+  },
+  "order": {
+    "org_id": "ORG-MODEL-RHEIN",
+    "namespace": "PO",
+    "customer_order_id": "PO-MODEL-8801",
+    "display_number": {
+      "value": null,
+      "status": "OPEN",
+      "rule": "Optional. Customer text prints the purchase order alone until Kinward Freight confirms which number exists before booking."
+    },
+    "quote_id": "Q-MODEL-2207",
+    "quote_edition": 1,
+    "equipment_type": "40HC",
+    "equipment_label": "one 40-foot high-cube container",
+    "equipment_id": "MODU4400018",
+    "equipment_note": "MODU4400018 fails the ISO 6346 check digit (a valid number would end in 3), so it cannot match a real container. The reference does not validate check digits. Do not add a check-digit rule without a model exemption, or the canonical fixture fails.",
+    "pickup_place": "KAISERAUGST-YARD",
+    "delivery_place": "HOUSTON-CONSIGNEE",
+    "consignee_id": "ORG-MODEL-CNE-HOU"
+  },
+  "second_org_order": {
+    "org_id": "ORG-MODEL-OTHER",
+    "namespace": "PO",
+    "customer_order_id": "PO-MODEL-8801",
+    "quote_id": "Q-MODEL-3105",
+    "quote_edition": 1,
+    "equipment_type": "40HC",
+    "equipment_id": "MODU5500027",
+    "pickup_place": "KAISERAUGST-YARD",
+    "delivery_place": "HOUSTON-CONSIGNEE",
+    "consignee_id": "ORG-MODEL-CNE-HOU"
+  },
+  "partners": {
+    "TRK-MODEL-ALB": {
+      "role": "assigned pickup partner (trucker)",
+      "leg": "truck",
+      "label_slot": "pickup_partner",
+      "aliases": ["TRK-MODEL-ALB", "ALBTRK-MODEL"]
+    },
+    "TRK-MODEL-SPARE": {
+      "role": "trucker known to Kinward Freight but not assigned to this order",
+      "leg": "truck",
+      "label_slot": null,
+      "aliases": ["TRK-MODEL-SPARE"]
+    },
+    "BRG-MODEL-RHEIN": {
+      "role": "barge operator",
+      "leg": "barge",
+      "label_slot": "barge_partner",
+      "aliases": ["BRG-MODEL-RHEIN"]
+    },
+    "OCN-MODEL-GULF": {
+      "role": "ocean line",
+      "leg": "ocean",
+      "label_slot": "ocean_partner",
+      "aliases": ["OCN-MODEL-GULF"]
+    },
+    "DRY-MODEL-GULF": {
+      "role": "Houston drayage provider",
+      "leg": "dray",
+      "label_slot": "dray_partner",
+      "aliases": ["DRY-MODEL-GULF"]
+    }
+  },
+  "places": {
+    "KAISERAUGST-YARD": {
+      "label": "Kaiseraugst yard",
+      "type": "facility",
+      "locode": null,
+      "aliases": ["KAISERAUGST-YARD", "KAISERAUGST YARD", "KAU-YARD-MODEL"],
+      "note": "The facility code in Kinward Freight's location master is OPEN. Do not assign a UN/LOCODE."
+    },
+    "MODEL-OTHER-YARD": {
+      "label": "another model yard",
+      "type": "facility",
+      "locode": null,
+      "aliases": ["MODEL-OTHER-YARD", "MODEL OTHER YARD"],
+      "note": "Used only for the wrong-facility case."
+    },
+    "DEDUI": {
+      "label": "Duisburg terminal",
+      "type": "terminal",
+      "locode": "DEDUI",
+      "aliases": ["DEDUI", "BASEL TERMINAL"]
+    },
+    "NLRTM": {
+      "label": "Rotterdam",
+      "type": "port",
+      "locode": "NLRTM",
+      "aliases": ["NLRTM", "ROTTERDAM"]
+    },
+    "USHOU": {
+      "label": "Houston terminal",
+      "type": "terminal",
+      "locode": "USHOU",
+      "aliases": ["USHOU", "HOUSTON TERMINAL"]
+    },
+    "HOUSTON-CONSIGNEE": {
+      "label": "Houston consignee",
+      "type": "door",
+      "locode": null,
+      "aliases": ["HOUSTON-CONSIGNEE", "HOUSTON CONSIGNEE"]
+    }
+  },
+  "test_company": {
+    "value": null,
+    "status": "OPEN",
+    "owner": "CargoWise administrator",
+    "rule": "Kinward Freight's authorized CargoWise test company, named at G0."
+  }
+}

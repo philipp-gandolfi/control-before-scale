@@ -1,0 +1,21 @@
+{
+ "results": {
+  "form.spec.ts > a customer gets a firm quote and books it with the keyboard alone": [
+   "passed",
+   ""
+  ],
+  "form.spec.ts > a guest gets the standard tariff, follows the alternative and is sent to onboarding": [
+   "passed",
+   ""
+  ],
+  "form.spec.ts > mistakes are named, linked to their fields and announced": [
+   "passed",
+   ""
+  ],
+  "form.spec.ts > on a phone, the project budget fits the screen without sideways scrolling": [
+   "passed",
+   ""
+  ]
+ },
+ "suite": "M02_web"
+}

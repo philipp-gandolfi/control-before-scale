@@ -1,0 +1,252 @@
+{
+ "date": "2026-12-02",
+ "note": "Files rebuilt after the change, each with the command of its module or by the stated rule. core_proof.py checks checksum files by recomputing them and every other listed file by its rule. derived_digest_pairs maps each digest prefix quoted in the files marked 'derived digest update' from the frozen file's checksum to the changed file's checksum.",
+ "regenerated": [
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/source/web/dist/eq-quote-form.js",
+   "command": "npm run build (06_IT_Kit/source/web)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/Every_Quote_Demo.html",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Booking_Confirmed.eml",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Onboarding_Request.eml",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Quote_to_Customer.eml",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Sales_Lead.eml",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Firm_Quote_Customer_Contract_Rate.pdf",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Firm_Quote_Guest_Standard_Tariff.pdf",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Project_Budget_Range.pdf",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/Portal_Demo_Recording.json",
+   "command": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-BUDGET/01_Customer_Quote.pdf",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-BUDGET/02_Internal_Calculation.json",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-FIRM/01_Customer_Quote.pdf",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-FIRM/02_Internal_Calculation.json",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/Model_Evidence.json",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/SHA256SUMS.txt",
+   "command": "python -m c2 --output OUT (06_IT_Kit/source)"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/corpus/realism/SHA256SUMS",
+   "command": "sha256sum EM03_corpus_v1.jsonl EM03_readmodel_v1.json (the format emh eval checks)"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/L02_Technical_Design_v3_Appendix_D_Contracts_r6.md",
+   "command": "derived digest update"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/FILES_REVIEWED_AND_CHANGED.md",
+   "command": "derived digest update"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/corpus/README.md",
+   "command": "derived digest update"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/src/emh/app/evaluation.py",
+   "command": "derived digest update"
+  },
+  {
+   "file": "03_Modules/M08_Control_Tower/Control_Tower_Build_Kit_v4.0.2/RELEASE_4.0.2.md",
+   "command": "derived digest update"
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/SHA256SUMS",
+   "command": "checksums recomputed, same files and order"
+  },
+  {
+   "file": "03_Modules/M03_Every_Order_Has_a_Home/06_Technical_Package_Ed1.2/SHA256SUMS.txt",
+   "command": "checksums recomputed, same files and order"
+  },
+  {
+   "file": "03_Modules/M04_Every_Handoff_Has_a_Home/06_Technical_Package_Ed1.0/SHA256SUMS.txt",
+   "command": "checksums recomputed, same files and order"
+  },
+  {
+   "file": "03_Modules/M05_Who_Decides_Next/06_Technical_Package_Ed1.0/SHA256SUMS.txt",
+   "command": "checksums recomputed, same files and order"
+  },
+  {
+   "file": "03_Modules/M06_Proof_of_Delivery/VBA_Source/SHA256SUMS.txt",
+   "command": "checksums recomputed, same files and order"
+  },
+  {
+   "file": "03_Modules/M09_Conformance_Kit/CW1_Engineering_Pack/MANIFEST.sha256",
+   "command": "checksums recomputed, same files and order"
+  }
+ ],
+ "derived_digest_pairs": {
+  "4aaa2247d24b3878d8025ef6bbe2204b0272d07836897822ef8678fe309a4d8c": "47b33a8efd95a75062200aa9261df91f563ecdc89f5ac033ab4e1a509947be08",
+  "2bb610e49ac4": "988fae15e89a",
+  "79271934528a": "bc1e82d47b43",
+  "09fcbe530489": "cf30634ee769",
+  "8bcfd2672d1e": "cc7419858576",
+  "03acf6028d33": "19ae5c2cef60",
+  "69f334997d62": "02e099080acd",
+  "19dca001ab5f": "16c5e4186e48",
+  "0ea730f593ba": "357c8af178cd",
+  "d28ae4b629be": "8e5872bf5bf5",
+  "f6c5499ee335": "34ca3a5662bc",
+  "1c98d5eb8651": "eba464937c68",
+  "76f39ad0f40c": "bafb1e5ff023",
+  "4aaa2247d24b": "47b33a8efd95",
+  "726aa0ac15f1": "a081d417e99a",
+  "9360765fef59": "ea7fada521f8",
+  "7380ac1d8f2e": "a62fcfc9650f",
+  "b1787604cf54": "45b3a5bf8178",
+  "6d214b71b7b4": "68754907ea96",
+  "e08315b0ef1b": "913f0e326aa7",
+  "6de677fbec50": "a1d310c737ba",
+  "a43d7a6d5d50": "beaffffce5d3",
+  "bfe29a3ea160": "1d4b620eb26b",
+  "248a9a550759": "c25ab09b5a14",
+  "15adf90339f2": "152b5ff42db2",
+  "16b15b8f6e3f": "3c0fc4203dde",
+  "9b6e6ef6d7b7": "b0ba00bafd88",
+  "24a60b51ecff": "c5b47c0bc97a",
+  "51919ffc1091": "5cd34700c2a9",
+  "07a65c6b3170": "aced7eaf1353",
+  "fa24da63d7a9": "91e553324271",
+  "bb9baa799537": "cd5e905d93f1",
+  "5b36152c25d1": "96ec0607038f",
+  "bd23b4fe85e1": "7d985893f901",
+  "5f0643c8be34": "aeaf9f372dca",
+  "fb031a1f4b1c": "c8e040e08e12",
+  "b8cc420b7cd7": "23718e41ed0b",
+  "6571868ca5e9": "e05d30f82426",
+  "5c9e5fa9f4a5": "ade9aa1294ea",
+  "8bb978679313": "5002afa60fd5",
+  "956de67eb91a": "928b2ccbbb44",
+  "2617cd84f06e": "319e1c64a045",
+  "aa4d53ce9763": "53fe363d0094",
+  "88cd6ec8ff4a": "ad36916d0ef8",
+  "66b2024149ea": "9b47fc1dff0c",
+  "71d71180479e": "95daa5817e91",
+  "744763f668fd": "60c06614c3d0",
+  "bc749b38bbed": "f3d74bfbd575",
+  "78d37050528c": "e3edc88a59e3",
+  "a44a689abf32": "be3ef0ebd5f0",
+  "cb566e0088f0": "0882d7385c89",
+  "aa3fa3e3506e": "604e44569517",
+  "b175a2f31a72": "f0802a1d0dde",
+  "b171c043e9c6": "a0af59acbe85",
+  "45d7b7caafd4": "f5f819a3fae3",
+  "023401582b6d": "a8420af2a400",
+  "63f0773dfa31": "78667d7292e8",
+  "d5d6fd57e654": "28c3c5595486",
+  "0c5397bd8c99": "bb82c6df92c4",
+  "db418ccb1100": "aed39a3efea2",
+  "5fe6bc466859": "4b36245fcc51",
+  "a47c343b4cb0": "03dc3b646beb",
+  "19f779b5a1a5": "84cff6f8c739",
+  "7780d5f328ac": "a9912b508d49",
+  "7a62e76c2e84": "1ab9de717086",
+  "3c092119636a": "3101e2bf332f",
+  "c8a1542000ec": "bfd0d2edf49e",
+  "e3cd1bb49f05": "5dba571dae40",
+  "2e1e9d526d7c": "a46a59ae3539",
+  "ce8b9ea44df9": "a3bad75dfd10",
+  "7f69c1d467ca": "cf7380f3d9cf",
+  "996eb7d5b72b": "9537ade03831",
+  "7d2cf17eca33": "bc7635092970",
+  "4c601c6843c5": "f8f9250ed96b",
+  "323b0c876d8e": "c2d9f8094fa7",
+  "2b5a06e3906d": "e379c358efc9",
+  "5523fd4bfbf1": "1885bce84e06",
+  "5dc9734ae8a6": "9af00aa75d68",
+  "b29a48a38156": "1977de8b7f72",
+  "734783ac3de4": "8e24346c4d34",
+  "01f489ef835a": "d4415b568ed3",
+  "ad9c15ab7a87": "e316f9a0d906",
+  "a7550cb0df0d": "d29a88b0c851",
+  "9a600abce150": "bd5e3cdbecf4",
+  "f370e1e47ef3": "cca7ae7b1714",
+  "45cb4473d7f7": "5a4c8e036ae8",
+  "9da3e5af201e": "917908780e1a",
+  "7aa11d38d3c6": "7431c59ae57c",
+  "620897ddaf69": "775a7755538a",
+  "d803d0852785": "b7a38aa13798",
+  "f6095d079d15": "243f0bce42bb",
+  "4c1531a1df4f": "75e8675d343e",
+  "02ade67fce94": "9fdeea8fa8a6",
+  "74e2faa9a255": "a1c2d3a3cba7",
+  "e49334cc6b60": "d849dca70855",
+  "80ad7fc3a31d": "efe80044e0c7",
+  "7bd3ca0a0753": "5a8c530c0983",
+  "a229640572b1": "e77298338c72",
+  "b09fa33dc51e": "0312cd188abb",
+  "32955ec4b87d": "ed0adf857be3",
+  "749b683dd600": "665dd87ce5c3",
+  "fe6221a7bc07277ee78a4410808c3aedc3095e802873e9f3a26c5e9db623e0b3": "a22852bef5bec3fcb50fecf319e50860b19a047c8ddb72d2c6bfa866c4aec451",
+  "8966196b63bad8d2c25cbc683f440d6c04a7900e670bb16d1fe7ef2e45140fcb": "597dea323f4efcd0504330b05b6bebba7da23c2e9f38adbafd1ee05064f70c1b",
+  "3d5dbbea1cdb887269c82751df051ac44bab597eb0405afd440e9f5354a93c59": "14e6ce3b6c6e04918d479ca0cefb347b686ba25c38226e0ea6ddbeab40024879",
+  "7acf3c593d747232365aa059ec857c07b8cac725c8d89d2f91a109a9e9e920b9": "709cd1424cb0c1825416273b6e775b8bfb6ff7c3621a90ecb03c6c93191dfbd2",
+  "51a44a6be92defb161aba7d24bdd66b3215de577190170d61613fa31485546c3": "c60868fea0eaae400f410d283d8c8eff637ed95909ae70a0d97782b8e43a5535",
+  "73fe90465ffd1ce90dae6b9f7f2787f7ab9edd0e7e2610ebae2e6cba0c33af5a": "3254804cf56f3b9451d61322c00d9c581e2ff65a8f6be00e586bcb5e44932b34",
+  "e379dcc0eab96d300e8f34fa795c4dc31f547160e84af575627976489101b73a": "cb9f8776dfb108c08f5364fbbaeb0b3d591eaf4e44180f62f6bf638323877981",
+  "dbb5f0b2c1bc502162835ff8a9d266f0e05d012b740bd6c78470be3b14f8f6c3": "a63035ab7b6e82fa404a4756e16f574c6558362529a667dde7cbab6e7030ce31",
+  "2acb64800f5535ca256276140239617f95c9ff7f47065f70e845bb0045178b87": "f991eaea31e13d191637c7654bf33527f7f02580da3846b3f906b803fb47ac18",
+  "909b6ec2d55fb137aea4062365093debcc74b1f0b75ddb1789dc3d05a33d300c": "5264aa9e10dff2332e5379689ce6269764fac5d0f9813625e8bbaf1eabb37ed2",
+  "805b72ab0a454769afb7bc67d2e7564ce78172749a308500d35c494304b8d4da": "7cfe6931970003343af63100c330a0a2efe70ccfe5d512d3d876cc6272310428",
+  "48a37e2354763128b8888581b09d4abc3dbd6d9f957843fec1568785e5ee583c": "990c9fe23d6814b991cf49c247975287ca6bb9c1c8c63e6343445ba7bf1db207",
+  "c83359f29f0e6cd79de8a25c4c771ef4b4fe5853a782de3833056a24b8c37d76": "64d3c6132a74b41d92adc3609acbf465795ca7f2381fe9496bdca5d8999e4875",
+  "ffef45611775e20510d65fd7c51c58f051834decbb0fdb1d71da4c80989a9e31": "618785e29f2edc7d24b3bc210e5b804def759391a748801d8dba0e13c7c3ec13",
+  "c2ac1e2b897a90413042e316d4551c63dcd053ea822e5817c50ed2bc5e9fae92": "86449b26c7aecf52335ea8c373d086de0da27cc815c0a3cba88421b31b81a271",
+  "060e2f1cd6021a255fc6ee3aff16fc04735c22d95154d5e0e07ac5018bdf1b82": "49dfa1098a83f8c566316b0688e37d23a3741000cacef106c23f932b28e48f40",
+  "8b53a96aacbd98ab80163cd9dc22523682bf49482d62429800d127464292be6d": "417a90b03f3dce82b9c42fecc12abdee1b68a3ab1c1b0456419e1055422a807a",
+  "4ca72ca6d81aa40672da9efc6b0fb060b7464e4fba3e348a129caf3f363dde58": "4bb0d7f1bc9780fb270f8a426ab323d309d0585b6ce8eebb53fb2f71fb4a9d49",
+  "4181566afe7d7ca549607f8329914ffb473090909a7c93b9629a4b88f7cbf20a": "6f6e4c2ce11698e87733576ec3ba42b82ec1a919111f40ee47e6fe7d804d1f5f",
+  "04876ad70c49b39766986d738850673aefd7c038ff030f8aa209e26121ea7522": "d90816fc512aa1ec0b510fadcee01ce3caaef15d3e0ac6e4ac418302e6faaaf1",
+  "79e2d8245b09e0529819c599cecc1b984b763bce5bf89c6bf0859c6636a35fe4": "247bc8bc270bf2ec437e3bb1f23e1d94a6cba5ba7200fb222c1d213f16d3ab0f",
+  "25313b40c0762675df7aaefd053b12ca005cebac49cec0e57b7606069a00e4e4": "24158b8b66dbbb5edd29c374495602fc6945924d0f6236cab225aae9401d9f0c",
+  "f8dc592c0014ed6f44d05d7a42b4ea875ce2e25085e896d5b2cf75966a996e41": "97e962063eda58d56edd455c8095097022281e8524a3deec454e1d7c6c02d074",
+  "61432a71f2df1b17a12af24011f57ab0c73dc753abece3171fea3512725205da": "e1ac0f3a3354a966a8e702af06a41a1f32e1fb4419dd6d819bad7ec3f47745c0",
+  "ace169a8418e9826c495b8816798190128cd36ef61270c2485d9fd758dd33c9e": "39e89cf78c6a5d13e27264b1509d8046d174f726f8dc99ad85875ed2c2b624c3",
+  "274c364fe9f3eb1b757459e2031d325c135c04cd39d7092c5dcf53e706d2d0a4": "96cf233f1a67efad68317c43af961acf1e39341ab0374dc7e2dbe73b77641b7e",
+  "695e9cb70dc5a9ceeb460f1b34161f1048d6b003e3f216d98e381f5c0ad245d6": "472b39ba4ca22fcec90673d33a62bcfc76935a0481a6b13e97a03d0a433928df",
+  "2c2b3404de4bc1f28cefcc8c6d9a18ec82adaa76e8f599cd7b14f0ce2e93f682": "20af2c4227335b1a034795e78c77efd5280b81c6b0d833e54d1cdd6568ad565e",
+  "0cb7b7250ffb62a573234b21b9d5b96f0a8acd05236b642059940ddc2c185e41": "f77d2650dba999dd813907888115355ebebd57673dfeed2a6b7b2ff3de5f9ea7",
+  "65b20b278ef4b89532636a7dbae241fb057b0c69b5ba8af3ee338796bcc204a3": "fee31eddd21c828d5245509cde4c16f461ea4da436572566e9f3f9f9cceac735",
+  "ee7e754f18385318b62eab2acef35af9f04447733d1ffca5e57b7742860c65c3": "4215161ccd318f01eb05c2dbd57d7367867eb5c0d59ac002cfe667a1f0091365"
+ }
+}

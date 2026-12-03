@@ -1,0 +1,30 @@
+{
+  "mark": "MODEL",
+  "rule": "ISO 8601 UTC in exchanged data. Customer text shows the same instants as readable times with the UTC zone, rendered from this file.",
+  "events": [
+    {"id": "T01", "scope": "first_proof", "what": "order_submitted", "at": "2027-01-12T07:15:00Z", "channel": "edi", "org_id": "ORG-MODEL-RHEIN", "transport_message_id": "EDI-MODEL-1001", "fixture": "fixtures/orders/edi_rhein_EDI-MODEL-1001.json"},
+    {"id": "T02", "scope": "first_proof", "what": "readback_matched", "at": "2027-01-12T07:15:04Z", "readback_ref": "RB-MODEL-1001", "reader": "RB-SVC-MODEL", "entitlement": "ENT-MODEL-RHEIN-SHIPVIEW"},
+    {"id": "T03", "scope": "context", "what": "order_copy", "at": "2027-01-12T09:02:00Z", "channel": "email", "org_id": "ORG-MODEL-RHEIN", "transport_message_id": "<MAIL-MODEL-88@example.invalid>", "fixture": "fixtures/orders/email_rhein_MAIL-MODEL-88.json"},
+    {"id": "T04", "scope": "context", "what": "order_accepted", "at": "2027-01-12T11:40:00Z", "by_role": "basel_export_desk", "quote_id": "Q-MODEL-2207", "quote_edition": 1},
+    {"id": "T05", "scope": "context", "what": "booking_confirmed", "at": "2027-01-12T12:05:00Z", "leg_id": "truck", "partner_id": "TRK-MODEL-ALB", "booking_ref": "BK-MODEL-TRK-1", "by_role": "basel_export_desk"},
+    {"id": "T06", "scope": "later", "what": "booking_confirmed", "at": "2027-01-12T12:10:00Z", "leg_id": "barge", "partner_id": "BRG-MODEL-RHEIN", "booking_ref": "BK-MODEL-BRG-1", "by_role": "basel_export_desk"},
+    {"id": "T07", "scope": "later", "what": "booking_confirmed", "at": "2027-01-12T12:20:00Z", "leg_id": "ocean", "partner_id": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591", "by_role": "houston_import_desk"},
+    {"id": "T08", "scope": "later", "what": "booking_confirmed", "at": "2027-01-12T12:30:00Z", "leg_id": "dray", "partner_id": "DRY-MODEL-GULF", "booking_ref": "BK-MODEL-DRY-1", "by_role": "houston_import_desk"},
+    {"id": "T09", "scope": "first_proof", "what": "event", "at": "2027-01-13T06:10:00Z", "leg_id": "truck", "kind": "pickup_completed", "place": "KAISERAUGST-YARD", "classifier": "ACT", "source": "TRK-MODEL-ALB", "booking_ref": "BK-MODEL-TRK-1", "evidence_id": "EV-32993425AB28", "fixtures": ["fixtures/evidence/pickup_portal_PU-PORTAL-1.json", "fixtures/evidence/pickup_api_edi_PU-EDI-1.json", "fixtures/evidence/pickup_native_PU-NATIVE-1.json"]},
+    {"id": "T10", "scope": "later", "what": "event", "at": "2027-01-13T08:05:00Z", "leg_id": "truck", "kind": "terminal_arrived", "place": "DEDUI", "classifier": "ACT", "source": "TRK-MODEL-ALB", "booking_ref": "BK-MODEL-TRK-1"},
+    {"id": "T11", "scope": "later", "what": "event", "at": "2027-01-13T15:30:00Z", "leg_id": "barge", "kind": "loaded", "place": "DEDUI", "classifier": "ACT", "source": "BRG-MODEL-RHEIN", "booking_ref": "BK-MODEL-BRG-1"},
+    {"id": "T12", "scope": "later", "what": "event", "at": "2027-01-13T16:00:00Z", "leg_id": "barge", "kind": "departed", "place": "DEDUI", "classifier": "ACT", "source": "BRG-MODEL-RHEIN", "booking_ref": "BK-MODEL-BRG-1"},
+    {"id": "T13", "scope": "later", "what": "event", "at": "2027-01-16T09:30:00Z", "leg_id": "barge", "kind": "arrived", "place": "NLRTM", "classifier": "ACT", "source": "BRG-MODEL-RHEIN", "booking_ref": "BK-MODEL-BRG-1"},
+    {"id": "T14", "scope": "later", "what": "event", "at": "2027-01-18T14:20:00Z", "leg_id": "ocean", "kind": "loaded", "place": "NLRTM", "classifier": "ACT", "source": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591"},
+    {"id": "T15", "scope": "later", "what": "event", "at": "2027-01-18T19:05:00Z", "leg_id": "ocean", "kind": "departed", "place": "NLRTM", "classifier": "ACT", "source": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591"},
+    {"id": "T16", "scope": "later", "what": "event", "at": "2027-02-02T11:40:00Z", "leg_id": "ocean", "kind": "arrived", "place": "USHOU", "classifier": "ACT", "source": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591"},
+    {"id": "T17", "scope": "later", "what": "event", "at": "2027-02-02T16:15:00Z", "leg_id": "ocean", "kind": "discharged", "place": "USHOU", "classifier": "ACT", "source": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591"},
+    {"id": "T18", "scope": "later", "what": "release", "at": "2027-02-04T12:00:00Z", "kind": "customs", "reference": "CUS-MODEL-1", "source": "DRY-MODEL-GULF"},
+    {"id": "T19", "scope": "later", "what": "release", "at": "2027-02-04T12:00:00Z", "kind": "line", "reference": "LIN-MODEL-1", "source": "OCN-MODEL-GULF"},
+    {"id": "T20", "scope": "later", "what": "release", "at": "2027-02-04T12:00:00Z", "kind": "terminal", "reference": "TRM-MODEL-1", "source": "DRY-MODEL-GULF"},
+    {"id": "T21", "scope": "later", "what": "event", "at": "2027-02-04T13:00:00Z", "leg_id": "ocean", "kind": "gated_out", "place": "USHOU", "classifier": "ACT", "source": "OCN-MODEL-GULF", "booking_ref": "BK-MODEL-5591"},
+    {"id": "T22", "scope": "later", "what": "event", "at": "2027-02-04T13:30:00Z", "leg_id": "dray", "kind": "collected", "place": "USHOU", "classifier": "ACT", "source": "DRY-MODEL-GULF", "booking_ref": "BK-MODEL-DRY-1"},
+    {"id": "T23", "scope": "later", "what": "event", "at": "2027-02-04T18:40:00Z", "leg_id": "dray", "kind": "delivered", "place": "HOUSTON-CONSIGNEE", "classifier": "ACT", "source": "DRY-MODEL-GULF", "booking_ref": "BK-MODEL-DRY-1", "authorizer": "last_mile", "pod_id": "POD-MODEL-77"},
+    {"id": "T24", "scope": "later", "what": "invoice_released", "at": "2027-02-05T10:00:00Z", "invoice_ref": "INV-MODEL-300", "by_role": "finance"}
+  ]
+}

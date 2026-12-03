@@ -1,0 +1,39 @@
+{
+ "module": "M08_Control_Tower",
+ "result": "PASS",
+ "files": 56,
+ "tests": {
+  "M08": {
+   "ok": true,
+   "ids_before": 69,
+   "ids_after": 69,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 68,
+    "skipped": 1
+   },
+   "counts_after": {
+    "passed": 68,
+    "skipped": 1
+   },
+   "skipped_reasons": [
+    "no IPv6 loopback on this machine: the IPv4 listener alone is used"
+   ],
+   "ids_sha256": "a0b62b937963d837e2b51c9aadf79e73ef5f80f340308b38e851ca650b148fa3"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [],
+ "inputs": {
+  "before_module_sha256": "811451bf2f25bafe765bc20662486e509c6c5729bbea04e04ce49ed97f77ba76",
+  "after_module_sha256": "f0d7152bff8d7366394008c9f87b3018fc8b31d66dae68b11d967a9dd0452b65",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": []
+}

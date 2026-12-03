@@ -1,0 +1,21 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "path": "portal",
+    "authenticated_source": "TRK-MODEL-ALB",
+    "transport_message_id": "PU-PORTAL-PLN",
+    "received_at": "2027-01-12T16:00:00Z"
+  },
+  "payload": {
+    "capture_id": "PRT-MODEL-5500",
+    "partner": "TRK-MODEL-ALB",
+    "job_no": "BK-MODEL-TRK-1",
+    "leg": "Truck",
+    "unit": "modu 4400018",
+    "event": "Pickup completed",
+    "status": "Planned",
+    "where": "Kaiseraugst yard",
+    "local_time": "2027-01-13T07:00",
+    "utc_offset": "+01:00"
+  }
+}

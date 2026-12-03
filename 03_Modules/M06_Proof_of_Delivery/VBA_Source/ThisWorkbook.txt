@@ -1,0 +1,11 @@
+Option Explicit
+' Purpose: route selection and edit events to modLog. Version 1.0.
+' Dependencies: modLog. Nothing runs automatically when the workbook opens.
+
+Private Sub Workbook_SheetSelectionChange(ByVal Sh As Object, ByVal Target As Range)
+    modLog.CacheSelection Sh, Target
+End Sub
+
+Private Sub Workbook_SheetChange(ByVal Sh As Object, ByVal Target As Range)
+    modLog.LogChange Sh, Target
+End Sub

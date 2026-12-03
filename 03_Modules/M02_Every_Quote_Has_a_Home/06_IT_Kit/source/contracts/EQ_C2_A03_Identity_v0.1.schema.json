@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Every Quote Has a Home · internal identity record for A03",
+  "description": "Draft for C2. The server creates the record after binding the company and normalizing the input. State and uniqueness rules are set in the A03 acceptance test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_revision",
+    "organization",
+    "business_area",
+    "family_id",
+    "intention_id",
+    "intention_origin",
+    "attempt_id",
+    "input_sha256"
+  ],
+  "properties": {
+    "schema_revision": {
+      "const": "EQ-C2-A03-0.1"
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Company binding verified by the server."
+    },
+    "business_area": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Business area verified by the server."
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Stable reference of the original inquiry."
+    },
+    "intention_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Quote intention assigned by the server, independent of input and attempt."
+    },
+    "intention_origin": {
+      "enum": [
+        "initial_quote",
+        "reoffer"
+      ],
+      "description": "Why the quote intention exists. A technical retry keeps it."
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Technical attempt reference, bound to family, quote intention and input hash."
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64,
+      "description": "SHA-256 of the normalized business inputs, computed by the server."
+    }
+  }
+}

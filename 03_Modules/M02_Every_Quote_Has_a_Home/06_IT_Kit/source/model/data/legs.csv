@@ -1,0 +1,13 @@
+product,charge,leg,owner,description
+HAM-HOU-FCL-PORT,SEA,SEA-DEHAM-USHOU-40HC,MODEL-OCEAN-PRICING,"Ocean freight Hamburg to Houston, 40-foot high cube"
+HAM-HOU-FCL-PORT,ORIGIN,ORIGIN-DEHAM-40HC,MODEL-ORIGIN-PRICING,"Terminal and export services in Hamburg, 40-foot high cube"
+HAM-HOU-FCL-PORT,DESTINATION,DEST-USHOU-40HC,MODEL-HOUSTON-PRICING,"Terminal and import services in Houston, 40-foot high cube"
+HAM-HOU-FCL-DOOR,PICKUP,PICKUP-DEHAM-AREA-40HC,MODEL-ORIGIN-PRICING,"Pickup in the Hamburg area to the port, 40-foot high cube"
+HAM-HOU-FCL-DOOR,SEA,SEA-DEHAM-USHOU-40HC,MODEL-OCEAN-PRICING,"Ocean freight Hamburg to Houston, 40-foot high cube"
+HAM-HOU-FCL-DOOR,ORIGIN,ORIGIN-DEHAM-40HC,MODEL-ORIGIN-PRICING,"Terminal and export services in Hamburg, 40-foot high cube"
+HAM-HOU-FCL-DOOR,DESTINATION,DEST-USHOU-40HC,MODEL-HOUSTON-PRICING,"Terminal and import services in Houston, 40-foot high cube"
+HAM-HOU-FCL-DOOR,DELIVERY,DELIVERY-USHOU-AREA-40HC,MODEL-HOUSTON-PRICING,"Delivery from the Houston port to the Houston area, 40-foot high cube"
+RTM-HOU-FCL-PORT,BUNDLE,BUNDLE-NLRTM-USHOU-40HC,MODEL-OCEAN-PRICING,"All-in Rotterdam to Houston, port to port, 40-foot high cube"
+RUHR-HOU-PROJECT,PICKUP,PICKUP-RUHR-PROJECT,MODEL-PROJECT-PRICING,Pickup of machine modules in the Ruhr region
+RUHR-HOU-PROJECT,SEA,SEA-EU-USHOU-PROJECT,MODEL-PROJECT-PRICING,Ocean freight for project cargo to Houston
+RUHR-HOU-PROJECT,DELIVERY,DELIVERY-USHOU-PROJECT,MODEL-PROJECT-PRICING,Delivery of project cargo in the Houston area

@@ -1,0 +1,19 @@
+SCOPE | Ed1.0
+
+One model shipper organization, one order, one 40-foot high-cube container
+and the truck leg from the Kaiseraugst yard.
+A second model organization tests isolation. Publish Saved after authorized
+readback before booking. Publish Picked up once Saved is available and the
+actual verifies. Keep both facts on one record.
+
+Later modules: Duisburg terminal handoff, Rotterdam and the vessel, Houston
+terminal and Houston consignee. Finance controls billing separately. No
+production write, new carrier booking, product rollout or live customer
+communication belongs to H0.
+
+1. Offline: check the canon, run the model and record the result.
+2. G0 and H0: agree test company, Lead and deputy, check the prebooking view,
+   run the model data on each usable path, log results and evidence.
+3. G1: obtain separate approval after H0 and resolve trial blockers.
+4. One customer trial: agree order, contacts, window, measures and fallback.
+5. G2: assess the evidence with the sponsor before adding another handoff.

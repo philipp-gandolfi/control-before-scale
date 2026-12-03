@@ -1,0 +1,4 @@
+form.spec.ts > a customer gets a firm quote and books it with the keyboard alone
+form.spec.ts > a guest gets the standard tariff, follows the alternative and is sent to onboarding
+form.spec.ts > mistakes are named, linked to their fields and announced
+form.spec.ts > on a phone, the project budget fits the screen without sideways scrolling

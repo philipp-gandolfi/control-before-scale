@@ -1,0 +1,24 @@
+﻿Mandate,Scope,Primary,Deputy,Limit,Review,Critical,Window
+ACCOUNT_OWNER,customer:CUS-NLC,HOU-AM,HOU-CDO,"2,500",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+COMMERCIAL_DUTY_OWNER,spot:HOU,HOU-CDO,HOU-PAP,"15,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+QUOTE_AUTHOR,region:HOU,HOU-PRC,HOU-PRC2,,2027-06-30,no,Mon-Fri 8 a.m. to 5 p.m. CST
+PRICING_APPROVER,region:HOU,HOU-PAP,HOU-CDO,"25,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+ORDER_INTAKE,desk:HOU-01,HOU-INT,HOU-DUTY,,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+ORDER_ACCEPTANCE,desk:HOU-01,HOU-DESK,HOU-DUTY,,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+DESK_LEAD,desk:HOU-01,HOU-DESK,HOU-DUTY,"1,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+DUTY_LEAD,desk:HOU-01,HOU-DUTY,HOU-DESK,"1,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+SHIPMENT_OWNER,desk:HOU-01,HOU-OIS-A,HOU-OIS-JD,250,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+SHIPMENT_OWNER,desk:HOU-01,HOU-OIS-JD,HOU-OIS-A,250,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+SHIPMENT_OWNER,desk:HOU-01,HOU-DUTY,HOU-OIS-JD,"1,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+TRADE_RELEASE,entries:HOU,HOU-CUS,EXT-BRK,,2027-06-30,yes,Mon-Fri 7 a.m. to 6 p.m. CST
+BILLING_PREPARER,branch:HOU,HOU-BIL,HOU-FAP2,,2027-06-30,no,Mon-Fri 8 a.m. to 5 p.m. CST
+FINANCE_RELEASE,branch:HOU,HOU-FAP,HOU-FAP2,500,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+BRANCH_OPERATIONS,branch:HOU,HOU-BOM,HOU-DESK,"5,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+SHIPMENT_OWNER,desk:ORG-01,ORG-OES,ORG-OES-D,250,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CET
+SHIPMENT_OWNER,desk:ORG-01,ORG-OES-D,ORG-OES,250,2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CET
+DUTY_LEAD,desk:ORG-01,ORG-DUTY,ORG-OES-D,"1,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CET
+INLAND_EVIDENCE,desk:ORG-01,ORG-INL,ORG-OES-D,,2027-06-30,no,Mon-Fri 8 a.m. to 5 p.m. CET
+PROCESS_OWNER,network:ocean,HOU-PROC,HOU-DESK,,2027-06-30,no,Not in the live decision path
+FINANCE_RELEASE,branch:HOU,HOU-FAP2,HOU-FAP,"2,500",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+PRICING_APPROVER,region:HOU,HOU-CDO,HOU-PAP,"15,000",2027-06-30,yes,Mon-Fri 8 a.m. to 5 p.m. CST
+TRADE_RELEASE,entries:HOU,EXT-BRK,HOU-CUS,,2027-06-30,yes,"Broker hours, Mon-Fri 7 a.m. to 7 p.m. CST"

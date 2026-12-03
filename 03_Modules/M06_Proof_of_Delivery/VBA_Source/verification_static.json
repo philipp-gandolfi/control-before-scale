@@ -1,0 +1,367 @@
+{
+  "scope": "Static structural and contract checks; no Excel compilation or execution",
+  "checks": [
+    {
+      "check": "Six named standard modules",
+      "passed": true
+    },
+    {
+      "check": "modImport.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modImport.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modImport.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modImport.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "modInstall.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modInstall.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modInstall.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modInstall.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "modLog.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modLog.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modLog.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modLog.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "modReport.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modReport.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modReport.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modReport.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "modSnapshot.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modSnapshot.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modSnapshot.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modSnapshot.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "modUtil.bas: Attribute and Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "modUtil.bas: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "modUtil.bas: physical line length",
+      "passed": true
+    },
+    {
+      "check": "modUtil.bas: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "ThisWorkbook: Option Explicit",
+      "passed": true
+    },
+    {
+      "check": "ThisWorkbook.txt: ASCII source",
+      "passed": true
+    },
+    {
+      "check": "ThisWorkbook.txt: physical line length",
+      "passed": true
+    },
+    {
+      "check": "ThisWorkbook.txt: balanced procedure and control blocks",
+      "passed": true
+    },
+    {
+      "check": "Public entry: POD_ImportManifest",
+      "passed": true
+    },
+    {
+      "check": "Public entry: POD_TakeSnapshot",
+      "passed": true
+    },
+    {
+      "check": "Public entry: POD_MonthlyReport",
+      "passed": true
+    },
+    {
+      "check": "Public entry: POD_InstallButtons",
+      "passed": true
+    },
+    {
+      "check": "Public entry: POD_UninstallButtons",
+      "passed": true
+    },
+    {
+      "check": "POD_Version 1.0",
+      "passed": true
+    },
+    {
+      "check": "No ActiveWorkbook or ActiveSheet",
+      "passed": true
+    },
+    {
+      "check": "No Select or Activate calls",
+      "passed": true
+    },
+    {
+      "check": "No Declare or forbidden references",
+      "passed": true
+    },
+    {
+      "check": "No mail send or recipient-add calls",
+      "passed": true
+    },
+    {
+      "check": "No worksheet row insert/delete",
+      "passed": true
+    },
+    {
+      "check": "No fixed Excel addresses or column letters",
+      "passed": true
+    },
+    {
+      "check": "No open event",
+      "passed": true
+    },
+    {
+      "check": "Exactly two workbook event procedures",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Edit",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Bulk",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Import",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Snapshot",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Report",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Install",
+      "passed": true
+    },
+    {
+      "check": "Audit action: Error",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Events",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Screen",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Calculation",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Status",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Security",
+      "passed": true
+    },
+    {
+      "check": "Capture and restore Busy",
+      "passed": true
+    },
+    {
+      "check": "Import backup precedes all commit writes",
+      "passed": true
+    },
+    {
+      "check": "Source opens read-only without link updates",
+      "passed": true
+    },
+    {
+      "check": "Source macro security",
+      "passed": true
+    },
+    {
+      "check": "Import capacity preflight",
+      "passed": true
+    },
+    {
+      "check": "Import error gate before staging commit",
+      "passed": true
+    },
+    {
+      "check": "Snapshot uses month-end of ReportDate",
+      "passed": true
+    },
+    {
+      "check": "UTF-8 stream",
+      "passed": true
+    },
+    {
+      "check": "Configured audit actor",
+      "passed": true
+    },
+    {
+      "check": "200-cell boundary",
+      "passed": true
+    },
+    {
+      "check": "F01: named fixed report capacity",
+      "passed": true
+    },
+    {
+      "check": "F01: no LastContentRow for report",
+      "passed": true
+    },
+    {
+      "check": "F02: seconds in backup",
+      "passed": true
+    },
+    {
+      "check": "F03: login fallback and Generic",
+      "passed": true
+    },
+    {
+      "check": "F04: youngest snapshot guard",
+      "passed": true
+    },
+    {
+      "check": "F05: append-only destination",
+      "passed": true
+    },
+    {
+      "check": "F06: only timestamp column scanned",
+      "passed": true
+    },
+    {
+      "check": "F06: precomputed audit destination",
+      "passed": true
+    },
+    {
+      "check": "F07: skip known equal edits",
+      "passed": true
+    },
+    {
+      "check": "F08: ISO audit values",
+      "passed": true
+    },
+    {
+      "check": "F09: repair missing Execution rows",
+      "passed": true
+    },
+    {
+      "check": "F10: ImportedOn without audit",
+      "passed": true
+    },
+    {
+      "check": "F11: additional validation",
+      "passed": true
+    },
+    {
+      "check": "F12: report leaves PageSetup alone",
+      "passed": true
+    },
+    {
+      "check": "F13: qualified issue field",
+      "passed": true
+    },
+    {
+      "check": "F14: Windows Documents fallback",
+      "passed": true
+    }
+  ],
+  "procedures": 83,
+  "files": [
+    {
+      "file": "modImport.bas",
+      "lines": 659,
+      "sha256": "3c3eddcc7da95a78aacbe9d005ae6d61a78b1ee9638356bd36fce8d2fa8bf6eb"
+    },
+    {
+      "file": "modInstall.bas",
+      "lines": 96,
+      "sha256": "35539d9bb7eaaa185482905149c3ee2dbdef50520810c5ff92adf7db0ab245e9"
+    },
+    {
+      "file": "modLog.bas",
+      "lines": 169,
+      "sha256": "568a23026388dadd6fe1d37700518964853647545698824056a7e6cb560e2601"
+    },
+    {
+      "file": "modReport.bas",
+      "lines": 222,
+      "sha256": "00ffdf4b69713504230bf60c0ee487a2ba9bce73c35f7489b825ea79440f2504"
+    },
+    {
+      "file": "modSnapshot.bas",
+      "lines": 152,
+      "sha256": "244bd187f305bcda77f45c05224b8217eb51fd5b60bdb937cb85fc001b23b471"
+    },
+    {
+      "file": "modUtil.bas",
+      "lines": 597,
+      "sha256": "cebfc6e09f90c2adb2ca9e95b53a255cff0000fabb3e38e5c9daeeafabd2c803"
+    },
+    {
+      "file": "ThisWorkbook.txt",
+      "lines": 11,
+      "sha256": "92f111df887304511fb570fc92a53a28e526dcf80ee4bcdc8c9f3fc75858d22c"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+# MODEL template after Blueprint v4 with ENT28 (John Doe, ocean import clerk, HOU-01). template.v1, revision 5; template version 3.
+# Version 3 adds only the reminder before the validity end (ENT28); Blueprint v5 follows with Design v3.
+schema_version: template.v1
+template: ocean-import-clerk
+version: 3
+branch: HOU-01
+calendar: {time_zone: America/Chicago, business_days: [Mon, Tue, Wed, Thu, Fri], opens: "08:00", closes: "17:00"}
+mailbox_scope: registered_shared_mailbox                     # pilot: team mailboxes only
+areas:
+  - {code: "10", name: "10 Clients"}
+  - code: "20"
+    name: "20 Quotes"
+    children:                                                # a child's key is its purpose, never its place
+      - {name: "21 Open", purpose: open}
+      - {name: "22 Accepted", purpose: accepted}
+      - {name: "23 Rejected", purpose: rejected}
+      - {name: "24 Expired", purpose: expired}
+  - {code: "30", name: "30 Carriers and agents"}
+  - {code: "40", name: "40 Customs and compliance"}
+  - {code: "80", name: "80 Internal"}
+  - {code: "90", name: "90 Read later"}
+  - {code: "99", name: "99 Personal", managed: false}       # the system never touches it
+client_folder:
+  name: "{tier}{rank} {org_code} {org_name}"                 # display only; tier A to E, rank = place within the tier
+  identity: extended_property                                # the folder's action key, never its name
+  name_max_length: 64
+  source: cargowise.client_assignment                        # W21: the desk's clients
+  children:                                                  # a new meaning needs a new purpose (EM11 G-E03)
+    - {name: "1 PO", purpose: po}
+    - {name: "2 Shipments", purpose: shipments}
+    - {name: "3 POD", purpose: pod}
+    - {name: "4 Billing", purpose: billing}
+client_tier:                                                 # ENT26: A to E by Pareto
+  tiers: [A, B, C, D, E]
+  basis: pareto_cumulative_share                             # the share of volume held by all larger clients
+  measure: jobs                                              # W21: jobs, TEU or gross profit
+  window_months: 12
+  thresholds: [0.50, 0.80, 0.95, 0.99]                       # A below 50 %, B below 80 %, C below 95 %, D below 99 %, E the rest
+  recompute: quarterly
+  override: {by: desk_lead, reason_required: true, until: lifted_by_desk_lead}
+routing:                                                     # the high-risk scan runs first, whatever the class
+  booking_or_order: client/1 PO
+  change_request: client/1 PO
+  status_inquiry: client/2 Shipments
+  document_requested: client/2 Shipments
+  document_received: {pod: client/3 POD, default: client/2 Shipments}
+  carrier_notice: {with_job: client/2 Shipments, without_job: "30 Carriers and agents"}
+  supplier_invoice: client/4 Billing
+  payment_or_remittance: client/4 Billing
+  quote_or_rate_request: "20 Quotes/21 Open"
+  noise_newsletter: "90 Read later"
+  bank_detail_change: inbox_and_review
+  approval_or_release: inbox_and_review
+  noise_spam_phish: inbox_and_review                         # from the security verdict at the door, never from a rule
+  unclear: inbox_and_review
+categories:                                                  # Graph color presets
+  - {code: W1, name: "W1 Waiting 1 day", color: preset1}     # orange
+  - {code: W2, name: "W2 Waiting 2 days", color: preset3}    # yellow
+  - {code: W4, name: "W4 Waiting 4 days", color: preset7}    # blue
+  - {code: TW, name: "TW Client waiting", color: preset8}    # purple
+  - {code: OD, name: "OD Overdue", color: preset0}           # red
+  - {code: HR, name: "HR High risk - call back on the known number", color: preset15}  # dark red
+waiting:
+  we_wait:
+    W1: {business_days: 1, when: [arrival_within_3_business_days, customs_hold, delivery_window]}
+    W2: {business_days: 2, when: [default]}
+    W4: {business_days: 4, when: [no_date_pressure]}
+  tier_shift: {A: -1, B: -1, C: 0, D: 0, E: 0}               # A and B clients one step faster
+  they_wait: {A: same_business_day, B: same_business_day, C: next_business_day, D: two_business_days, E: two_business_days}
+  escalate_after: 2x_deadline
+  not_yet_max_resets: 3
+quotes:
+  validity_source: quote_date                                # ENT27: every quote carries its date; no default
+  on_missing_validity: review                                # review reason quote_validity_missing
+  reminders_days: [7, 21, 28]                                # only those before the validity end
+  reminder_before_end_business_days: 2                        # ENT28: to the owner, 2 business days before the end
+  reminders_to: owner                                        # never the customer
+  on_expiry: {move_to: "24 Expired", reversible: true}
+  accept_requires: [person_marked, cargowise_quote_status]   # W22
+  reject_reasons: [PRICE, TRANSIT, SERVICE, COMPETITOR, CANCELLED, OTHER]
+  legal_hold_flag: true
+archive:
+  online_archive: required
+  method: exchange_retention_tags                            # set by IT; Purview keeps and deletes
+  move_to_archive_after_days: {until_edocs: 730, after_edocs: 365}
+  exceptions: {"99 Personal": personal_tag_user_choice}
+  pst: not_allowed
+  retention: set_by_compliance                               # per record class, entity and trigger

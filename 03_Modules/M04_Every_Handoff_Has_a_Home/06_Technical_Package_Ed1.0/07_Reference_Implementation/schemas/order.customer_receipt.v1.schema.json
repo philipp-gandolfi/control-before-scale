@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model:kinward:every-handoff-has-a-home:order.customer_receipt.v1",
+  "title": "order.customer_receipt.v1",
+  "description": "Saved. Published only after an authorized readback.",
+  "type": "object",
+  "required": [
+    "message",
+    "message_id",
+    "recorded_at",
+    "order",
+    "body"
+  ],
+  "properties": {
+    "message": {
+      "const": "order.customer_receipt.v1"
+    },
+    "message_id": {
+      "$ref": "#/$defs/id"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "order": {
+      "$ref": "#/$defs/order_key"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "receipt_id",
+        "purchase_order_reference",
+        "saved_at",
+        "readback_ref",
+        "token"
+      ],
+      "properties": {
+        "receipt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "purchase_order_reference": {
+          "type": "string"
+        },
+        "saved_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "readback_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "token": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9<][A-Za-z0-9<>@._:+-]{0,127}$"
+    },
+    "order_key": {
+      "type": "object",
+      "required": [
+        "org_id",
+        "namespace",
+        "customer_order_id"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9-]{1,60}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "customer_order_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._/-]{0,63}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

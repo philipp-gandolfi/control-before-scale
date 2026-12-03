@@ -1,0 +1,81 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/invoice_event_release.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "amount_usd": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "charges": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "event_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "FREIGHT",
+        "DESTINATION"
+      ],
+      "type": "string"
+    },
+    "ready_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recipient": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "released_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "released_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "shipment_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "OPEN",
+        "READY",
+        "RELEASED"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "amount_usd",
+    "charges",
+    "event_id",
+    "kind",
+    "ready_at",
+    "recipient",
+    "released_at",
+    "released_by",
+    "shipment_id",
+    "state"
+  ],
+  "title": "invoice_event_release v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

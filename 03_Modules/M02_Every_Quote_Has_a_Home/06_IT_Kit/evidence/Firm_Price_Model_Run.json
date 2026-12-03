@@ -1,0 +1,116 @@
+{
+  "model": true,
+  "schema_revision": "MODEL-C1-2",
+  "catalog_revision": "MODEL-CATALOG-3",
+  "rule_revision": "MODEL-RULES-3",
+  "calculated_at": "2026-11-29T12:00:00+00:00",
+  "tariff": "organization",
+  "product": "HAM-HOU-FCL-PORT",
+  "scope": "FCL 40HC · port to port",
+  "pickup": "2026-12-15",
+  "service_end": "2026-12-15",
+  "units": 2,
+  "customer_terms": {
+    "kind": "firm",
+    "currency": "USD",
+    "amount": 437000,
+    "low": null,
+    "high": null,
+    "accept_by": "2026-12-01T12:00:00+00:00",
+    "assumptions": "Capacity is confirmed at booking.",
+    "data_as_of": null,
+    "included_scope": "FCL 40HC · port to port",
+    "exclusions": null,
+    "alternative_product": null
+  },
+  "price_in_minor_units": {
+    "kind": "firm",
+    "reason": "APPROVED_RATES",
+    "currency": "USD",
+    "amount": 437000,
+    "low": null,
+    "high": null,
+    "accept_by": "2026-12-01T12:00:00+00:00",
+    "assumptions": "Capacity is confirmed at booking.",
+    "data_as_of": null,
+    "included_scope": "FCL 40HC · port to port",
+    "exclusions": null,
+    "source_ids": [
+      "SEA-A-1",
+      "ORIGIN-1",
+      "DEST-1"
+    ],
+    "rate_issues": [],
+    "alternative_product": null,
+    "lines": [
+      {
+        "rate_id": "SEA-A-1",
+        "charge": "SEA",
+        "cost": {
+          "original": 125000,
+          "currency": "USD",
+          "output": 125000,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        },
+        "sell": {
+          "original": 163000,
+          "currency": "USD",
+          "output": 163000,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        }
+      },
+      {
+        "rate_id": "ORIGIN-1",
+        "charge": "ORIGIN",
+        "cost": {
+          "original": 21500,
+          "currency": "USD",
+          "output": 21500,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        },
+        "sell": {
+          "original": 27500,
+          "currency": "USD",
+          "output": 27500,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        }
+      },
+      {
+        "rate_id": "DEST-1",
+        "charge": "DESTINATION",
+        "cost": {
+          "original": 20000,
+          "currency": "USD",
+          "output": 20000,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        },
+        "sell": {
+          "original": 28000,
+          "currency": "USD",
+          "output": 28000,
+          "fx_revision": null,
+          "fx_source": null,
+          "fx_valid_from": null,
+          "fx_factor": null
+        }
+      }
+    ],
+    "margin_rule_id": "MODEL-MARGIN-1500",
+    "margin_amount": 104000
+  }
+}

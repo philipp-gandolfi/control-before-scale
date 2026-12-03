@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/feed-health.v1.json",
+  "title": "Feed health",
+  "description": "Liveness of one carrier connection, tracked apart from any shipment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "scope_id",
+    "carrier",
+    "failure_window_minutes",
+    "last_success_at",
+    "first_failure_at",
+    "consecutive_failures",
+    "incident_id",
+    "checkpoint"
+  ],
+  "properties": {
+    "contract": {
+      "const": "feed-health.v1"
+    },
+    "scope_id": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "carrier": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "failure_window_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "last_success_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "first_failure_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "consecutive_failures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incident_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "checkpoint": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

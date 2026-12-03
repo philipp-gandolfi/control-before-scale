@@ -1,0 +1,32 @@
+M03  EVERY ORDER HAS A HOME
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+One order reference carries an order from the customer's request to delivery and the released
+invoice, and a named person owns the next step when something needs attention. Technical design with
+eight data contracts, pilot and acceptance plan and a reference implementation in Python.
+
+FOR
+Developers, the CargoWise administrator, the integration owner, IT and Finance.
+
+START WITH
+06_Technical_Package_Ed1.2/00_Start_Here.txt.
+
+TESTS
+Suite M03: 348 tests with pytest. Working folder
+06_Technical_Package_Ed1.2/07_Reference_Implementation, environment tools/env/py-core.txt.
+In that folder alone:
+    python tools/tests_run.py
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- The start page names a leadership brief and an offer of the original delivery. Neither is part of
+  this kit; 01_Board holds the board document.

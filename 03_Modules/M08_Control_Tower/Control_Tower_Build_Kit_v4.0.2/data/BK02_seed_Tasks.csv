@@ -1,0 +1,73 @@
+No,Title,OwnerRoleCode,RequestedByRoleCode,MilestoneCode,DueDay,ProofRequired,ProofHint,Notes
+1,Book the pilot,CEO,CTL,BOOKED,0,Yes,Signed mandate and role assignment,Name the pilot branch and give the Control Tower Lead a full-time mandate.
+2,State the promise,CEO,CTL,BOOKED,0,Yes,Approved staff message,Explain the targets and how people move from routine work to exceptions.
+3,Accept the starting number,CEO,CTL,PICKEDUP,20,Yes,Recorded acceptance or correction request,"Review the baseline, scope and measurement rules before judging progress."
+4,Clear the next roadblock,CEO,CTL,INTRANSIT,60,No,Decision log with owner and deadline,Review the Day 60 gate and decide escalated issues within 48 hours.
+5,Check the arrival evidence,CEO,CTL,ARRIVED,90,Yes,Gate decision and any recovery instruction,Review the two sprint results and the remaining gap to the targets.
+6,Release or hold the next wave,CEO,CTL,DELIVERED,120,Yes,"Signed decision, scope and conditions",Decide Go or No-Go against the 68% total and 84% general cargo targets and the quality checks.
+7,File the route,CTL,CEO,BOOKED,0,Yes,Approved pilot plan,"Publish gate dates, named role holders and the escalation route."
+8,Agree what counts,CTL,CEO,PICKEDUP,10,Yes,Measurement contract approved by the CEO and the branch,"Fix the eight-step definition, cutoff, exclusions and weekly reporting rules."
+9,Publish the baseline,CTL,CEO,PICKEDUP,20,Yes,Baseline pack and review record,Issue the first reconciled weekly view and start the Friday backlog review.
+10,Rank the reasons,CTL,CEO,INTRANSIT,60,No,Ranked backlog and decision brief,Use coded touches to propose the next sprint and prepare the AI intake buy-or-build decision.
+11,Prove two sprints,CTL,CEO,ARRIVED,90,Yes,Sprint evidence and gate pack,"Bring tested releases, adoption evidence and open risks to the Day 90 gate."
+12,Pack the next wave,CTL,CEO,DELIVERED,120,Yes,Rollout recommendation and gate pack,"Submit the Day 120 result, the exceptions and a proposed route in three or four waves."
+13,Name the branch crew,BM,CTL,BOOKED,0,Yes,Role roster,"Confirm role holders, deputies and one or two champions per team."
+14,Start the morning check,BM,CTL,PICKEDUP,5,No,,Hold the 10-minute stand-up and route today's blockers to an owner.
+15,Check every touch has a reason,BM,CTL,PICKEDUP,20,No,Reconciliation of sampled manual work against the log,Compare sampled manual work with the coded log and repair the gaps.
+16,Put the intake route to work,BM,CTL,INTRANSIT,60,No,Coverage summary; the customer mapping stays in CargoWise,Confirm each pilot customer has an approved intake lane in CargoWise.
+17,Test the flow on a busy day,BM,CTL,ARRIVED,90,Yes,Signed readiness findings,"Check staffing, exception queues and the two sprint releases with the champions."
+18,Hand over a working branch,BM,CTL,DELIVERED,120,Yes,Branch acceptance or documented hold,"Confirm sustained use, cover and unresolved service risks."
+19,Set the rate desk rules,RATES,BM,BOOKED,0,Yes,Approved responsibility and access record,Confirm the authorized rate and master-data owner and deputy.
+20,Find the data gaps,RATES,BM,PICKEDUP,20,Yes,"Issue counts and cleanup plan, no rate or customer data","Identify expired rates, missing charges and duplicate records in the pilot scope."
+21,Put pilot rates in CargoWise,RATES,BM,INTRANSIT,45,Yes,Acceptance summary; the rates themselves stay in CargoWise,"Load approved rates with validity, scope and surcharge rules before use."
+22,Check the rate lanes,RATES,BM,INTRANSIT,60,No,Comparison of a feed or sheet against the source terms,"Validate a feed, an API or an AI-read sheet against the approved source terms."
+23,Close repeat data faults,RATES,BM,ARRIVED,90,No,Change references and retest summary,Fix the recurring rate and master-data causes found in both sprints.
+24,Prove the rate rule holds,RATES,CTL,DELIVERED,120,Yes,"Coverage and exceptions report, no copied rates",Verify that quoted pilot rates are valid and held in CargoWise.
+25,Walk your desk,CHAMP,BM,BOOKED,3,No,,Open Teams on desktop and phone and check that the right program tasks appear.
+26,Teach the first four actions,CHAMP,BM,PICKEDUP,15,Yes,Training checklist,"Show a colleague My Desk, Mark delivered, Ask a role and Log a touch."
+27,Test the first release,CHAMP,CW,INTRANSIT,50,Yes,Test results and open defects,Run the agreed normal path and the exception cases before release.
+28,Report the daily friction,CHAMP,BM,INTRANSIT,60,No,Friction records and suggested fixes,"Bring repeated taps, unclear labels and workarounds to the weekly champions' call."
+29,Check the second sprint at the desk,CHAMP,BM,ARRIVED,90,No,Observed results,Ask colleagues to show the changed flow without coaching.
+30,Prepare the next crew,CHAMP,CTL,DELIVERED,115,Yes,Approved guide and rehearsal record,Build the short teach-back pack for branches that may join after Day 120.
+31,Map the eight steps,CW,CTL,BOOKED,5,Yes,"Field and event mapping, with known gaps",Map order intake through cost match to the CargoWise records and events that show them.
+32,Make touches visible,CW,CTL,PICKEDUP,20,Yes,"Measurement test, including the cases it cannot tell",Test how manual work and automated outcomes can be told apart in the exports.
+33,Build the first fixes,CW,CTL,INTRANSIT,60,No,Tested change records and rollback steps,Turn the highest-value approved reasons into workflows and validations.
+34,Deliver the second sprint,CW,CTL,ARRIVED,90,Yes,Release log and acceptance results,Release the next approved fixes after champion and owner acceptance.
+35,Check for side effects,CW,CTL,DELIVERED,105,Yes,Incident review and retest results,Review incidents and rework after each release and resolve regressions.
+36,Hand over the rulebook,CW,CTL,DELIVERED,120,Yes,Maintained rulebook and handover acceptance,"Document production rules, monitoring and recovery for the next wave."
+37,Open the Teams door,IT,CTL,BOOKED,5,Yes,Tenant check and approved access plan,"Confirm existing licenses, access groups and the standard-connector design."
+38,Put the cockpit on duty,IT,CTL,PICKEDUP,20,Yes,Test record from the build kit,"Test the lists, the app, the reminders and phone use with the build kit test plan."
+39,Monitor the first direct lanes,IT,CTL,INTRANSIT,55,Yes,"Connection tests and recovery drill, no customer data","Prove acknowledgments, duplicate protection, alerts and recovery on selected connections."
+40,Bring the AI intake choice,IT,CTL,INTRANSIT,60,Yes,Decision paper; no purchase is implied,"Present buy-or-build options, total cost and the eAdaptor acceptance requirements."
+41,Prove the fallback,IT,CTL,ARRIVED,90,Yes,Drill record and closed corrective actions,Run an outage and a recovery without losing or duplicating work.
+42,Accept the support handover,IT,CTL,DELIVERED,120,Yes,Operational handover and open-risk list,"Confirm Kinward Freight ownership, deputies, monitoring and a route for incidents."
+43,AI Intake · Declare the intake boundary,IT,CTL,BOOKED,10,Yes,Service specification approved by a person,"List supported documents, required fields and the actions reserved for people."
+44,AI Intake · Read the trial pack,IT,CTL,PICKEDUP,20,Yes,"Field-level test results, anonymized",Extract an approved test set and show errors and uncertain fields.
+45,AI Intake · Stop guessing,IT,CTL,INTRANSIT,50,Yes,Exception-path test accepted by Operators,Route missing or conflicting values to a person without changing master data.
+46,AI Intake · Prove the CargoWise handoff,IT,CTL,INTRANSIT,60,Yes,Test acceptance; depends on the selected tool,Show an authorized eAdaptor handoff and duplicate protection in a safe test environment.
+47,AI Intake · Leave a trace,IT,CTL,ARRIVED,90,Yes,Audit-trail acceptance; the records stay outside the Control Tower,"Show source reference, proposed values, human review and resulting action in the approved system."
+48,AI Intake · Report what still needs people,IT,CTL,DELIVERED,120,Yes,"Measured service report, or a documented hold",Compare extraction accuracy and review share with the accepted baseline.
+49,Check your working queue,OPS,BM,BOOKED,5,No,,Confirm that shipment exceptions stay in CargoWise and program tasks appear in Teams.
+50,Give each touch a reason,OPS,BM,PICKEDUP,20,Yes,Sampled logging reconciliation,Use the agreed code whenever work needs a person.
+51,Review the flagged fields,OPS,BM,INTRANSIT,60,No,Observed test accepted by the branch,Correct uncertain intake fields in the approved work queue without retyping the whole order.
+52,Try the new rules,OPS,CW,ARRIVED,85,No,Pass/fail results,"Test normal work, missing information and conflicting values with the champions."
+53,Route repeat trouble,OPS,BM,ARRIVED,90,No,Issue references and owner acknowledgment,Report recurring exceptions to the owning role and keep the customer conversation in the approved system.
+54,Prove the desk can run,OPS,BM,DELIVERED,120,Yes,Champion-observed teach-back,Show the released flow and the recovery path without a trainer beside you.
+55,Set the billing checks,FIN,CTL,BOOKED,10,Yes,Authorized rules; financial details stay in CargoWise,"Define invoice triggers, cost tolerances and human approval limits."
+56,Measure the starting lag,FIN,CTL,PICKEDUP,20,Yes,Reconciled aggregate baseline,"Establish invoice lag, automatic cost match rate and open evidence gaps."
+57,Test the invoice trigger,FIN,CTL,INTRANSIT,60,No,End-to-end test without financial details,Check that an eligible status produces the right invoice action in CargoWise.
+58,Test both sides of tolerance,FIN,CTL,ARRIVED,80,Yes,Approved boundary-case results,Confirm matching inside tolerance and a human queue outside it.
+59,Reconcile the closed loop,FIN,CTL,ARRIVED,90,Yes,Aggregate reconciliation and correction owners,"Check issued invoices, accrual matches and exceptions after both sprints."
+60,Accept billing for the next wave,FIN,CTL,DELIVERED,120,Yes,Finance acceptance or documented hold,"Confirm controls, observed lag and match rate, and open financial risks."
+61,Customers · Confirm the order route,OPS,BM,BOOKED,10,Yes,Internal coverage summary,Agree the current intake lane and required information with the Kinward Freight contact.
+62,Customers · Try a sample order,OPS,IT,PICKEDUP,20,No,Test outcome without customer data,Provide an authorized sample through the agreed lane for a controlled test.
+63,Customers · Fill the missing fields,OPS,BM,INTRANSIT,40,No,Accepted field checklist,Confirm what information is needed before an order can move.
+64,Customers · Check the chosen lane,OPS,IT,INTRANSIT,60,Yes,"Customer acceptance, held in the source system","Where agreed, test EDI, API or portal intake; otherwise validate the email lane."
+65,Customers · Check the response,OPS,BM,ARRIVED,90,No,"Feedback without customer data, with a correction owner",Confirm that acknowledgments and requests for missing information are useful.
+66,Customers · Confirm the ongoing route,OPS,BM,DELIVERED,120,Yes,Readiness summary and source reference,Agree the operating contact and the fallback for the next stage.
+67,Carriers · Name the available lanes,IT,CTL,BOOKED,10,Yes,Capability summary and dependency owner,"Confirm available rate, booking and status interfaces and an operational fallback."
+68,Carriers · Supply a test rate,IT,RATES,PICKEDUP,20,No,Receipt and test outcome; rates stay in CargoWise,Make an approved sample feed or sheet available for controlled validation.
+69,Carriers · Check amendments and dates,IT,RATES,INTRANSIT,45,No,Rate-owner acceptance summary,"Validate effective dates, surcharges and change handling with the rate owner."
+70,Carriers · Prove the return message,IT,CTL,INTRANSIT,60,No,Message tests or a documented capability gap,Test booking acknowledgment and status mapping on the selected lane.
+71,Carriers · Test a broken connection,IT,CTL,ARRIVED,90,Yes,Jointly accepted recovery outcome,"Agree how delayed messages, duplicates and outages are recovered."
+72,Carriers · Confirm service readiness,IT,CTL,DELIVERED,120,Yes,Lane-readiness record,"Confirm supported scope, monitoring contacts and open gaps for the rollout."

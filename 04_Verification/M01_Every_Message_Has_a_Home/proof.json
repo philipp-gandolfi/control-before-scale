@@ -1,0 +1,59 @@
+{
+ "module": "M01_Every_Message_Has_a_Home",
+ "result": "PASS",
+ "files": 336,
+ "tests": {
+  "M01": {
+   "ok": true,
+   "ids_before": 1554,
+   "ids_after": 1554,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 1554
+   },
+   "counts_after": {
+    "passed": 1554
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "16f501a22f2c9e439687e4db9e7281af5b244786bd0389d07ee9e86fa92ec7fe"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/SHA256SUMS",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/corpus/realism/SHA256SUMS",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "b49c519dd47406dddb583810478a0a7cc55a7078dccdf1b31ea2430a75128623",
+  "after_module_sha256": "d2ba1aa8f4d717c140bd8aea741d3bc4095451e5979acf34fa4f32fc239f7aed",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": [
+  {
+   "pair": "R56",
+   "new": "kinward_acceptance",
+   "identifier": true,
+   "capture_free": true
+  },
+  {
+   "pair": "R57",
+   "new": "test_the_database_keeps_backups_for_a_window_kinward_approves",
+   "identifier": true,
+   "capture_free": true
+  }
+ ]
+}

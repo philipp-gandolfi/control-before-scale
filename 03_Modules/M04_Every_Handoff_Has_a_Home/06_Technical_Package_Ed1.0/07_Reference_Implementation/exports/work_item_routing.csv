@@ -1,0 +1,24 @@
+kind,class,owner,deputy,recovery,auto_close
+CHANNEL_NOT_SUPPORTED,intake,integration_lead,integration_lead_deputy,Register the channel or ask the customer to resend through a supported one.,
+ORG_MISMATCH,intake,it,integration_lead,Correct the sender mapping. The customer resends.,
+EXTRACTION_NOT_AUTHORIZED,intake,message_pilot_owner,it,"Run the authorized extraction, then submit the extracted order again.",
+TRANSPORT_ID_REUSED,intake,integration_lead,it,The sender resends the changed content under a new transport message ID.,
+AMENDMENT,operations,basel_export_desk,integration_lead,Accept or reject the proposed change. Stored facts and verified events stay as they are.,
+READBACK_FAILED,intake,it,basel_export_desk,"Fix the scope, the entitlement or the stored facts and read back again.",authorized readback
+NORMALIZATION_FAILED,integration,integration_lead,it,Correct the field mapping or ask the partner to resend.,
+UNBOUND,integration,integration_lead,leg_desk,Match the partner reference to a confirmed booking. The partner resends.,
+PATH_NOT_ALLOWED,integration,integration_lead,it,Use a registered path or register this one after H0.,
+SOURCE_MISMATCH,integration,it,integration_lead,Check the partner credentials. The authenticated sender resends.,
+UNAUTHORIZED_SOURCE,operations,leg_desk,integration_lead,Confirm who moved the container. The assigned partner reports the event.,
+LEG_MISMATCH,integration,integration_lead,leg_desk,Correct the leg mapping. The partner resends on its own booking.,
+KIND_NOT_IN_LEG,integration,integration_lead,leg_desk,Correct the event mapping.,
+UNKNOWN_CLASSIFIER,integration,integration_lead,it,"Map the classifier to ACT, EST or PLN.",
+EQUIPMENT_MISMATCH,operations,leg_desk,integration_lead,Confirm the container on the booking. The partner resends for the right unit.,
+WRONG_PLACE,operations,leg_desk,integration_lead,Confirm the facility with the partner. Change the agreed place only through an accepted amendment.,
+CONFLICTING_ACTUAL,operations,leg_desk,integration_lead,Choose the survivor. The first verified record stays until the desk decides.,
+OUT_OF_ORDER,operations,leg_desk,integration_lead,Wait for the missing predecessor. The held event is promoted by rule when it arrives.,promoted
+TIME_ORDER,operations,leg_desk,integration_lead,Check the times with the partner. The event stays held.,
+RELEASE_MISSING,operations,houston_import_desk,integration_lead,Record the missing releases. The held collection is promoted by rule.,promoted
+DELIVERY_UNVERIFIED,operations,houston_import_desk,integration_lead,Obtain the last-mile confirmation with a proof-of-delivery ID.,
+PICKUP_OVERDUE,operations,basel_export_desk,integration_lead,Call the pickup partner and set the next customer update.,pickup verified
+FEED_INCIDENT,it,it,cargowise_integration,Restore the feed. The incident closes on the next good reply.,feed answers again

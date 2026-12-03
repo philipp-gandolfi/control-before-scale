@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/acceptance-record.v1.json",
+  "title": "Acceptance record",
+  "description": "One dated observation in Kinward Freight's environment. A model row never passes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "case",
+    "gate",
+    "must_pass",
+    "status",
+    "actual_result",
+    "environment",
+    "observed_at",
+    "evidence_reference",
+    "observer"
+  ],
+  "properties": {
+    "contract": {
+      "const": "acceptance-record.v1"
+    },
+    "case": {
+      "type": "string",
+      "pattern": "^(A0-[12]\\.[0-9]+|R[0-9]{2})$"
+    },
+    "gate": {
+      "enum": [
+        "A0",
+        "G1"
+      ]
+    },
+    "must_pass": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "PASS",
+        "FAIL",
+        "N/A"
+      ]
+    },
+    "actual_result": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "environment": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "observed_at": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence_reference": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "observer": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "actual_result": {
+            "minLength": 1
+          },
+          "environment": {
+            "minLength": 1,
+            "not": {
+              "pattern": "MODEL"
+            }
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "UTC time with a literal Z. Local display happens in the customer surface."
+          },
+          "evidence_reference": {
+            "minLength": 1
+          },
+          "observer": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAIL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "actual_result": {
+            "minLength": 1
+          },
+          "evidence_reference": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

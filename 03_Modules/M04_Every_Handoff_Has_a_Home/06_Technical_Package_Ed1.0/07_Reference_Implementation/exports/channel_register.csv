@@ -1,0 +1,19 @@
+side,organization_or_leg,channel_or_path,status
+customer intake,ORG-MODEL-RHEIN,edi,OPEN
+customer intake,ORG-MODEL-RHEIN,email,OPEN
+customer intake,ORG-MODEL-RHEIN,portal,OPEN
+customer intake,ORG-MODEL-OTHER,edi,OPEN
+customer intake,ORG-MODEL-OTHER,email,OFF
+customer intake,ORG-MODEL-OTHER,portal,OPEN
+partner path,truck,native,OPEN
+partner path,truck,api_edi,OPEN
+partner path,truck,portal,OPEN
+partner path,barge,native,OFF
+partner path,barge,api_edi,OPEN
+partner path,barge,portal,OPEN
+partner path,ocean,native,OPEN
+partner path,ocean,api_edi,OPEN
+partner path,ocean,portal,OFF
+partner path,dray,native,OFF
+partner path,dray,api_edi,OPEN
+partner path,dray,portal,OPEN

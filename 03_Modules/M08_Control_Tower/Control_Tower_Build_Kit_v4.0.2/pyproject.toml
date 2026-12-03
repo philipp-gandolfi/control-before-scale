@@ -1,0 +1,29 @@
+[project]
+name = "control-tower-build-kit"
+version = "4.0.2"
+description = "Kinward Freight Control Tower Build Kit v4: setup of the team site, touchless engine, kit checks. Standard library only."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+ct-setup = "control_tower.setup.cli:main"
+
+[tool.ruff]
+line-length = 125
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "BLE"]
+
+[tool.ruff.lint.per-file-ignores]
+"control_tower/kit/model.py" = ["E501"]   # the kit's data: one row of text per line
+"control_tower/kit/gen.py" = ["E501"]     # document prose written into BK01 and BK02
+"tests/*" = ["E501", "E731", "B007", "B023", "B904"]   # the stand-in favours short, local code
+
+[tool.pyright]
+include = ["control_tower"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

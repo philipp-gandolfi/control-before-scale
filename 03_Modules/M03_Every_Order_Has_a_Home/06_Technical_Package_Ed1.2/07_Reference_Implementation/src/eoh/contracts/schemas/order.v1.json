@@ -1,0 +1,596 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/order.v1.json",
+  "title": "Order record",
+  "description": "The authoritative order record: identity, effective facts, receipts, shipments, changes and documents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "order_ref",
+    "key",
+    "status",
+    "received_at",
+    "visible_from",
+    "clarification",
+    "quote",
+    "owner",
+    "deputy",
+    "effective_facts",
+    "facts_versions",
+    "receipts",
+    "shipments",
+    "amendments",
+    "documents"
+  ],
+  "properties": {
+    "contract": {
+      "const": "order.v1"
+    },
+    "order_ref": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "org_id",
+        "namespace",
+        "customer_order_id"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "customer_order_id": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "received",
+        "in_clarification",
+        "accepted"
+      ]
+    },
+    "received_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "visible_from": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clarification": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quote": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quote_id",
+            "edition"
+          ],
+          "properties": {
+            "quote_id": {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            "edition": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "owner": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deputy": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effective_facts": {
+      "$ref": "#/$defs/facts"
+    },
+    "facts_versions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "receipts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "transport_key",
+          "received_at",
+          "disposition"
+        ],
+        "properties": {
+          "channel": {
+            "enum": [
+              "portal",
+              "edi",
+              "email"
+            ]
+          },
+          "transport_key": {
+            "type": "string",
+            "pattern": "^[ -~]{1,80}$",
+            "description": "Printable ASCII reference"
+          },
+          "received_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "UTC time with a literal Z. Local display happens in the customer surface."
+          },
+          "disposition": {
+            "enum": [
+              "new_order",
+              "duplicate",
+              "duplicate_of_amendment",
+              "amendment_proposed"
+            ]
+          }
+        }
+      }
+    },
+    "shipments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shipment"
+      }
+    },
+    "amendments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/amendment"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    }
+  },
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quote_id",
+        "quote_edition",
+        "origin",
+        "destination",
+        "delivery_to",
+        "lines"
+      ],
+      "properties": {
+        "quote_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote_edition": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "delivery_to": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_no",
+        "containers",
+        "equipment",
+        "ready_date",
+        "pickup"
+      ],
+      "properties": {
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "containers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "equipment": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "ready_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "pickup": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        }
+      }
+    },
+    "shipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "line_no",
+        "containers",
+        "load_port",
+        "discharge_port",
+        "booking",
+        "carrier",
+        "carrier_booking_ref",
+        "planned_departure",
+        "confirmation_event",
+        "change_accepted_at",
+        "cancelled_at",
+        "milestones",
+        "eta",
+        "eta_in_review"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "containers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "load_port": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "discharge_port": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "booking": {
+          "enum": [
+            "none",
+            "requested",
+            "confirmed",
+            "change_pending"
+          ]
+        },
+        "carrier": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carrier_booking_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planned_departure": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "description": "UTC time with a literal Z. Local display happens in the customer surface."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmation_event": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_accepted_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "description": "UTC time with a literal Z. Local display happens in the customer surface."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cancelled_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "description": "UTC time with a literal Z. Local display happens in the customer surface."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "milestones": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^(loaded|departed|arrived|discharged|gated_out|delivered)$": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "description": "UTC time with a literal Z. Local display happens in the customer surface."
+            }
+          }
+        },
+        "eta": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "eta",
+                "created_time",
+                "source"
+              ],
+              "properties": {
+                "eta": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+                  "description": "UTC time with a literal Z. Local display happens in the customer surface."
+                },
+                "created_time": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+                  "description": "UTC time with a literal Z. Local display happens in the customer surface."
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "^[ -~]{1,80}$",
+                  "description": "Printable ASCII reference"
+                }
+              }
+            }
+          ]
+        },
+        "eta_in_review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_id",
+        "kind",
+        "version",
+        "state",
+        "shipment_ref"
+      ],
+      "properties": {
+        "doc_id": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "kind": {
+          "enum": [
+            "quote",
+            "pod",
+            "invoice"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "released"
+          ]
+        },
+        "shipment_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "amendment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amendment_id",
+        "status",
+        "channel",
+        "proposed_at",
+        "needs_verification",
+        "decided_at",
+        "decided_by"
+      ],
+      "properties": {
+        "amendment_id": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "declined"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "portal",
+            "edi",
+            "email"
+          ]
+        },
+        "proposed_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "description": "UTC time with a literal Z. Local display happens in the customer surface."
+        },
+        "needs_verification": {
+          "type": "boolean"
+        },
+        "decided_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "description": "UTC time with a literal Z. Local display happens in the customer surface."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decided_by": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

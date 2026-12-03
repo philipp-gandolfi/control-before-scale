@@ -1,0 +1,9 @@
+﻿Key,Item,MODEL value,Read back by receiver (yes/no)
+job_ref,Job and order references,S-MODEL-7731 / O-MODEL-7731,
+quote_ref,Accepted quote version,Q-1844 v3,
+leg_evidence,Verified leg evidence so far,Pickup verified Jan. 15 (CMR-MODEL-31187); gate-in Antwerp Jan. 15; departure Jan. 16,
+documents,Required documents and their state,"Bill of lading draft, commercial invoice, packing list",
+open_actions,Open actions with due times,Book the Wednesday delivery appointment before the trucker's cut-off,
+next_update,Next customer update time,Customer update after arrival,
+assignee,New assignee,Named on the roster,
+deputy,New deputy,Named on the roster,

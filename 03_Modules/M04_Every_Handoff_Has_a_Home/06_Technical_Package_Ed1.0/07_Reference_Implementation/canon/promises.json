@@ -1,0 +1,89 @@
+{
+  "offer": {
+    "status": "PROPOSAL",
+    "series": "Every Handoff Has a Home",
+    "title": "Shipment Data Exchange with Kinward Freight",
+    "subtitle": "See your saved order and verified pickup under your own purchase order",
+    "headline": "Know Kinward Freight has your order before a carrier books it",
+    "one_sentence": "Kinward Freight shows Saved under your purchase order after an authorized readback before booking. The same record shows Picked up once Saved is visible and the assigned partner has verified the Kaiseraugst pickup."
+  },
+  "first_proof": [
+    {
+      "id": "P1",
+      "fact": "saved",
+      "label": "Saved",
+      "publication": "customer_receipt",
+      "timeline_ref": "T02",
+      "rests_on": "an authorized readback before the earliest booking that matched the organization, the purchase order and the stored order facts"
+    },
+    {
+      "id": "P2",
+      "fact": "picked_up",
+      "label": "Picked up",
+      "publication": "milestone:truck:pickup_completed",
+      "timeline_ref": "T09",
+      "rests_on": "a prebooking Saved receipt and an actual event from the authenticated and assigned pickup partner, on the truck leg, for the ordered container, at the agreed Kaiseraugst facility, with an occurrence time"
+    }
+  ],
+  "pilot_published": [
+    "customer_receipt",
+    "milestone:truck:pickup_completed"
+  ],
+  "later_modules": [
+    {
+      "module": "Duisburg terminal handoff",
+      "covers": [
+        "truck:terminal_arrived",
+        "barge:loaded",
+        "barge:departed"
+      ]
+    },
+    {
+      "module": "Rotterdam and the vessel",
+      "covers": [
+        "barge:arrived",
+        "ocean:loaded",
+        "ocean:departed"
+      ]
+    },
+    {
+      "module": "Houston terminal",
+      "covers": [
+        "ocean:arrived",
+        "ocean:discharged",
+        "ocean:gated_out",
+        "release:customs",
+        "release:line",
+        "release:terminal"
+      ]
+    },
+    {
+      "module": "Houston consignee",
+      "covers": [
+        "dray:collected",
+        "dray:delivered"
+      ]
+    },
+    {
+      "module": "Invoice on the same record, for the billing contact",
+      "covers": [
+        "invoice:released"
+      ]
+    }
+  ],
+  "will_not_claim": [
+    "No status without named evidence.",
+    "No delivery from a terminal arrival, a release or a gate-out.",
+    "No rewrite of a verified event.",
+    "No invoice on the shipping card.",
+    "No view of another organization's order.",
+    "No booking made and no message sent by the data exchange itself."
+  ],
+  "pause_rule": "Publication for the pilot scope pauses if the wrong organization can see an order, if a status appears without evidence or if a customer receives a second notice for one fact. The Lead, the deputy or the sponsor pauses through the agreed procedure. The desk uses the approved customer channel until the cause is fixed and recorded.",
+  "pause_rule_customer": "Kinward Freight pauses publication for this trial if the wrong organization could see an order, if a status appears without evidence or if you receive a second notice for one fact. Your account manager tells you, and Kinward Freight keeps you informed through your usual contact until the cause is fixed.",
+  "expansion_rule": "Kinward Freight adds the next handoff only when the trial shows every in-scope order saved for the right organization before booking, every physical pickup either verified or held as one owned exception inside the agreed window, no second notice for one fact, no read across organizations and a shipping contact who used the record. Each measure is compared with Kinward Freight's own baseline.",
+  "card": {
+    "frozen_at": "2027-01-13T07:00:00Z",
+    "reader": "CON-MODEL-RHEIN-SHIP"
+  }
+}

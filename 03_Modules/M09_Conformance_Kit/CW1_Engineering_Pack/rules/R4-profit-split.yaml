@@ -1,0 +1,38 @@
+# R4 Profit split as a system rule.
+# Source: "From Case Study to Co-Author", chapter 03 and Annex A; Kinward Freight inter-business-unit
+# profit-split policy (Jan. 29, 2026). The defaults and the band are proposals, not current practice.
+# The table content belongs to the customer. The values below are MODEL data for the tests only.
+status: PROPOSAL
+requirement: R4
+tests: tests/features/R4-profit-split.feature
+
+split_table:
+  owner: the customer
+  keys_minimum: [incoterm]
+  keys_optional: [service, product_class, trade lane]
+  versioning: every change is a new version with an effective_from date; a job uses the version valid on its job date
+  value_rule: origin_share_pct + destination_share_pct = 100
+  model_example:            # MODEL data, not Kinward Freight policy
+    table: MODEL-SPLIT
+    version: "1"
+    effective_from: 2026-11-01
+    rows:
+      - incoterm: FCA
+        origin_share_pct: 50
+        destination_share_pct: 50
+
+band:
+  proposed_by_kinward: plus or minus 10%
+  unit_in_tests: percentage points of the origin share   # assumption A-01
+  inside_band: a manager may move the split with a reason; the override record is stored; no workflow
+  outside_band: the split cannot post until an approval workflow completes
+  approvers_outside_band: [origin business unit, destination business unit, finance]
+
+override_record:
+  stored_on_the_job: [rule_result, new_result, reason, actor, time, approval_reference_if_outside_band]
+
+posting:
+  - Both units read the same posted figures.
+  - A correction is a new posting that cites the original. The original is never edited.
+
+measure: M-R4-01

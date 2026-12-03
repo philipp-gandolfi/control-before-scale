@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every Quote Has a Home | Offline demo of the customer door</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #183650;
+      --blue: #007DBA;
+      --sky: #75CEF5;
+      --ice: #DFEEFF;
+      --ink: #15222E;
+      --slate: #56677A;
+      --line: #D3DCE5;
+      --mist: #F2F6FA;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--mist); color: var(--ink); font-size: 16px; line-height: 1.5; }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    .wrap { max-width: 1160px; margin: auto; padding-inline: 28px; }
+    header { background: var(--navy); color: #fff; }
+    .band { min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 12px; }
+    .band strong { font: 700 13px Poppins, Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .band span { color: #DCE8F2; font-size: 13px; }
+    main { padding-block: 26px 44px; }
+    h1 { margin: 0; font: 700 clamp(28px, 5vw, 42px)/1.12 Poppins, Inter, system-ui, sans-serif; letter-spacing: -.02em; color: var(--navy); }
+    .signature { height: 3px; width: 96px; margin-top: 16px; background: linear-gradient(90deg, var(--sky) 0%, rgba(117,206,245,0) 100%); }
+    .intro { margin: 12px 0 0; color: var(--slate); max-width: 74ch; }
+    .workspace { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+    aside { display: grid; gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+    .card h2 { margin: 0 0 8px; font: 700 17px Poppins, Inter, system-ui, sans-serif; color: var(--navy); }
+    .card p, .card li { font-size: 14px; }
+    .card p { margin: 6px 0 0; color: var(--slate); }
+    dl.try { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 10px 0 0; font-size: 14px; }
+    dl.try dt { color: var(--slate); }
+    dl.try dd { margin: 0; overflow-wrap: anywhere; }
+    code { font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--mist); padding: 1px 4px; border-radius: 3px; }
+    ol.log { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+    ol.log li { border-left: 3px solid var(--blue); background: var(--ice); padding: 9px 12px; }
+    ol.log li.neutral { border-left-color: var(--navy); background: var(--mist); }
+    ol.log strong { display: block; color: var(--navy); }
+    ol.log span { display: block; color: var(--ink); }
+    .empty { color: var(--slate); font-size: 14px; }
+    footer { color: var(--slate); font-size: 13px; padding-bottom: 32px; }
+    @media (max-width: 860px) {
+      .wrap { padding-inline: 16px; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap band">
+      <strong>Gandolfi Insight</strong>
+      <span>Prepared for Kinward Freight · Offline demo · synthetic test data</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Every Quote Has a Home</h1>
+    <div class="signature"></div>
+    <p class="intro">This is the real quote form from the prototype. It runs here without a server: every answer replays a recorded run of the prototype API on the model day. The panel on the right shows what happened behind the form.</p>
+    <div class="workspace">
+      <section aria-label="Quote form">
+        <eq-quote-form api-base="/api/v1"></eq-quote-form>
+      </section>
+      <aside>
+        <section class="card" aria-labelledby="try-title">
+          <h2 id="try-title">Try it</h2>
+          <dl class="try">
+            <dt>Customer code</dt><dd><code>ALPHA-24017</code> with <code>john.doe@alpha-model.example</code></dd>
+            <dt>Guest</dt><dd>Any name, company and email</dd>
+            <dt>One-time code</dt><dd>Shown below after you ask for it. In the prototype it arrives by email.</dd>
+          </dl>
+          <p>Recorded shipments: pickup Dec 15, 2026, with 1 to 3 containers or modules. Project cargo also has Apr 15, 2027.</p>
+        </section>
+        <section class="card" aria-labelledby="log-title">
+          <h2 id="log-title">Behind the form</h2>
+          <p class="empty" id="log-empty">Nothing yet. Start on the left.</p>
+          <ol class="log" id="log" role="log" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>Prototype with synthetic test data. No real shipment, price or booking. Built from the IT kit with <code>python build_demo.py</code>.</p>
+  </footer>
+  <script type="application/json" id="recording">__RECORDING__</script>
+  <script type="module">__COMPONENT__</script>
+  <script type="module">
+    const run = JSON.parse(document.getElementById("recording").textContent);
+    const log = document.getElementById("log");
+    const state = { door: null, known: false, email: "" };
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+    const money = (minor, currency = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency }).format(minor / 100);
+    const STEPS = { CALCULATED_LOCAL: "record created", ARCHIVE_PARTIAL: "document stored", ARCHIVED_UNPUBLISHED: "read-back confirmed" };
+
+    function note(title, text, neutral = false) {
+      document.getElementById("log-empty").hidden = true;
+      const item = document.createElement("li");
+      if (neutral) item.className = "neutral";
+      const head = document.createElement("strong");
+      head.textContent = title;
+      const body = document.createElement("span");
+      body.textContent = text;
+      item.append(head, body);
+      log.append(item);
+    }
+
+    const same = (a, b) => a.product === b.product && a.pickup === b.pickup
+      && Number(a.units) === Number(b.units) && (a.service_end ?? null) === (b.service_end ?? null);
+
+    async function replay(url, init = {}) {
+      const path = new URL(url, location.href).pathname.replace(/^.*\/api\/v1/, "");
+      const method = (init.method || "GET").toUpperCase();
+      const body = init.body ? JSON.parse(init.body) : null;
+      if (path === "/context") return json(200, run.context);
+      if (path === "/products") return json(200, run.products);
+      if (path === "/access/logout") return new Response(null, { status: 204 });
+      if (path === "/access/customer") {
+        await sleep(300);
+        const door = run.doors.customer;
+        state.door = "customer";
+        state.email = door.email;
+        state.known = body.customer_code.toUpperCase() === "ALPHA-24017" && body.email.toLowerCase() === door.email;
+        if (state.known) {
+          note("One-time code sent", `The customer code belongs to an account, and ${door.email} is on it. Demo code: ${door.code}.`);
+        } else {
+          note("No email sent", "This code and address do not belong to one account. The answer looks the same as a real one, so the door reveals nothing.", true);
+        }
+        return json(202, door.challenge);
+      }
+      if (path === "/access/guest") {
+        await sleep(300);
+        state.door = "guest";
+        state.known = true;
+        state.email = body.email.trim();
+        note("One-time code sent", `Guests confirm their email address. Demo code: ${run.doors.guest.code}.`);
+        return json(202, run.doors.guest.challenge);
+      }
+      if (path === "/access/verify") {
+        await sleep(200);
+        const door = run.doors[state.door];
+        if (!state.known || body.code !== door.code) {
+          note("Code refused", "The code does not match. After five wrong tries a code locks.", true);
+          return json(run.wrong_code.status, run.wrong_code.body);
+        }
+        note("Signed in", state.door === "guest" ? "Guest session: standard tariff only, no contract rates." : `${door.session.label}: contract rates apply where the account has them.`);
+        return json(200, door.session);
+      }
+      if (method === "POST" && path === "/quotes") {
+        const hit = run.quotes.find((item) => item.door === state.door && same(item.body, body));
+        if (!hit) {
+          await sleep(200);
+          note("Not in this recording", "The replay holds the recorded shipments listed above. The prototype itself prices any entry.", true);
+          return json(422, { error: "DEMO_NOT_RECORDED", detail: "This offline demo replays a recorded run. Choose a pickup on Dec 15, 2026 (projects also Apr 15, 2027) and 1 to 3 units." });
+        }
+        await sleep(Math.max(350, hit.behind.released_after_ms ?? 0));
+        const quote = hit.response;
+        const behind = hit.behind;
+        if (quote.state === "PUBLISHED") {
+          const archive = behind.archive_steps.map((step) => STEPS[step] ?? step.toLowerCase()).join(", ");
+          const price = quote.terms.kind === "firm" ? money(quote.terms.amount) : `${money(quote.terms.low)} to ${money(quote.terms.high)}`;
+          note(`${quote.terms.kind === "firm" ? "Firm quote" : "Budget range"} ${price}`,
+            `Priced on the ${behind.tariff}. Archive: ${archive}. Released ${behind.released_after_ms} ms after the request; only then the price was shown.`);
+          const mail = behind.emails.QUOTE;
+          if (mail) note("Email with the archived PDF", `Queued after the release and sent once to ${state.email}.`);
+          if (behind.emails.LEAD) note("Sales lead", `Every guest quote goes to ${behind.emails.LEAD.to}.`);
+        } else if (quote.state === "UNAVAILABLE") {
+          note("No firm price", `${quote.summary} Nothing was archived.`, true);
+          if (behind.emails.LEAD) note("Lost demand reaches sales", `The guest inquiry goes to ${behind.emails.LEAD.to} even without a price.`);
+        }
+        return json(200, quote);
+      }
+      const match = /^\/quotes\/([^/]+)(\/[a-z]+)?$/.exec(path);
+      if (match) {
+        const [, reference, action] = match;
+        if (!action && run.views[reference]) return json(200, run.views[reference]);
+        if (action === "/document" && run.documents[reference]) {
+          note("PDF served", "The download is the archived document, byte for byte.");
+          const bytes = Uint8Array.from(atob(run.documents[reference]), (char) => char.charCodeAt(0));
+          return new Response(bytes, { status: 200, headers: { "Content-Type": "application/pdf" } });
+        }
+        if (action === "/accept" && run.accepts[reference]) {
+          await sleep(400);
+          const result = run.accepts[reference];
+          if (result.status === "BOOKED") {
+            note(`Booking ${result.booking_number}`, "Booked once, archived and read back. Carrier space is confirmed in a separate step.");
+          } else if (result.status === "ONBOARDING_REQUIRED") {
+            note("Onboarding request to sales", "A guest books only after onboarding: credit check and sanctions screening first.");
+          }
+          return json(200, result);
+        }
+      }
+      return json(422, { error: "DEMO_NOT_RECORDED", detail: "This step is not part of the recording." });
+    }
+
+    await customElements.whenDefined("eq-quote-form");
+    document.querySelector("eq-quote-form").transport = replay;
+  </script>
+</body>
+</html>

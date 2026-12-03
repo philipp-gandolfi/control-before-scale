@@ -1,0 +1,91 @@
+ARCHITECTURE
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+This page shows how the nine modules fit together and what changes in another environment.
+Chapter 7 and Appendix B of the board document hold the full version.
+
+
+THE REFERENCE ENVIRONMENT
+
+The modules were written for one environment: CargoWise One as the system of record and
+Microsoft 365 as the work environment. Two rules hold in every module:
+
+- Reading goes through an export with a control file.
+- Writing goes only through a named operation that has been shown in the test environment.
+
+A module that cannot show its write path does not write. The manual path stays in place.
+
+
+FIVE LAYERS AND AN EDGE
+
+1  Platform          CargoWise One and Microsoft 365. A given, not a module.
+2  System of record  CargoWise One holds quote, order, shipment, event, evidence and money.
+3  Data contract     Identifier table, weekly export and reservation register. Proposed in
+                     Section 7.4 of the board document; not built.
+4  Rules and flows   M05 Who Decides Next? as the operating standard, with M03 for the order,
+                     M04 for the handoff, M02 for the quote and M01 for the message.
+5  Steering          M08 Control Tower for the lead metric from the weekly export, M07 Every
+                     Number Has a Home for the released financial figures and M06 Proof of
+                     Delivery for the program decisions. Three instruments, three figures.
+Edge                 M09 Conformance Kit tests layer 2 from the outside, for the vendor of the
+                     core system.
+
+
+MODULE MAP
+
+Module                          Package in the board document    Main layer   Touches
+M01 Every Message Has a Home    EM                                4            1, 2
+M02 Every Quote Has a Home      EQ                                4            2, 3
+M03 Every Order Has a Home      EO                                4            2, 3
+M04 Every Handoff Has a Home    EH                                4            3
+M05 Who Decides Next?           WD                                4            2, 3
+M06 Proof of Delivery           PD                                5            M07
+M07 Every Number Has a Home     EN                                5            2
+M08 Control Tower               CT (Run It Like a Shipment)       5            1, 3
+M09 Conformance Kit             WT (Annex D)                      edge         2
+
+The carrier communication package of the board document holds specifications only and is not
+part of this kit.
+
+
+WHAT CONNECTS THE MODULES, AND WHAT DOES NOT YET
+
+There are 18 interfaces between the packages. 13 are specified and five are open. None has been
+tested on both sides at once. Three gaps weigh most:
+
+- No common identifier. Every module uses the order anchor, but none maps purchase order number,
+  order ID, quote version and shipment to each other with authority.
+- No common figure. M08 counts the lead metric from the weekly export, M07 carries the financial
+  figures and M06 tracks program decisions.
+- No reservation list. Without the map of the 15 decision rights to the eight steps, the ceiling
+  of the lead metric cannot be counted.
+
+The data contract closes these gaps without a new application. Only a named export from the
+core system writes it; the modules read it. One test proves the interplay: a model order runs
+from a model export through the three tables and shows the same references in M03, M04, M02,
+M01 and M05, namely those of the export. That test does not exist yet. Until it passes, the
+modules fit one model but are not connected.
+
+
+WHAT CHANGES IN ANOTHER ENVIRONMENT
+
+Another core system. The rules, data contracts and tests of M01 to M05 carry over. What changes
+is the boundary at layer 2: the export with its control file and each named write operation.
+Replace them with what your system supports and show each write in your test environment before
+it is used. Do not build a second core beside the system of record. The way to another vendor
+runs through M09: its eight requirements and 42 acceptance criteria state what the core system
+must do, and its kit checks an implementation from the outside. The pack is written for
+CargoWise One. For another vendor, the eight requirements stay; the parts that name CargoWise
+change.
+
+Another office platform. Four modules build on Microsoft 365: M01 works on the mailbox through
+Microsoft Graph, M06 is an Excel workbook, M07 uses Access, Excel and Power Query, and M08
+builds on SharePoint, Power Apps, Power Automate and Power BI. Their rules and data contracts
+carry over; their build files do not.
+
+Another industry. The objects stay the same: message, quote, order, handoff, decision, proof and
+figures. The industry sheets in the board document map them to technology and SaaS,
+manufacturing and financial services.
+
+Another AI assistant. The prompt pack in M07 names the assistant it was written for. Another
+assistant may need other wording; the rule that it drafts only from released figures stays.

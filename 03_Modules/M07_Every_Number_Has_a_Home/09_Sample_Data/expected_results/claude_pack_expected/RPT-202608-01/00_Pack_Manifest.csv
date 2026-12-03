@@ -1,0 +1,19 @@
+Item,Value
+ReportID,RPT-202608-01
+DataClass,MODEL
+PeriodYM,202608
+CutoffLocalDate,2026-08-31
+ReleasedAtLocal,2026-09-04 10:00 CT
+ReleasedByRole,CFO
+DefinitionSet,MODEL definitions effective 2026-08-01
+TargetSet,MODEL targets effective 2026-08-01
+Sources,CW_Shipments_PILOTUSMODEL_ASOF_20260904T110000Z.csv; CW_Finance_PILOTUSMODEL_P202608_ASOF_20260904T111500Z.csv; CW_AROpen_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv; CW_JobStatus_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv; CW_Unbilled_PILOTUSMODEL_D20260831_ASOF_20260901T053000Z.csv; CW_Customers_PILOTUSMODEL_ASOF_20260901T053000Z.csv
+File 01_KPI_Summary.csv,12 rows
+File 02_Trend.csv,12 rows
+File 03_Branch_Summary.csv,4 rows
+File 04_Trade_Lane_Summary.csv,10 rows
+File 05_Customer_Summary.csv,12 rows
+File 06_AR_Unbilled_Summary.csv,10 rows
+File 07_Quality_Summary.csv,9 rows
+File 08_Definitions_and_Targets.csv,12 rows
+Suppression,05_Customer_Summary.csv: 19 customers with fewer than 5 houses merged into 'OTHER'

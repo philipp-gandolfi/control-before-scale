@@ -1,0 +1,75 @@
+EVERY ORDER HAS A HOME
+Start here
+Gandolfi Insight | Edition 1.2 | November 2026
+
+For the CEO, the leadership team and the developers of Kinward Freight.
+
+A customer should be able to find an order while Kinward Freight is still checking it. The same reference should carry the order to delivery and the released invoice. A named person owns the next step when something needs attention.
+
+This page says what is in the technical package, where each reader begins, what leadership is asked to approve and which two answers Kinward Freight should give first. It takes five minutes. The leadership brief was a separate document of the original delivery; it is not part of this kit, and 01_Board holds the board document.
+
+WHAT IS IN THE PACKAGE
+
+00  Start here. Everyone. This page.
+01  Leadership brief. The CEO and the leadership team. Not part of this kit; 01_Board holds the board document.
+02  Technical design, with Appendix D (02D). Developers, the CargoWise administrator, the integration owner, IT and Finance. How each rule works and why, and the eight data contracts.
+03  Pilot and acceptance. The pilot owner, Operations, IT and Finance. The gates, the A0 session, the release cases and the measurement charter.
+04  Scope and stages. Leadership and procurement. The work Kinward Freight can commission, what each stage produces and how it is accepted.
+05  Working files. Everyone who runs A0. The model order trace, the acceptance matrix, the CargoWise mapping, the carrier profile, the DCSA event map, the access matrix, the exception routing, the decision register and the scorecard.
+06  Questions and A0 checklist. The CargoWise administrator, the integration owner, Operations, Finance and IT. 47 questions with answer options, the session run sheet and the order of takeover.
+07  Reference implementation. Kinward Freight's developers. The rules as code that runs on the model order, with its tests and contracts.
+08  Fact sheet. Anyone who checks a claim. Each public fact, its source and the date it was checked.
+09  Offer for Stage 1. Not part of this kit; Gandolfi Insight prepares it on request.
+
+WHERE TO BEGIN
+
+Leadership: page 2 of the brief, then the decision on page 12.
+CargoWise administrator: question 1 below, sections 1 to 3 of the design, then CargoWise_Mapping.csv.
+Carrier integration owner: question 2 below, sections 4 and 5 of the design, then Carrier_Profile.csv and DCSA_Event_Map.csv.
+Operations: chapters 4 and 7 of the brief, sections 5 and 6 of the design, then Exception_Routing.csv.
+Finance: section 7 of the design and Access_Matrix.csv.
+Developers: README.md in 07, then the model trace with the design open.
+
+WHAT LEADERSHIP IS ASKED TO APPROVE
+
+One test session on one ocean lane, with a pilot owner who can pause it. Preparation takes about three weeks and the session half a day. Kinward Freight's people give about 11 working days in total.
+Who runs it: Stage 1 from Gandolfi Insight, under a separate offer, or Kinward Freight's own team with this package.
+Nothing reaches a real customer before the release gate.
+
+TWO QUESTIONS TO ANSWER FIRST
+
+1. For the CargoWise administrator and the customer portal owner: Can the approved customer view show an order record, under its own reference, before any carrier confirms a booking?
+a) Yes, in the existing customer entry point
+b) Yes, but only in CargoWise Neo (entitlement: ___)
+c) No, a record exists only after booking
+d) Don't know; who will find out: ___
+
+2. For the carrier integration owner and the pilot desk: Which lane and carrier already deliver a booking confirmation and a transport event through an approved route, in a test or sample form we may use?
+a) Yes, both, through the existing CargoWise connection (carrier: ___)
+b) Yes, both, through a direct carrier interface, for example DCSA Track & Trace 2.2.0 (carrier: ___)
+c) Only one of the two (which: ___)
+d) Don't know; who will find out: ___
+
+A0 can be scheduled when both answers are a) or b). The other 45 questions are in 06, with the gate each one blocks.
+
+WHAT EXISTS TODAY
+
+The rules of this package run as code on the model order. All 348 tests pass, they reach every branch of the code, and each of 47 deliberate breaks of a rule is caught by a test. A second independent review attacked the code with ten scenarios on changes, containers, feed timing and carrier data. All ten exposed real gaps; each is now a test and is closed in this edition. Nothing has touched a Kinward Freight system. Carriers and CargoWise are represented by invented data.
+
+WHAT THE DESIGN NEVER DOES
+
+It never shows a status without named evidence.
+It never lets a change rewrite what the carrier has already reported.
+It never counts a discharge or a gate-out as delivery.
+It never shows an invoice before Finance releases it, or to a shipping contact.
+It never shows one customer anything of another's order.
+It sends no messages, books nothing with a carrier, deletes nothing and uses no language model.
+It writes to CargoWise only through operations Kinward Freight approves.
+
+EVIDENCE AND HANDOVER
+
+MODEL shows an example. OPEN calls for evidence from the named owner. PROPOSAL identifies scope, rules and measures for Kinward Freight to approve. SOURCED refers to a public source in the brief or the fact sheet. No test result in this package describes Kinward Freight's environment. The gate sheets are ready for Kinward Freight to record those results.
+
+SHA256SUMS.txt records the delivered files. On Linux, verify with sha256sum -c SHA256SUMS.txt from the package folder. On macOS, use shasum -a 256 -c SHA256SUMS.txt.
+
+Gandolfi Insight | Pratteln, Switzerland

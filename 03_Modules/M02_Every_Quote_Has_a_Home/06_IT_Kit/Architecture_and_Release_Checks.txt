@@ -1,0 +1,276 @@
+EVERY QUOTE HAS A HOME
+Architecture and release checks
+Gandolfi Insight · Edition 1.0 · December 2026
+
+The handover to Kinward Freight IT.
+
+This file sets out the rules any live path must keep, whichever CargoWise
+path B-A0 selects. The reference model and the prototype in source/
+implement each rule and test it with invented data. Section 8 lists the
+evidence each gate needs.
+
+1. THE PARTS AND THEIR LANGUAGES
+
+Each part is written in the language that fits its job. Front end and back
+end share one contract.
+
+Part                   Job                          Language and tools
+---------------------  ---------------------------  ------------------------
+C1 pricing, demand     rates, rules, price, ranking Python 3.11+, Pydantic
+C1-P coverage check    the rate coverage policy     Python, same engine
+C2 filing              PDF, calculation, archive,   Python, reportlab,
+                       read-back                    SQLite journal
+C3 booking             one booking per order        Python, SQLite
+C4 quote API           request, price, document,    Python, FastAPI,
+                       acceptance                   Pydantic v2
+C5 web form            two doors, result, booking   TypeScript web
+                                                    component, HTML, CSS
+C6 email               PDF after filing, once       Python outbox worker
+C7 identity            customer code, one-time      Python; in operation
+                       codes, guests                Kinward Freight's sign-in
+C8 CargoWise adapter   archive and booking          Python, after B-A0
+Contracts              API and quote identity       OpenAPI 3.1, JSON
+                                                    Schema 2020-12
+Tests                  every layer                  unittest, Playwright,
+                                                    axe-core
+
+Python carries the tested core, so the API adds no translation step. The web
+form is a standard web component: any website loads it with one line and
+places <eq-quote-form> where it should appear. Its TypeScript types are
+generated from the OpenAPI contract, so both sides speak the same language.
+SQLite holds the journal in the prototype; a shared operational ledger in
+production would use PostgreSQL.
+
+Kinward Freight IT decides the technology for operation as D14. If Kinward Freight requires C#
+and .NET, the contracts and the tests allow a port.
+
+2. DECIDE THE CARGOWISE PATH IN THE TENANT
+
+Run B-A0 for a fully rated firm request and for a budget request, as set out
+in 03_CargoWise_Acceptance.txt. Record which supported record, write
+operation, read operation and file-retrieval method each case uses.
+CargoWise is the business record for issued price editions and bookings. A
+local journal holds the state of open actions and the identity of each
+quote.
+
+The form and its API are the customer's door on every path. The path decides
+where the price is calculated and filed.
+
+- Path A: CargoWise calculates and files both price types with standard
+  functions, and the API calls the operations B-A0 has proved.
+- Path B: CargoWise carries firm quotes, and a targeted budget extension
+  files budget ranges through the same supported archive path.
+- Path C: the prototype's engine calculates both price types, and a
+  dedicated adapter files them, after both archive paths are proven.
+
+If B-A0 shows that CargoWise cannot calculate a quote from outside, Neo
+becomes the customer door on path A, and the form points there. No path is
+committed before the tenant evidence exists.
+
+3. THE CUSTOMER DOOR
+
+The quote API in source/portal and the form in source/web make up the door.
+Its contract is source/contracts/EQ_C4_Quote_API_v1.0.openapi.json.
+
+- A customer code is an identifier printed on documents, never a password.
+  It opens an account only with a one-time code sent to an address
+  registered on that account. An unknown code and a known code with a
+  foreign address get the same answer, and no email.
+- One-time codes have six digits, work once, expire after 10 minutes and
+  lock after five wrong tries. The server keeps only a keyed hash of each
+  code. Sessions are random tokens, stored as hashes, that end after four
+  hours or at sign-out.
+- A guest confirms an email address and gets a scope of its own. Guests
+  price only on the standard tariff, never on a contract rate, and see only
+  their own quotes. Every guest request goes to sales as a lead, once,
+  including a request without a price.
+- Requests for codes, verifications and quotes are limited per email
+  address, client address and session, per hour. A hidden field quietly
+  drops simple bots. In operation, Kinward Freight's bot protection and web
+  application firewall sit in front.
+- The API returns customer fields only: price, range, deadline, scope and
+  the reason for a missing price. Buy rates, margins and rule details stay
+  in the internal calculation.
+- Every quote request carries an Idempotency-Key. A retry with the same key
+  returns the same quote; the same key with changed input is a conflict. The
+  key and the new quote intention are stored in one transaction, so two
+  first requests with the same key, sent at the same moment, still make one
+  quote.
+- The form is keyboard operable, names and links every error, announces each
+  step and result, and keeps focus on the step heading. It meets WCAG 2.2 AA
+  in automated checks, and its buttons are at least 44 pixels high.
+- Guest contact data is deleted after the retention period Operations and
+  Legal set. The prototype uses 30 days.
+
+In the prototype, a folder stands in for the CargoWise archive, and emails
+are written as .eml files or sent to a local mail catcher. In operation, the
+archive adapter follows B-A0, and email goes through one Kinward Freight mailbox with
+Microsoft Graph, with access to that mailbox only.
+
+4. BIND A QUOTE TO ITS REQUEST AND ITS EXACT EDITION
+
+The verified customer organization, the business area and the inquiry family
+are kept apart from the quote intent, its technical attempt reference and
+the hash of the normalized input.
+source/contracts/EQ_C2_A03_Identity_v0.1.schema.json defines the record. A
+guest's scope is an organization code of its own, GUEST- followed by 12
+hexadecimal digits, which no real organization may use.
+
+- The same intent and input recover the same edition and archive reference.
+- A conflicting pair is held for review.
+- A deliberate re-quote creates a new intent and a new edition. The earlier
+  document bytes and acceptance deadline stay traceable.
+
+C1 checks the whole scope against the rates before a price is released. The
+internal record keeps the exact rate and currency revisions, the rule
+revision, quantities and times. A firm price needs approved rates for the
+defined scope, the applicable exchange rate and margin, and an acceptance
+deadline that has not passed. A budget range must be covered by the approved
+estimate method and its rules on data age.
+
+An alternative product is a scope of its own. For a request without a price,
+the model returns an explanation the customer may see and, where one exists,
+a scope that can be priced. The original reference stays with the original
+scope. The customer receives the alternative's price only after asking for
+it explicitly, and only after its own calculation and a confirmed archive
+record.
+
+5. CONFIRM BOTH FILES BEFORE THE FIRST PRICE VIEW AND THE EMAIL
+
+The customer PDF, the internal calculation, their hashes, the stable
+reference and the pending archive action are frozen in one transaction.
+
+- After an uncertain write, read by that reference. Confirm exactly one
+  expected edition, one file of each role and both exact hashes.
+- Write a missing file only after its absence is established with authority.
+  An empty lookup that settles nothing leaves the case pending.
+- A duplicate record or a hash that does not match goes to review.
+- At the first customer view, check the acceptance deadline again.
+- A worker can restart and find pending references in the journal.
+- The price is released at the first view, by the customer or by the worker.
+  Only then is the email queued, under one key per quote, so it can never be
+  queued twice.
+- The worker marks a message SENDING before it hands it over and SENT
+  afterwards. A message caught in between moves to SEND_UNKNOWN for a person
+  to check and is never sent again on its own. A failure known to happen
+  before sending waits for the next run.
+- The email's PDF is read from the released edition, so it matches the
+  archived file byte for byte.
+
+B-A0 must show the adapter's retry behavior and how it proves absence. Each
+read, write or display uses the narrowest role it needs. Unconfirmed cases
+keep their scoped reference and status.
+
+6. CONFIRM ONE BOOKING ACROSS AUTHORIZED CHANNELS
+
+Bind the verified organization and business area to the offered scope, the
+firm edition and, where it exists, a purchase-order reference bound in
+advance. The sender's claims in the payload are compared with the verified
+channel binding.
+
+- Equivalent events find the same booking intent.
+- A conflicting purchase order, scope, business area or edition goes to
+  review, or asks for a re-quote.
+- Use proven native uniqueness, or one documented common write path.
+- An uncertain booking receipt needs a read-back of the original before any
+  retry. The customer sees a booking reference only after that read-back.
+- A late delivery whose read-back is temporarily unconfirmed may read the
+  original again with the same delivery and a matching payload. A definitive
+  read-back conflict stays in review.
+- Capacity has its own authenticated source and state.
+- A guest scope never books. Its acceptance becomes an onboarding request to
+  sales; C3 itself refuses a guest scope as well.
+
+Test the timing and the retention of technical receipts explicitly. Before
+rollout, Kinward Freight confirms its rules for purchase-order uniqueness, allowed
+repeats, retention, late arrivals and any partial acceptance.
+
+7. KEEP THE BUSIEST LEGS COVERED
+
+The rate coverage check in source/model/coverage.py implements
+05_Rate_Coverage_Policy.txt.
+
+- A leg register, source/model/data/legs.csv, maps every charge of every
+  product to a leg, with an owner. Products that share a leg share its
+  rates. The register must cover every charge exactly once.
+- Legs are ranked by bookings over 12 rolling months, from the same inquiry
+  export as the demand ranking. The top 16% of all legs are in scope,
+  rounded up, ties included.
+- For each tariff on each leg, the check follows the approved rates from the
+  first pickup day they serve to the end of coverage. A successor counts if
+  it starts no later than the day after the previous rate ends. Fourteen
+  days or more is COVERED, 7 to 14 RENEW, under 7 URGENT, none GAP.
+- The check also asks the pricing engine itself to price each leg for a
+  pickup 14 days ahead. If the engine cannot, for example because two
+  approved rates overlap, the leg is a GAP with the engine's reason.
+- Approved exceptions with an end date hold the alerts until they lapse.
+  Legs outside the scope where inquiries were turned away for a missing rate
+  appear on a watch list without alerts.
+
+Run it with python -m model coverage, or with --csv for the weekly report.
+In operation it runs every night on Kinward Freight's rate and inquiry exports.
+
+8. RELEASE CHECKS AND THE EVIDENCE FOR EACH GATE
+
+The automated tests in this kit, by layer:
+
+C1 pricing, demand and coverage        77   model/tests
+C2 filing                              31   c2/tests
+C3 booking                             21   c3/tests
+Customer door, K02 load, demo build    25   portal/tests
+Web form in a browser                   4   web/tests, with axe-core
+Package check                           4   06_IT_Kit/tests
+
+The door's release tests run in the kit against the prototype and again in
+the tenant on the chosen path:
+
+W01 · A customer code opens nothing without a one-time code sent to an
+      address on its account. Unknown codes get the same answer. Codes
+      expire, lock and are rate limited.
+W02 · A guest gets the standard tariff only and sees only its own quotes.
+      Every guest request reaches sales once.
+W03 · No price and no email before the archive is confirmed. Exactly one
+      email, with the archived PDF byte for byte. An interrupted send goes
+      to review.
+W04 · A guest's acceptance starts onboarding and creates no booking. A
+      budget range is never bookable.
+W05 · The form works with a keyboard alone, names and links every error,
+      announces results and passes WCAG 2.2 AA checks.
+R01 · The coverage check finds every missing, unapproved, overlapping or
+      expiring rate on the legs in scope and raises the right alert.
+
+The K02 load test sends parallel quotes through the API and measures, at the
+client, the time to a released price. Recorded run: 200 quotes, 20 at a
+time, all within 10 seconds.
+
+G0   an authorized test tenant, two synthetic companies and a Pricing
+     role limited to the pilot
+G1   two B-A0 records, the supported operations, exact bytes and the path
+     decision
+G2   A01 to A05, B01 to B03, W01 to W05 and R01 passed; approved price
+     data and routing; the coverage policy calibrated; a named owner for
+     stopping and recovery
+G3   K02 and the input-time trace for the pilot population, the weekly
+     coverage reports, with review
+G4   the decision, with the measured wait, coverage, manual effort and
+     business results
+
+The offline demo in 07_Demo runs the real form against a recorded run of the
+prototype, with the exact PDFs and emails it produced. Tenant and pilot
+evidence is kept in Kinward Freight's authorized workspace.
+
+9. OPEN DECISIONS: D12 AND D14
+
+After a firm quote expires, the live view shows no PDF and offers no
+acceptance; the model already behaves this way. Decision D12 asks whether
+the customer may still open the quote it received, marked as expired. If
+Operations and Legal approve, stage 3 adds a separate read path. It returns
+the exact issued PDF and its hash only to the company that received it, only
+after expiry, and only if the quote was shown before it expired. A quote
+that expired before its first display has no such copy and needs a re-quote.
+The record of the quote is never changed by this path.
+
+Decision D14 settles the technology for operation by gate G2: hosting, the
+sign-in service, the mailbox, the place of the form on the company website and the
+language. The prototype recommends Python for the pilot, because the tested
+core runs in it.

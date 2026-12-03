@@ -1,0 +1,21 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "path": "api_edi",
+    "authenticated_source": "BRG-MODEL-RHEIN",
+    "transport_message_id": "PU-SPOOF-1",
+    "received_at": "2027-01-13T06:15:00Z"
+  },
+  "payload": {
+    "interchange_ref": "IFT-MODEL-SPOOF-1",
+    "sender": "TRK-MODEL-ALB",
+    "booking_ref": "BK-MODEL-TRK-1",
+    "leg": "TRUCK",
+    "equipment": "MODU4400018",
+    "status_code": "PUC",
+    "classifier": "ACT",
+    "location": "KAISERAUGST-YARD",
+    "event_datetime": "202701130610",
+    "event_tz": "UTC"
+  }
+}

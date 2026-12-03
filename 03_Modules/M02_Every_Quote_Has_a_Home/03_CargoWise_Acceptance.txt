@@ -1,0 +1,192 @@
+EVERY QUOTE HAS A HOME
+CargoWise acceptance
+Gandolfi Insight · Edition 1.0 · December 2026
+
+B-A0 for both price types, the release tests A01 to A05, B01 to B03, W01 to
+W05 and R01, and K02. For the CargoWise administrator and Kinward Freight IT.
+
+Before anyone connects the quote form, two cases in Kinward Freight's CargoWise test
+system show how a price is stored, read back and protected. This file is the
+procedure for those two cases, for the choice of path that follows and for
+the release tests before any customer sees a price.
+
+Evidence goes into a copy of
+08_Pilot_Working_Files/Tenant_Evidence_Register.csv. Real tenant evidence
+stays in Kinward Freight's authorized workspace. The cases use two synthetic
+companies and invented rates; no customer data is needed at any point.
+
+1. PREPARE THE SESSION
+
+- A test tenant with two synthetic customer companies, A and B, a customer
+  role for each, and a Pricing role limited to the pilot.
+- The administrator's own role, recorded in the register as executing_role.
+- The two cases, dated for the day of the session. From the folder
+  06_IT_Kit/source, with Python 3.11 or later and the packages in
+  requirements-c2.txt:
+
+    python -m c2 --output ba0_session --as-of 2026-12-15
+
+Replace 2026-12-15 with the session date. The command writes BA0-FIRM and
+BA0-BUDGET, each with 01_Customer_Quote.pdf and
+02_Internal_Calculation.json, plus Model_Evidence.json and SHA256SUMS.txt.
+The firm quote then accepts until two days after the session date, at noon
+UTC. The amounts stay the same: $4,370 for the firm quote and $24,000 to
+$32,000 for the budget estimate.
+
+The specimens in 06_IT_Kit/evidence/BA0_Test_Data are dated Nov. 29, 2026,
+the recorded model day. Their firm quote expired on Dec. 1, 2026. Use them
+to see the format, not in the session.
+
+2. B-A0: SEVEN STEPS FOR EACH CASE
+
+Run every step for the firm quote and again for the budget estimate. Record
+each result in its own register row.
+
+1. Name the supported quote record, the stable external reference, and the
+   write and read operations for the record and for each file. Record the
+   role that performs them, the record identity and the price type.
+2. Take the SHA-256 of the exact customer PDF and of the internal
+   calculation immediately before filing. Record the price edition and the
+   scope.
+3. Write the record and both files. Record the acknowledgment and the
+   external IDs. Then submit the same technical write a second time. Count
+   the quote records and the files of each type under the original
+   reference.
+4. Read the record and both files back through the supported path. Confirm
+   exactly one correct edition and one file of each type, and compare both
+   hashes before the first customer view.
+5. Simulate a lost acknowledgment and a delayed lookup. Record how the
+   supported path proves whether the write completed, and which evidence
+   allows a missing file to be written. A delayed or empty lookup that
+   cannot settle the question stays pending. It is never a pass.
+6. Confirm that company A can open its customer PDF and that its customer
+   role cannot open the internal calculation. Confirm that company B can
+   open neither file under the same reference, and that the Pricing role can
+   open the internal calculation. Record the times and the evidence.
+7. Identify the acceptance and booking operations, the role for each
+   channel, the reference that every channel recognizes and the source of
+   the capacity event.
+
+The register's last ten columns hold the facts of these steps:
+write_operation, read_operation, executing_role, submission_count,
+quote_record_count, customer_file_count, internal_file_count, submitted_at,
+first_customer_view_at and view_offset. Times are written in ISO 8601 with
+their offset. submission_count includes the repeated technical write, and
+the three counts show the state after that repeat.
+08_Pilot_Working_Files/BA0_Register_Example.csv shows two filled rows as an
+illustration.
+
+3. CHOOSE THE PATH
+
+The evidence of both cases decides the path. The simplest path that passes
+wins. On every path, the quote form and its API are the customer's door; the
+path decides where the price is calculated and filed.
+
+A   CargoWise calculates and files both price types with standard
+    functions; the API calls the operations B-A0 has proved
+B   CargoWise for firm quotes, plus a budget extension whose records
+    and files use the same supported archive path
+C   the prototype's engine with a dedicated filing interface, after
+    both archive paths are proven
+
+If B-A0 shows that CargoWise cannot calculate a quote from outside, Neo
+becomes the customer door on path A, and the form points there.
+
+A step that is not yet proven stays open with an owner and an evidence date.
+Internal calculations and synthetic tests can continue in the meantime. The
+choice is decision D04 in the register, and the price of stage 3 on the
+chosen path is confirmed at gate G1.
+
+4. RELEASE TESTS ON THE CHOSEN PATH
+
+These tests run in stage 3, on the path chosen at G1. All of them must pass
+before gate G2.
+
+A01 · Exact documents. Read both exact files back from one archive record,
+      for each price type.
+A02 · Interrupted writes. Compare normal, interrupted, partial, duplicate
+      and mismatched cases, and restart a worker while the archive state is
+      unknown. An unknown state stays pending; a confirmed recovery yields
+      one correct record and both original files.
+A03 · Repeat or re-quote. The same intent and payload, including a matching
+      technical retry, reuse the same edition. A new intent gets a new
+      edition. A conflicting identity goes to review. The earlier document
+      and its acceptance deadline stay available in the authorized record.
+      The identity record is defined in
+      06_IT_Kit/source/contracts/EQ_C2_A03_Identity_v0.1.schema.json.
+A04 · Expiry while waiting. A firm quote that expires while its archive
+      evidence is pending needs a re-quote before its first display.
+A05 · Separation. Use two companies, a business-area boundary and scoped
+      roles. Check every display and download outcome and every internal
+      access.
+B01 · One booking. Deliver matching, authorized portal and EDI orders within
+      100 milliseconds. Match the organization, business area, a valid firm
+      edition, the scope and, where relevant, the bound purchase order.
+      Include a lost acknowledgment and a read-back delay. Expect one
+      confirmed booking reference. Then match a verified email that cites
+      the bound purchase order. Capacity is confirmed by its own event.
+B02 · Mismatches. Change the purchase order, the scope, the business area or
+      the claimed identity. Test an expired or stale firm edition and a
+      budget estimate. Expect review or a re-quote, and no duplicate
+      booking.
+B03 · Late repeats. Retry a known order within and after the agreed
+      retention period for technical receipts. Expect the original booking
+      to be read back, or review.
+W01 · Customer code and account. Ask for access with a valid code and an
+      address that is not on its account, and with an unknown code. Expect
+      the same answer both times, no email and no session. With a registered
+      address, the one-time code works once, expires after 10 minutes and
+      locks after five wrong tries. Requests for codes are limited per
+      address and hour.
+W02 · Guest tariff and separation. A guest who confirms an email gets the
+      standard tariff, never a contract rate, and sees only its own quotes.
+      Every guest request reaches sales once as a lead, including a request
+      that gets no price.
+W03 · Email after filing, once. Hold back the archive confirmation: no price
+      appears and no email leaves. After the read-back, exactly one email
+      leaves, and its PDF matches the archived file byte for byte. Interrupt
+      a send: the message goes to review and is never sent again on its own.
+W04 · Guest acceptance. A guest who presses book starts onboarding with
+      sales: credit check and sanctions screening. No booking is created. A
+      budget range is never bookable.
+W05 · Keyboard and screen reader. Complete both doors of the form with a
+      keyboard alone. Every error is named, linked to its field and
+      announced. Automated checks against WCAG 2.2 AA find no violation, and
+      a screen-reader user confirms the flow on the tenant site.
+R01 · Coverage check. Run the check on Kinward Freight's rate export. Every leg in
+      scope with a missing, unapproved, overlapping or expiring rate is
+      reported with the right alert. The owner is warned at 14 days and the
+      Pricing lead at 7 days, and a gap is escalated. Compare the result
+      with Pricing's own list.
+
+In the IT kit, W01 to W05 and R01 already run as automated tests against the
+prototype; 06_IT_Kit/Architecture_and_Release_Checks.txt lists them. In
+stage 3 they run again on the chosen path, in the tenant, with Kinward Freight's
+sign-in service and mailbox.
+
+5. K02 IN THE PILOT
+
+K02 is measured in stage 4 under the charter in 02_Houston_Pilot_Plan.txt,
+section 8. Record the original eligible submission, the calculated price,
+the archive confirmation and the first usable customer view. Technical
+delays and failures count. The times in the model are illustrations; the
+pilot supplies the real ones. Before stage 4, the load test in the IT kit
+shows how much of the wait the door itself adds: python -m portal.loadtest.
+
+6. WHAT COUNTS AS A PASS
+
+A technical write receipt alone is not a pass. A pass needs the read-back,
+matching hashes, the role checks and an evidence link from Kinward Freight's
+workspace, with a named owner. Every result starts as NOT_RUN and ends as
+PASS, FAIL or BLOCKED. An unclear acknowledgment leaves
+first_customer_view_at empty and sets the row to BLOCKED.
+
+7. AN OPEN DECISION: D12
+
+Once a firm quote expires, the live view no longer offers it for acceptance.
+Decision D12 asks whether a customer may still open the quote it already
+received, marked as expired. If Operations and Legal approve, stage 3 adds a
+separate read path. It returns the exact issued PDF and its hash only to the
+company that received it, and only if the quote was shown before it expired.
+A quote that expired before its first display has no such copy and needs a
+re-quote.

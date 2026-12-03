@@ -1,0 +1,181 @@
+{
+  "_note": "MODEL people. Role labels only, except John Doe, the fictional qualified deputy. Job profiles use the English display titles of the proposed catalogue.",
+  "people": [
+    {
+      "id": "HOU-BOM",
+      "name": "Houston branch operations manager",
+      "desk": "HOU-01",
+      "profile": "Branch Operations Manager",
+      "level": "Manager"
+    },
+    {
+      "id": "HOU-DESK",
+      "name": "Houston desk lead",
+      "desk": "HOU-01",
+      "profile": "Ocean Freight Desk Lead",
+      "level": "Lead"
+    },
+    {
+      "id": "HOU-DUTY",
+      "name": "Houston duty lead",
+      "desk": "HOU-01",
+      "profile": "Ocean Import Operations Specialist",
+      "level": "Senior Specialist"
+    },
+    {
+      "id": "HOU-OIS-A",
+      "name": "Northline's usual import specialist",
+      "desk": "HOU-01",
+      "profile": "Ocean Import Operations Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-OIS-JD",
+      "name": "John Doe",
+      "desk": "HOU-01",
+      "profile": "Ocean Import Operations Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-INT",
+      "name": "Houston order intake specialist",
+      "desk": "HOU-01",
+      "profile": "Customer Service & Order Intake Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-AM",
+      "name": "Northline's account manager",
+      "desk": "HOU-COM",
+      "profile": "Account Manager, Freight Forwarding",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-CDO",
+      "name": "Commercial duty owner, spot business",
+      "desk": "HOU-PRC",
+      "profile": "Pricing & Quotation Specialist",
+      "level": "Senior Specialist"
+    },
+    {
+      "id": "HOU-PRC",
+      "name": "Houston pricing specialist",
+      "desk": "HOU-PRC",
+      "profile": "Pricing & Quotation Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-PRC2",
+      "name": "Houston pricing peer",
+      "desk": "HOU-PRC",
+      "profile": "Pricing & Quotation Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-PAP",
+      "name": "Houston pricing approver",
+      "desk": "HOU-PRC",
+      "profile": "Pricing & Quotation Specialist",
+      "level": "Senior Specialist"
+    },
+    {
+      "id": "HOU-BIL",
+      "name": "Houston billing specialist",
+      "desk": "HOU-FIN",
+      "profile": "Freight Billing & Cost Control Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-FAP",
+      "name": "Houston finance approver",
+      "desk": "HOU-FIN",
+      "profile": "Freight Billing & Cost Control Specialist",
+      "level": "Senior Specialist"
+    },
+    {
+      "id": "HOU-FAP2",
+      "name": "Regional finance approver",
+      "desk": "HOU-FIN",
+      "profile": "Freight Controller / Finance Business Partner",
+      "level": "Senior"
+    },
+    {
+      "id": "HOU-CUS",
+      "name": "Houston customs and trade compliance specialist",
+      "desk": "HOU-TC",
+      "profile": "Customs & Trade Compliance Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "HOU-OCD",
+      "name": "Operational control desk coordinator",
+      "desk": "HOU-OCD",
+      "profile": "Operational Control Desk Coordinator",
+      "level": "Coordinator"
+    },
+    {
+      "id": "HOU-PROC",
+      "name": "Freight process owner",
+      "desk": "NET",
+      "profile": "Freight Process Owner / Operational Excellence Lead",
+      "level": "Lead"
+    },
+    {
+      "id": "ORG-OES",
+      "name": "Origin export specialist",
+      "desk": "ORG-01",
+      "profile": "Ocean Export Operations Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "ORG-OES-D",
+      "name": "Origin export peer",
+      "desk": "ORG-01",
+      "profile": "Ocean Export Operations Specialist",
+      "level": "Specialist"
+    },
+    {
+      "id": "ORG-DUTY",
+      "name": "Origin duty lead",
+      "desk": "ORG-01",
+      "profile": "Ocean Freight Desk Lead",
+      "level": "Lead"
+    },
+    {
+      "id": "ORG-INL",
+      "name": "Origin inland coordinator",
+      "desk": "ORG-01",
+      "profile": "Inland Transport & Carrier Coordinator",
+      "level": "Coordinator"
+    },
+    {
+      "id": "EXT-BRK",
+      "name": "Serracove Entry Office (MODEL broker)",
+      "desk": "EXT",
+      "profile": "Authorized customs broker",
+      "level": "External"
+    }
+  ],
+  "groups": [
+    {
+      "id": "GRP-HOU-IMPORT",
+      "name": "Houston ocean import queue",
+      "desk": "HOU-01"
+    },
+    {
+      "id": "GRP-ORG-EXPORT",
+      "name": "Origin ocean export queue",
+      "desk": "ORG-01"
+    },
+    {
+      "id": "GRP-HOU-BILLING",
+      "name": "Houston billing queue",
+      "desk": "HOU-FIN"
+    },
+    {
+      "id": "GRP-IT-INTEGRATION",
+      "name": "IT integration incidents",
+      "desk": "IT"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[project]
+name = "eoh"
+version = "0.2.0"
+description = "Every Order Has a Home: reference implementation of the order rules (MODEL data only)"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { text = "LicenseRef-GandolfiInsight-Company (LICENSE.txt at the root of the kit)" }
+# The domain has no runtime dependency. jsonschema is needed only to validate the contracts.
+dependencies = []
+
+[project.optional-dependencies]
+contracts = ["jsonschema>=4.26,<5"]
+dev = [
+  "jsonschema>=4.26,<5",
+  "pytest>=9.1,<10",
+  "hypothesis==6.170.23",
+  "coverage==7.17.5",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"eoh.contracts" = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+branch = true
+source = ["src/eoh"]
+relative_files = true
+
+[tool.coverage.report]
+fail_under = 95
+precision = 1
+show_missing = true

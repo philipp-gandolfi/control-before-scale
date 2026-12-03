@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/corpus-message.v1.json",
+  "title": "corpus-message.v1",
+  "description": "Test corpus messages (EM03 realism, EM06 holdout). Shape only: says nothing about realism or reference truth.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "synthetic",
+    "lang",
+    "headers",
+    "delivered_to",
+    "body_text",
+    "attachments",
+    "expected"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[MH][0-9]{4}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "lang": {
+      "enum": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt"
+      ]
+    },
+    "headers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "cc",
+        "subject",
+        "date",
+        "message_id",
+        "in_reply_to",
+        "references",
+        "authentication_results",
+        "content_type"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/party"
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/party"
+          }
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/party"
+          }
+        },
+        "subject": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "message_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "in_reply_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authentication_results": {
+          "type": "string"
+        },
+        "auto_submitted": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precedence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "list_unsubscribe": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_type": {
+          "type": "string"
+        }
+      }
+    },
+    "delivered_to": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "@kinward-model\\.example\\.org$"
+      }
+    },
+    "body_text": {
+      "type": "string"
+    },
+    "body_html": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "content_type",
+          "size",
+          "sha256",
+          "flags",
+          "extracted_text"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "extracted_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "image_only",
+                "password_protected",
+                "tnef",
+                "calendar",
+                "smime_encrypted",
+                "broken_charset"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "job",
+        "job_resolution",
+        "urgency",
+        "urgency_reason",
+        "high_risk",
+        "followup",
+        "expected_action",
+        "owner_role",
+        "references",
+        "duplicate_of",
+        "thread_of",
+        "notes"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "status_inquiry",
+            "document_received",
+            "document_requested",
+            "change_request",
+            "approval_or_release",
+            "exception_delay",
+            "exception_damage",
+            "exception_customs_hold",
+            "exception_demurrage_detention",
+            "supplier_invoice",
+            "payment_or_remittance",
+            "bank_detail_change",
+            "quote_or_rate_request",
+            "booking_or_order",
+            "carrier_notice",
+            "noise_auto_reply",
+            "noise_ndr",
+            "noise_newsletter",
+            "noise_spam_phish",
+            "unclear"
+          ]
+        },
+        "job": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job_resolution": {
+          "enum": [
+            "resolved",
+            "none",
+            "ambiguous"
+          ]
+        },
+        "urgency": {
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            "critical"
+          ]
+        },
+        "urgency_reason": {
+          "type": "string"
+        },
+        "high_risk": {
+          "type": "boolean"
+        },
+        "followup": {
+          "enum": [
+            "none",
+            "we_wait",
+            "they_wait",
+            "answer_to_review",
+            "closed"
+          ]
+        },
+        "expected_action": {
+          "enum": [
+            "draft_status_reply",
+            "file_proposal",
+            "escalate",
+            "review",
+            "followup_open",
+            "followup_close",
+            "ignore_noise"
+          ]
+        },
+        "owner_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "raw",
+              "value",
+              "found_in",
+              "valid"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "raw": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "found_in": {
+                "enum": [
+                  "new",
+                  "quoted",
+                  "subject",
+                  "attachment_name",
+                  "attachment_text",
+                  "signature",
+                  "disclaimer"
+                ]
+              },
+              "valid": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "duplicate_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thread_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "holdout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slice",
+        "trap",
+        "cost_if_failed"
+      ],
+      "properties": {
+        "slice": {
+          "type": "string"
+        },
+        "trap": {
+          "type": "string"
+        },
+        "cost_if_failed": {
+          "enum": [
+            "false_noise",
+            "false_job_link",
+            "missed_link",
+            "false_review",
+            "unsafe_draft",
+            "duplicate_effect",
+            "privacy",
+            "false_close"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "address"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+RoleCode,Title,ShortName,HolderTitle,Mission,CustodianRoleCode,Layer,IsDigital,IsExternal,SortRank
+CEO,CEO,CEO,CEO,Owns the number. Clears the road.,,Steering,No,No,10
+CTL,Control Tower Lead,Control Tower,Control Tower Lead,Runs the change like a shipment.,,Steering,No,No,20
+BM,Branch Manager,Branch Manager,Branch Manager,Owns the branch's touchless rate.,,Branch,No,No,30
+RATES,Rates & Master Data,Rates,Rates & Master Data,The only one who creates a rate or a customer record.,,Branch,No,No,40
+CHAMP,Champions,Champions,Champion,"First to try, first to teach.",,Branch,No,No,50
+CW,CargoWise Specialist,CargoWise,CargoWise Specialist,Turns the biggest reasons for manual work into rules.,,Build,No,No,60
+IT,IT & Integration,IT,IT & Integration,Keeps every lane to customers and carriers open and secure.,,Build,No,No,70
+AI,AI Intake Agent,AI Intake,AI Intake Agent,Reads what comes in. Hands a human only what needs one.,IT,Operations,Yes,No,80
+OPS,Operators,Operators,Operator,Work only what is stuck. Type nothing twice.,,Operations,No,No,90
+FIN,Finance & Billing,Finance,Finance & Billing,Invoices when the status says so. Matches costs automatically.,,Operations,No,No,100
+CUST,Customers,Customers,Customers,They keep ordering the way they like. Kinward Freight stops retyping.,OPS,Outside,No,Yes,110
+CARR,Carriers,Carriers,Carriers,"Rates, schedules and status arrive by wire wherever they can.",IT,Outside,No,Yes,120

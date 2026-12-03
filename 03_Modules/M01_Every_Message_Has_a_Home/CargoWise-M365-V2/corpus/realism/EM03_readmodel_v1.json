@@ -1,0 +1,2597 @@
+{
+  "synthetic": true,
+  "label": "MODEL",
+  "model_version": "EM03-v1",
+  "branch": {
+    "code": "HOU-01",
+    "name": "Houston (MODEL)",
+    "time_zone": "America/Chicago"
+  },
+  "evaluation_window": {
+    "start": "2026-11-16T00:00:00-06:00",
+    "end_exclusive": "2026-11-21T00:00:00-06:00",
+    "business_hours_local": {
+      "opens": "08:00",
+      "closes_exclusive": "17:00"
+    },
+    "snapshot_at": "2026-11-20T21:30:00-06:00"
+  },
+  "organizations": {
+    "CUS-ALD": {
+      "name": "Aldervane Displays (MODEL)",
+      "role": "customer",
+      "domain": "aldervane.example.com"
+    },
+    "CUS-KEL": {
+      "name": "Kelmora Vessels (MODEL)",
+      "role": "customer",
+      "domain": "kelmora.example.net"
+    },
+    "CUS-VEB": {
+      "name": "Vebraloom Fixtures (MODEL)",
+      "role": "customer",
+      "domain": "vebraloom.example.org"
+    },
+    "CUS-MER": {
+      "name": "Meridell Gaugeworks (MODEL)",
+      "role": "customer",
+      "domain": "meridell-gauge.example.com"
+    },
+    "SHP-PEL": {
+      "name": "Pelmora Components (MODEL)",
+      "role": "shipper",
+      "domain": "pelmora.example.net"
+    },
+    "SHP-ORA": {
+      "name": "Oralune Ceramics (MODEL)",
+      "role": "shipper",
+      "domain": "oralune.example.org"
+    },
+    "CNE-STI": {
+      "name": "Stillrook Receiving (MODEL)",
+      "role": "consignee",
+      "domain": "stillrook.example.org"
+    },
+    "CNE-SOL": {
+      "name": "Solcendre Receiving (MODEL)",
+      "role": "consignee",
+      "domain": "solcendre.example.net"
+    },
+    "CAR-JUN": {
+      "name": "Juniper Hush Ocean (MODEL)",
+      "role": "ocean_carrier",
+      "domain": "juniper-hush.example.com"
+    },
+    "CAR-ASH": {
+      "name": "Ashbar Wake Ocean (MODEL)",
+      "role": "ocean_carrier",
+      "domain": "ashbar-wake.example.net"
+    },
+    "CAR-MOT": {
+      "name": "Mothline Air Cargo (MODEL)",
+      "role": "air_carrier",
+      "domain": "mothline.example.net"
+    },
+    "CAR-HAL": {
+      "name": "Halcycrop Air Cargo (MODEL)",
+      "role": "air_carrier",
+      "domain": "halcycrop.example.org"
+    },
+    "CAR-FEN": {
+      "name": "Fenlug Cartage (MODEL)",
+      "role": "road_carrier",
+      "domain": "fenlug.example.com"
+    },
+    "CAR-TOR": {
+      "name": "Torcair Road (MODEL)",
+      "role": "road_carrier",
+      "domain": "torcair.example.net"
+    },
+    "AGT-NAC": {
+      "name": "Nacre Step Agency (MODEL)",
+      "role": "partner_agent",
+      "domain": "nacre-step.example.org"
+    },
+    "AGT-CAR": {
+      "name": "Carmelune Office (MODEL)",
+      "role": "partner_agent",
+      "domain": "carmelune.example.com"
+    },
+    "AGT-BRU": {
+      "name": "Brumavio Office (MODEL)",
+      "role": "partner_agent",
+      "domain": "brumavio.example.net"
+    },
+    "BRK-VER": {
+      "name": "Vervain Entry Office (MODEL)",
+      "role": "customs_broker",
+      "domain": "vervain-entry.example.org"
+    },
+    "BRK-SER": {
+      "name": "Serracove Entry Office (MODEL)",
+      "role": "customs_broker",
+      "domain": "serracove.example.com"
+    },
+    "AUT-LAN": {
+      "name": "Lantern Basin Inspection Desk (MODEL)",
+      "role": "authority",
+      "domain": "lantern-basin.example.net"
+    },
+    "SUP-BRI": {
+      "name": "Brindle Settlements (MODEL)",
+      "role": "supplier",
+      "domain": "brindle-settlements.example.com"
+    },
+    "SUP-SIL": {
+      "name": "Siltspoke Services (MODEL)",
+      "role": "supplier",
+      "domain": "siltspoke-payables.example.net"
+    },
+    "SUP-ORB": {
+      "name": "Orbin Folio Services (MODEL)",
+      "role": "supplier",
+      "domain": "orbin-folio.example.org"
+    },
+    "INT-BAY": {
+      "name": "Houston Bay Desk (MODEL)",
+      "role": "internal",
+      "domain": "hou-ops.example.org"
+    },
+    "SYS-MX": {
+      "name": "Gray Finch Mail Relay (MODEL)",
+      "role": "system",
+      "domain": "grayfinch.example.com"
+    },
+    "SYS-TID": {
+      "name": "Tidemallow Circular (MODEL)",
+      "role": "system",
+      "domain": "tidemallow.example.org"
+    },
+    "SYS-PAR": {
+      "name": "Parallax Bin Relay (MODEL)",
+      "role": "system",
+      "domain": "parallax-bin.example.net"
+    }
+  },
+  "jobs": [
+    {
+      "job_number": "S900000001",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5401",
+      "master_bill_of_lading": "MBL-LM-850013",
+      "containers": [
+        "ZXQU3805277"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8401"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7801"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:36:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:36:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "commercial_invoice"
+      ],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-01",
+          "job": "S900000001",
+          "document_type": "commercial_invoice",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-16T11:25:00-06:00",
+          "due_at": "2026-11-18T15:00:00-06:00",
+          "outbound_message_id": "<request-01@thread.example.org>",
+          "expected_state_at_snapshot": "open",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": "<m0001.00097@pelmora.example.net>",
+          "anchor_fixture_id": "M0001"
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000002",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5402",
+      "master_bill_of_lading": "MBL-LM-850026",
+      "containers": [
+        "QZVU3806541"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8402"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7802"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:37:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:37:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        },
+        {
+          "event": "requested_document_received",
+          "at": "2026-11-17T09:14:00-06:00",
+          "document_type": "signed_house_bill"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-04",
+          "job": "S900000002",
+          "document_type": "signed_house_bill",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-16T12:03:00-06:00",
+          "due_at": "2026-11-18T14:00:00-06:00",
+          "outbound_message_id": "<request-04@thread.example.org>",
+          "expected_state_at_snapshot": "closed",
+          "expected_followup_at_snapshot": "closed",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000003",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5403",
+      "master_bill_of_lading": "MBL-LM-850039",
+      "containers": [
+        "XJQU3807812"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8403"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7803"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:38:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:38:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-07",
+          "job": "S900000003",
+          "document_type": "packing_list",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-16T13:25:00-06:00",
+          "due_at": "2026-11-19T11:00:00-06:00",
+          "outbound_message_id": "<request-07@thread.example.org>",
+          "expected_state_at_snapshot": "answer_to_review",
+          "expected_followup_at_snapshot": "answer_to_review",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000004",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5404",
+      "master_bill_of_lading": "MBL-LM-850052",
+      "containers": [
+        "VQXU3809083"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8404"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7804"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:39:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:39:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "commercial_invoice"
+      ],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-10",
+          "job": "S900000004",
+          "document_type": "commercial_invoice",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-17T08:24:00-06:00",
+          "due_at": "2026-11-19T13:00:00-06:00",
+          "outbound_message_id": "<request-10@thread.example.org>",
+          "expected_state_at_snapshot": "open_auto_reply_only",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000005",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5405",
+      "master_bill_of_lading": "MBL-LM-850065",
+      "containers": [
+        "ZXQU3810355"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8405"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7805"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:40:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:40:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        },
+        {
+          "event": "eta_updated",
+          "at": "2026-11-16T08:43:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": [
+        {
+          "notification_id": "NOTICE-01",
+          "job": "S900000005",
+          "sent_at": "2026-11-16T08:47:00-06:00",
+          "channel": "email",
+          "recipient_role": "customer_shipment_contact",
+          "recipient_org_code": "CUS-ALD",
+          "trigger_milestone": "eta_updated",
+          "topic": "estimated_arrival",
+          "outbound_message_id": "<notice-01@thread.example.org>",
+          "dispatch_result": "sent",
+          "recipient_acknowledged_at": null,
+          "reported_eta": "2026-11-23T15:40:00-06:00"
+        }
+      ]
+    },
+    {
+      "job_number": "S900000006",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5406",
+      "master_bill_of_lading": "MBL-LM-850078",
+      "containers": [
+        "QZVU3811620"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8406"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7806"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:41:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:41:00-06:00"
+        },
+        {
+          "event": "origin_departure_confirmed",
+          "at": "2026-11-16T09:55:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000007",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5407",
+      "master_bill_of_lading": "MBL-LM-850091",
+      "containers": [
+        "XJQU3812892"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8407"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7807"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:42:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:42:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000008",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5408",
+      "master_bill_of_lading": "MBL-LM-850104",
+      "containers": [
+        "VQXU3814161"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8408"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7808"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:43:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:43:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000009",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5409",
+      "master_bill_of_lading": "MBL-LM-850117",
+      "containers": [
+        "ZXQU3815439"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8409"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7809"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:44:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:44:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000010",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5410",
+      "master_bill_of_lading": "MBL-LM-850130",
+      "containers": [
+        "QZVU3816703"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8410"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7810"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:45:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:45:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        },
+        {
+          "event": "vessel_departure_confirmed",
+          "at": "2026-11-17T08:45:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000011",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5411",
+      "master_bill_of_lading": "MBL-LM-850143",
+      "containers": [
+        "XJQU3817976"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8411"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7811"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:46:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:46:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000012",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5412",
+      "master_bill_of_lading": "MBL-LM-850156",
+      "containers": [
+        "VQXU3819245"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8412"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7812"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:47:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:47:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000013",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5413",
+      "master_bill_of_lading": "MBL-LM-850169",
+      "containers": [
+        "ZXQU3820517"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8413"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7813"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:48:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:48:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000014",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5414",
+      "master_bill_of_lading": "MBL-LM-850182",
+      "containers": [
+        "QZVU3821783"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8414"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7814"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:49:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:49:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000015",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5415",
+      "master_bill_of_lading": "MBL-LM-850195",
+      "containers": [
+        "XJQU3823053"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8415"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7815"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:50:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:50:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000016",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5416",
+      "master_bill_of_lading": "MBL-LM-850208",
+      "containers": [
+        "VQXU3824323"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8416"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7816"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:51:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:51:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000017",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5417",
+      "master_bill_of_lading": "MBL-LM-850221",
+      "containers": [
+        "ZXQU3825592"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8417"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7817"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:52:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:52:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-02",
+          "job": "S900000017",
+          "document_type": "packing_list",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-17T09:10:00-06:00",
+          "due_at": "2026-11-19T16:00:00-06:00",
+          "outbound_message_id": "<request-02@thread.example.org>",
+          "expected_state_at_snapshot": "open",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": "<m0002.00194@oralune.example.org>",
+          "anchor_fixture_id": "M0002"
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000018",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5418",
+      "master_bill_of_lading": "MBL-LM-850234",
+      "containers": [
+        "QZVU3826867"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8418"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7818"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:53:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:53:00-06:00"
+        },
+        {
+          "event": "requested_document_received",
+          "at": "2026-11-18T16:11:00-06:00",
+          "document_type": "verified_gross_mass"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-05",
+          "job": "S900000018",
+          "document_type": "verified_gross_mass",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-17T09:41:00-06:00",
+          "due_at": "2026-11-19T11:30:00-06:00",
+          "outbound_message_id": "<request-05@thread.example.org>",
+          "expected_state_at_snapshot": "closed",
+          "expected_followup_at_snapshot": "closed",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000019",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5419",
+      "master_bill_of_lading": "MBL-LM-850247",
+      "containers": [
+        "XJQU3828137"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8419"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7819"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:54:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:54:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "signed_house_bill"
+      ],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-08",
+          "job": "S900000019",
+          "document_type": "signed_house_bill",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-17T11:20:00-06:00",
+          "due_at": "2026-11-20T10:00:00-06:00",
+          "outbound_message_id": "<request-08@thread.example.org>",
+          "expected_state_at_snapshot": "answer_to_review",
+          "expected_followup_at_snapshot": "answer_to_review",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000020",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5420",
+      "master_bill_of_lading": "MBL-LM-850260",
+      "containers": [
+        "VQXU3829407"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8420"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7820"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:55:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:55:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "packing_list"
+      ],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-11",
+          "job": "S900000020",
+          "document_type": "packing_list",
+          "owner_role": "HOU-01 Ocean Import",
+          "sent_at": "2026-11-18T11:07:00-06:00",
+          "due_at": "2026-11-20T15:00:00-06:00",
+          "outbound_message_id": "<request-11@thread.example.org>",
+          "expected_state_at_snapshot": "open_auto_reply_only",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000021",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5421",
+      "master_bill_of_lading": "MBL-LM-850273",
+      "containers": [
+        "ZXQU3830670"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8421"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7821"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:56:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:56:00-06:00"
+        },
+        {
+          "event": "arrived_at_destination_terminal",
+          "at": "2026-11-18T08:58:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-18T11:02:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": [
+        {
+          "notification_id": "NOTICE-02",
+          "job": "S900000021",
+          "sent_at": "2026-11-18T09:02:00-06:00",
+          "channel": "portal",
+          "recipient_role": "customer_shipment_contact",
+          "recipient_org_code": "CUS-VEB",
+          "trigger_milestone": "arrived_at_destination_terminal",
+          "topic": "terminal_status",
+          "outbound_message_id": null,
+          "dispatch_result": "published",
+          "recipient_acknowledged_at": null,
+          "reported_eta": "2026-11-18T11:02:00-06:00"
+        }
+      ]
+    },
+    {
+      "job_number": "S900000022",
+      "mode": "ocean",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5422",
+      "master_bill_of_lading": "MBL-LM-850286",
+      "containers": [
+        "QZVU3831945"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8422"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7822"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T12:57:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T08:57:00-06:00"
+        },
+        {
+          "event": "origin_terminal_gate_in",
+          "at": "2026-11-12T09:35:00-06:00"
+        },
+        {
+          "event": "destination_appointment_pending",
+          "at": "2026-11-19T12:20:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000023",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71039791"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8423"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7823"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T12:58:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T08:58:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-13T09:35:00-06:00"
+        },
+        {
+          "event": "flight_departed",
+          "at": "2026-11-20T10:58:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-20T15:10:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": [
+        {
+          "notification_id": "NOTICE-04",
+          "job": "S900000023",
+          "sent_at": "2026-11-20T11:02:00-06:00",
+          "channel": "email",
+          "recipient_role": "customer_shipment_contact",
+          "recipient_org_code": "CUS-KEL",
+          "trigger_milestone": "flight_departed",
+          "topic": "flight_status",
+          "outbound_message_id": "<notice-04@thread.example.org>",
+          "dispatch_result": "sent",
+          "recipient_acknowledged_at": null,
+          "reported_eta": "2026-11-20T15:10:00-06:00"
+        }
+      ]
+    },
+    {
+      "job_number": "S900000024",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71041526"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8424"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7824"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T12:59:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T08:59:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000025",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71043254"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8425"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7825"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:00:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:00:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000026",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71044982"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8426"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7826"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T13:01:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T09:01:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "commercial_invoice"
+      ],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000027",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71046710"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8427"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7827"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T13:02:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T09:02:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000028",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71048445"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8428"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7828"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:03:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:03:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000029",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71050173"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8429"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7829"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T13:04:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T09:04:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000030",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71051901"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8430"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7830"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T13:05:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T09:05:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000031",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71053636"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8431"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7831"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:06:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:06:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-24T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000032",
+      "mode": "air",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71055364"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8432"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7832"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T13:07:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T09:07:00-06:00"
+        },
+        {
+          "event": "accepted_at_origin_shed",
+          "at": "2026-11-13T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "commercial_invoice"
+      ],
+      "eta": "2026-11-25T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000033",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-TOR",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-733",
+      "purchase_orders": [
+        "PO-M-8433"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7833"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T13:08:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T09:08:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "proof_of_delivery"
+      ],
+      "eta": "2026-11-26T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000034",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-FEN",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-734",
+      "purchase_orders": [
+        "PO-M-8434"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7834"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:09:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:09:00-06:00"
+        },
+        {
+          "event": "pickup_window_acknowledged",
+          "at": "2026-11-12T09:35:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-16T09:58:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "proof_of_delivery"
+      ],
+      "eta": "2026-11-16T09:49:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-03",
+          "job": "S900000034",
+          "document_type": "proof_of_delivery",
+          "owner_role": "HOU-01 Road Desk",
+          "sent_at": "2026-11-18T11:12:00-06:00",
+          "due_at": "2026-11-20T12:00:00-06:00",
+          "outbound_message_id": "<request-03@thread.example.org>",
+          "expected_state_at_snapshot": "open",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": "<m0003.00291@torcair.example.net>",
+          "anchor_fixture_id": "M0003"
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000035",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-TOR",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-735",
+      "purchase_orders": [
+        "PO-M-8435"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7835"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T13:10:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T09:10:00-06:00"
+        },
+        {
+          "event": "pickup_window_acknowledged",
+          "at": "2026-11-13T09:35:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-16T09:59:00-06:00"
+        },
+        {
+          "event": "requested_document_received",
+          "at": "2026-11-19T14:05:00-06:00",
+          "document_type": "proof_of_delivery"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-16T09:50:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-06",
+          "job": "S900000035",
+          "document_type": "proof_of_delivery",
+          "owner_role": "HOU-01 Road Desk",
+          "sent_at": "2026-11-17T12:28:00-06:00",
+          "due_at": "2026-11-20T09:00:00-06:00",
+          "outbound_message_id": "<request-06@thread.example.org>",
+          "expected_state_at_snapshot": "closed",
+          "expected_followup_at_snapshot": "closed",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000036",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-FEN",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-736",
+      "purchase_orders": [
+        "PO-M-8436"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7836"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T13:11:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T09:11:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-16T10:00:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "proof_of_delivery"
+      ],
+      "eta": "2026-11-16T09:51:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-09",
+          "job": "S900000036",
+          "document_type": "proof_of_delivery",
+          "owner_role": "HOU-01 Road Desk",
+          "sent_at": "2026-11-18T10:10:00-06:00",
+          "due_at": "2026-11-20T14:30:00-06:00",
+          "outbound_message_id": "<request-09@thread.example.org>",
+          "expected_state_at_snapshot": "answer_to_review",
+          "expected_followup_at_snapshot": "answer_to_review",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000037",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-TOR",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-737",
+      "purchase_orders": [
+        "PO-M-8437"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7837"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:12:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:12:00-06:00"
+        },
+        {
+          "event": "pickup_window_acknowledged",
+          "at": "2026-11-12T09:35:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-16T10:01:00-06:00"
+        }
+      ],
+      "missing_documents": [
+        "proof_of_delivery"
+      ],
+      "eta": "2026-11-16T09:52:00-06:00",
+      "document_requests": [
+        {
+          "request_id": "REQ-12",
+          "job": "S900000037",
+          "document_type": "proof_of_delivery",
+          "owner_role": "HOU-01 Road Desk",
+          "sent_at": "2026-11-19T09:30:00-06:00",
+          "due_at": "2026-11-20T16:00:00-06:00",
+          "outbound_message_id": "<request-12@thread.example.org>",
+          "expected_state_at_snapshot": "open_auto_reply_only",
+          "expected_followup_at_snapshot": "we_wait",
+          "in_reply_to": null,
+          "anchor_fixture_id": null
+        }
+      ],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000038",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-FEN",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-738",
+      "purchase_orders": [
+        "PO-M-8438"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7838"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-11T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-11T13:13:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-12T09:13:00-06:00"
+        },
+        {
+          "event": "pickup_window_acknowledged",
+          "at": "2026-11-13T09:35:00-06:00"
+        },
+        {
+          "event": "out_for_delivery",
+          "at": "2026-11-19T14:18:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-19T16:22:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": [
+        {
+          "notification_id": "NOTICE-03",
+          "job": "S900000038",
+          "sent_at": "2026-11-19T14:22:00-06:00",
+          "channel": "email",
+          "recipient_role": "customer_shipment_contact",
+          "recipient_org_code": "CUS-MER",
+          "trigger_milestone": "out_for_delivery",
+          "topic": "delivery_status",
+          "outbound_message_id": "<notice-03@thread.example.org>",
+          "dispatch_result": "sent",
+          "recipient_acknowledged_at": null,
+          "reported_eta": "2026-11-19T16:22:00-06:00"
+        }
+      ]
+    },
+    {
+      "job_number": "S900000039",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-TOR",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-739",
+      "purchase_orders": [
+        "PO-M-8439"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7839"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-09T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-09T13:14:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-10T09:14:00-06:00"
+        },
+        {
+          "event": "delivery_window_pending",
+          "at": "2026-11-20T12:50:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-27T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000040",
+      "mode": "road",
+      "status": "open",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-FEN",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-740",
+      "purchase_orders": [
+        "PO-M-8440"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7840"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-10T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-10T13:15:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-11T09:15:00-06:00"
+        },
+        {
+          "event": "pickup_window_acknowledged",
+          "at": "2026-11-12T09:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-23T15:40:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000041",
+      "mode": "ocean",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5441",
+      "master_bill_of_lading": "MBL-LM-850533",
+      "containers": [
+        "ZXQU3856079"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8441"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7841"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-06T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-06T13:16:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-07T09:16:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-10T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-11T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-10T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000042",
+      "mode": "ocean",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5442",
+      "master_bill_of_lading": "MBL-LM-850546",
+      "containers": [
+        "QZVU3857343"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8442"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7842"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-04T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-04T13:17:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-05T09:17:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-08T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-09T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-08T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000043",
+      "mode": "ocean",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5443",
+      "master_bill_of_lading": "MBL-LM-850559",
+      "containers": [
+        "XJQU3858614"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8443"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7843"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-05T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-05T13:18:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-06T09:18:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-09T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-10T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-09T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000044",
+      "mode": "ocean",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-JUN",
+      "house_bill_of_lading": "HBL-HOU-26-5444",
+      "master_bill_of_lading": "MBL-LM-850572",
+      "containers": [
+        "VQXU3859886"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8444"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7844"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-06T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-06T13:19:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-07T09:19:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-10T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-11T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-10T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000045",
+      "mode": "ocean",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-ASH",
+      "house_bill_of_lading": "HBL-HOU-26-5445",
+      "master_bill_of_lading": "MBL-LM-850585",
+      "containers": [
+        "ZXQU3861157"
+      ],
+      "air_waybills": [],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8445"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7845"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-04T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-04T13:20:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-05T09:20:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-08T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-09T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-08T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000046",
+      "mode": "air",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71079584"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8446"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7846"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-05T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-05T13:21:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-06T09:21:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-09T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-10T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-09T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000047",
+      "mode": "air",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-VEB",
+      "carrier_org_code": "CAR-HAL",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71081312"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8447"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7847"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-06T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-06T13:22:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-07T09:22:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-10T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-11T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-10T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000048",
+      "mode": "air",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-MER",
+      "carrier_org_code": "CAR-MOT",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [
+        "000-71083040"
+      ],
+      "road_reference": null,
+      "purchase_orders": [
+        "PO-M-8448"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7848"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-04T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-04T13:23:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-05T09:23:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-08T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-09T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-08T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000049",
+      "mode": "road",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-ALD",
+      "carrier_org_code": "CAR-TOR",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-749",
+      "purchase_orders": [
+        "PO-M-8449"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7849"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-05T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-05T13:24:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-06T09:24:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-09T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-10T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-09T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    },
+    {
+      "job_number": "S900000050",
+      "mode": "road",
+      "status": "closed",
+      "branch_code": "HOU-01",
+      "customer_org_code": "CUS-KEL",
+      "carrier_org_code": "CAR-FEN",
+      "house_bill_of_lading": null,
+      "master_bill_of_lading": null,
+      "containers": [],
+      "air_waybills": [],
+      "road_reference": "RDL-26-750",
+      "purchase_orders": [
+        "PO-M-8450"
+      ],
+      "supplier_invoice_references": [
+        "IVM-7850"
+      ],
+      "milestones": [
+        {
+          "event": "booking_confirmed",
+          "at": "2026-11-06T08:35:00-06:00"
+        },
+        {
+          "event": "documentation_opened",
+          "at": "2026-11-06T13:25:00-06:00"
+        },
+        {
+          "event": "carrier_booking_acknowledged",
+          "at": "2026-11-07T09:25:00-06:00"
+        },
+        {
+          "event": "delivered",
+          "at": "2026-11-10T11:43:00-06:00"
+        },
+        {
+          "event": "job_closed",
+          "at": "2026-11-11T11:35:00-06:00"
+        }
+      ],
+      "missing_documents": [],
+      "eta": "2026-11-10T11:35:00-06:00",
+      "document_requests": [],
+      "recent_proactive_notifications": []
+    }
+  ]
+}

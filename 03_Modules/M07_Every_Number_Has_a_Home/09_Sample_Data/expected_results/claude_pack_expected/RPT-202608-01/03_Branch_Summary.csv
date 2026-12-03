@@ -1,0 +1,5 @@
+BranchCode,DepartedShipments,Revenue,GrossProfit,GrossMarginPct,ArrivalsMeasured,ArrivalsOnTime,JobsDue,JobsClosedLate,UnbilledRevenue,DisplayRevenue,DisplayGrossProfit,DisplayGrossMarginPct,DisplayUnbilledRevenue
+ATL,13,87378.15,13952.92,16.0,6,6,26,13,7323.05,"$87,378","$13,953",16.0%,"$7,323"
+CHI,30,145604.45,26547.78,18.2,18,17,33,0,1027.04,"$145,604","$26,548",18.2%,"$1,027"
+HOU,65,244858.01,39495.68,16.1,13,12,73,4,9523.94,"$244,858","$39,496",16.1%,"$9,524"
+LAX,35,203125.28,25878.79,12.7,14,10,34,4,29970.01,"$203,125","$25,879",12.7%,"$29,970"

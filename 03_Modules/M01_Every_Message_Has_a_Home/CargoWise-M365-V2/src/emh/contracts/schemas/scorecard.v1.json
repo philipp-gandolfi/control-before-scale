@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/scorecard.v1.json",
+  "title": "scorecard.v1",
+  "description": "One Monday Scorecard per ISO week and audience. Team and class only; no person field exists.",
+  "x-revision": 7,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "week",
+    "window_id",
+    "audience",
+    "generated_at",
+    "quality",
+    "rows",
+    "claims",
+    "not_measured"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "scorecard.v1"
+    },
+    "week": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"
+    },
+    "window_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])@[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}$"
+    },
+    "audience": {
+      "enum": [
+        "branch_manager",
+        "operations",
+        "it"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capture_coverage",
+        "readmodel_age_minutes",
+        "backlog_minutes",
+        "stale"
+      ],
+      "properties": {
+        "capture_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "readmodel_age_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backlog_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "team_code",
+          "mode",
+          "numerator",
+          "denominator",
+          "suppressed",
+          "comparison"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{2,63}$"
+          },
+          "team_code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+          },
+          "mode": {
+            "enum": [
+              "ocean",
+              "air",
+              "road",
+              "all"
+            ]
+          },
+          "numerator": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "denominator": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "suppressed": {
+            "type": "boolean"
+          },
+          "comparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shadow_weeks": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "previous_week": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "comparison_mailbox": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "suppressed": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "numerator": {
+                  "type": "null"
+                },
+                "denominator": {
+                  "type": "null"
+                },
+                "comparison": {
+                  "properties": {
+                    "shadow_weeks": {
+                      "type": "null"
+                    },
+                    "previous_week": {
+                      "type": "null"
+                    },
+                    "comparison_mailbox": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "suppressed": {
+                  "const": false
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "numerator": {
+                  "type": "integer"
+                },
+                "denominator": {
+                  "type": "integer",
+                  "minimum": 5
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "causal_claim_allowed",
+        "charter_version"
+      ],
+      "properties": {
+        "causal_claim_allowed": {
+          "type": "boolean"
+        },
+        "charter_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/@-]{0,63}$"
+        }
+      }
+    },
+    "not_measured": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 120
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "stale": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "properties": {
+              "causal_claim_allowed": {
+                "const": false
+              }
+            }
+          },
+          "rows": {
+            "items": {
+              "properties": {
+                "suppressed": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/roster_row.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "critical": {
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "type": "string"
+    },
+    "deputy": {
+      "type": "string"
+    },
+    "limit": {
+      "type": "string"
+    },
+    "mandate": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "primary": {
+      "type": "string"
+    },
+    "review": {
+      "type": "string"
+    },
+    "scope": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "critical",
+    "deputy",
+    "limit",
+    "mandate",
+    "primary",
+    "review",
+    "scope"
+  ],
+  "title": "roster_row v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/event.v1.json",
+  "title": "event.v1",
+  "description": "CargoWise facts only. Structure only: deduplication, order and correction semantics live in the loader.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "event_id",
+    "source",
+    "occurred_at",
+    "job_key",
+    "type"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "event.v1"
+    },
+    "status": {
+      "const": "PROPOSAL",
+      "description": "aligned with Annex D; PROPOSAL until WiseTech confirms an interface"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{7,127}$"
+    },
+    "source": {
+      "enum": [
+        "cargowise.export",
+        "cargowise.eadaptor_next"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "job_key": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{3,32}$",
+      "description": "format confirmed by W6"
+    },
+    "type": {
+      "enum": [
+        "milestone",
+        "eta_changed",
+        "document_received",
+        "document_missing",
+        "exception",
+        "customs_hold",
+        "delivered"
+      ]
+    },
+    "evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(?:export|eadaptor):[A-Za-z0-9:._+-]{1,240}$",
+      "description": "points to the export row; no address, no space, no free text"
+    },
+    "corrects_event_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._-]{7,127}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

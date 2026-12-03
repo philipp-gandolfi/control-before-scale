@@ -1,0 +1,15 @@
+﻿Field,Evidence to record,Owner,MODEL value,Approved value,Evidence reference,Status
+Provider and scope,"Carrier, lane, Enterprise, account and booking population",Integration owner,MODEL-CARRIER; DEHAM-USHOU FCL,,,OPEN
+Supported path,"Native CargoWise, approved EDI or direct provider; permitted read and write operations",CargoWise administrator,"Direct provider, read only",,,OPEN
+Interface and version,"Pinned interface and version (for example DCSA Track & Trace 2.2.0), the carrier's profile revision and the date it was checked",Integration owner,DCSA Track & Trace 2.2.0; MODEL-profile-r1,,,OPEN
+Booking evidence,"Operation, identity and the exact evidence that marks a leg booked",Integration owner with branch operations lead,SHIPMENT event CONF with BKG,,,OPEN
+Transport and equipment evidence,"Supported event classes and classifiers; leg and container matching; where the UN/LOCODE is carried (transport call, event location or both)",Integration owner,"TRANSPORT ARRI and DEPA; EQUIPMENT LOAD, DISC and GTOT (laden)",,,OPEN
+Reference permissions,"Reference filters, scope and authentication method. Credentials stay in Kinward Freight's secret store",IT,Booking reference filter; vault pointer only,,,OPEN
+Delivery mode,"Poll, push or EDI, when each is used and one example of a successful delivery",Integration owner,Poll every 2 hours,,,OPEN
+"Poll, cursor and overlap","Filters, cursor, checkpoint, overlap and rate budget for the scope",Integration owner,Creation-time filter; 24-hour overlap,,,OPEN
+Push verification,"Subscription identity, signature check, re-authorization and recovery, if push is offered",IT,Not used,,,OPEN
+Failure window,Time from the first failed retrieval after the last success until one IT incident. Retries run inside it,IT integration owner,4 hours,,,OPEN
+Two daily reconciliations,"Two local times and the time zone; bookings, legs and records covered",Pilot owner,9 a.m. and 4 p.m. Central,,,OPEN
+Expected milestone windows,Due time per milestone and leg; when the owner acts and informs the customer,Branch operations lead,Loaded by planned departure plus 12 hours; arrived by estimate plus 12 hours,,,OPEN
+Delivery proof,Authorized last-mile source and who releases the POD,Destination operations,Destination operations,,,OPEN
+Version migration,Plan for DCSA Track & Trace 3.0.0 when the carrier publishes it,Integration owner,Outside the pilot,,,OPEN

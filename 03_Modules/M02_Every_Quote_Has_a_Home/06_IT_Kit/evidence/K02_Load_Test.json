@@ -1,0 +1,14 @@
+{
+  "mode": "in-process",
+  "quotes": 200,
+  "concurrency": 20,
+  "released": 200,
+  "failures": 0,
+  "within_10_seconds": 200,
+  "share_within_10_seconds": 1.0,
+  "p50_ms": 496.1,
+  "p90_ms": 1893.0,
+  "max_ms": 3948.1,
+  "target_met": true,
+  "failure_examples": []
+}

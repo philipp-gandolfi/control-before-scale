@@ -1,0 +1,41 @@
+{
+ "module": "M05_Who_Decides_Next",
+ "result": "PASS",
+ "files": 98,
+ "tests": {
+  "M05": {
+   "ok": true,
+   "ids_before": 398,
+   "ids_after": 398,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 398
+   },
+   "counts_after": {
+    "passed": 398
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "c085afad1eb4a40e4ea70c2cf2085cce4ce024cb35798c66614726941c496338"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M05_Who_Decides_Next/06_Technical_Package_Ed1.0/SHA256SUMS.txt",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "a1f996fe259ffe308fffbc92eeaaf0aca3aaa12640af0544cd8212250efdbb27",
+  "after_module_sha256": "61051fbe2c954532913a1b61240c03d5bbc2645310a07990427adfb95fc9b652",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": []
+}

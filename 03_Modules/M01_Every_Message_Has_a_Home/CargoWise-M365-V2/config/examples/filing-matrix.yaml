@@ -1,0 +1,137 @@
+# MODEL filing matrix for HOU-01 (Design 4.1), schema filing-matrix.v1 (local to the package until config.v1 revision 7).
+# Nine fields per data type. Retention names a record class; Kinward Freight's compliance sets its length (EM08-Q17).
+# The ten filing cases of EM03 (F01 to F10) are the acceptance tests of this matrix. Revision 2 (C4 v2, EM16).
+# No rule maps to customs records yet: V2 recognizes no customs entry number (O23).
+schema_version: filing-matrix.v1
+rows:
+  - data_type: shipment_correspondence
+    home: cargowise_edocs                    # once ENT2 allows; until then the mailbox, in the default inbox's folder
+    home_until_edocs: mailbox_folder
+    key: job_number
+    owner: desk
+    retention: {basis: record_class, record_class: shipment_correspondence}
+    label: Shipment record
+    legal_hold: purview_mailbox_hold
+    access: [desk, branch]
+    evidence: filing_journal
+  - data_type: shipment_documents            # bill of lading, commercial invoice, proof of delivery
+    home: cargowise_edocs
+    home_until_edocs: mailbox_folder
+    key: job_number_document_type
+    owner: desk
+    retention: {basis: record_class, record_class: shipment_documents}
+    label: Shipment record
+    legal_hold: edocs_contract_open          # eDocs retention and hold are WiseTech's to confirm (EM08-59, EM08-Q13)
+    access: [desk, branch]
+    evidence: edocs_hash
+  - data_type: customs_records
+    home: cargowise_edocs                    # and the broker system
+    home_until_edocs: mailbox_folder
+    key: entry_number_job_number
+    owner: customs_desk
+    retention: {basis: cbp_class, record_class: customs_entry}   # F35, 19 CFR 111.23
+    label: Customs record
+    legal_hold: per_compliance
+    access: [customs]
+    evidence: filing_journal
+  - data_type: quotes
+    home: mailbox_folder                     # 20 Quotes; the CargoWise quote if W22
+    key: quote_number
+    owner: desk
+    retention: {basis: compliance, record_class: commercial}
+    label: Commercial
+    legal_hold: explicit_flag                # EM07 G-B06
+    access: [desk, sales]
+    evidence: quote_cycle_journal
+  - data_type: supplier_invoices             # second stage: the Invoice Processing Portal, the AP register
+    home: invoice_portal
+    key: supplier_invoice_key
+    owner: finance
+    retention: {basis: finance_policy, record_class: financial}
+    label: Financial record
+    legal_hold: per_compliance
+    access: [finance]
+    evidence: portal
+  - data_type: internal_mail
+    home: mailbox_folder                     # 80 Internal
+    key: none
+    owner: person
+    retention: {basis: compliance, record_class: internal}
+    label: null
+    legal_hold: purview_mailbox_hold
+    access: [person]
+    evidence: none
+  - data_type: noise                         # 90 Read later; 91 Duplicates and noise (Engineering Standard 1.10)
+    home: mailbox_folder
+    key: none
+    owner: person
+    retention: {basis: shortest_permitted, record_class: transitory}
+    label: null
+    legal_hold: none
+    access: [person]
+    evidence: none
+  - data_type: v2_data                       # work items, actions, the filing journal
+    home: azure_sql
+    key: action_key_hash_workitem_id
+    owner: it
+    retention: {basis: audit_need, record_class: technical_trace}
+    label: null
+    legal_hold: on_request
+    access: [it, auditors]
+    evidence: append_only_journal
+  - data_type: scorecards
+    home: sharepoint_library
+    key: iso_week_audience
+    owner: branch_manager
+    retention: {basis: proposal, record_class: management_report, proposed_years: 3}
+    label: Management report
+    legal_hold: none
+    access: [pilot_owners]
+    evidence: file_version_digest
+  - data_type: controlled_documents          # EM03 F02: branch procedures under document control
+    home: sharepoint_library
+    key: document_control_number_version
+    owner: document_control
+    retention: {basis: record_class, record_class: branch_procedure}
+    label: Branch procedure
+    legal_hold: per_compliance
+    access: [branch_readers, document_control]
+    evidence: library_version_history
+  - data_type: pst_originals                 # EM03 F10, Design 4.3: the source archive keeps every PST
+    home: source_archive
+    key: volume_id
+    owner: it
+    retention: {basis: records_approval, record_class: pst_original}
+    label: null
+    legal_hold: originals_held_in_place
+    access: [it_importer, mailbox_owner, records]
+    evidence: reconciliation_manifest
+classes:                                     # every message class once; none: a person decides
+  status_inquiry: shipment_correspondence
+  document_received: shipment_correspondence # its attachments map by document type below
+  document_requested: shipment_correspondence
+  change_request: shipment_correspondence
+  approval_or_release: none
+  exception_delay: shipment_correspondence
+  exception_damage: shipment_correspondence
+  exception_customs_hold: shipment_correspondence   # a hold notice is correspondence; a customs record needs its entry number (EM16 G-F48)
+  exception_demurrage_detention: shipment_correspondence
+  supplier_invoice: supplier_invoices
+  payment_or_remittance: none               # a remittance is receivables, not a supplier invoice: finance files it (EM16 G-F47)
+  bank_detail_change: none
+  quote_or_rate_request: quotes
+  booking_or_order: shipment_correspondence
+  carrier_notice: shipment_correspondence
+  noise_auto_reply: noise
+  noise_ndr: noise
+  noise_newsletter: noise
+  noise_spam_phish: none                     # the security verdict at the door; never filed by a rule
+  unclear: none
+documents:                                   # attachment document types of the receiving end
+  commercial_invoice: shipment_documents
+  packing_list: shipment_documents
+  bill_of_lading: shipment_documents
+  proof_of_delivery: shipment_documents
+  certificate_of_origin: shipment_documents
+  terminal_sheet: shipment_documents        # EM03 F07 (MODEL type)
+internal: internal_mail                      # from the branch's own domain, without a job

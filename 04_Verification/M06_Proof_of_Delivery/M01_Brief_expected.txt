@@ -1,0 +1,117 @@
+﻿OrgName	MODEL organization
+ck_Booked	1
+ck_CHK02	0
+ck_CHK13	0
+ck_CHK14	0
+ck_CHK15	0
+ck_CHK16	0
+ck_CHK17	0
+ck_CHK18	0
+ck_CHK19	0
+ck_CHK20	0
+ck_CHK21	0
+ck_CHK22	0
+ck_CargoVaultLoadedOn	
+ck_ChecksErrors	0
+ck_ChecksWarnings	0
+ck_Cleared	0
+ck_CriticalCount	0
+ck_DataClass	Live
+ck_DecisionsOpen	0
+ck_DecisionsOverdue	0
+ck_DecisionsProven	0
+ck_Delivered	0
+ck_InTransit	0
+ck_LastSnapshotDate	
+ck_LateCount	0
+ck_LateCountPrev	
+ck_LightCulture	n/a
+ck_LightLeadership	n/a
+ck_LightOperations	Green
+ck_LightOwner	n/a
+ck_LightProgram	Green
+ck_MeasuresTotal	1
+ck_ModelBaselines	0
+ck_MovedBack	
+ck_MovedBack1	
+ck_MovedBack1Now	
+ck_MovedBack1Title	
+ck_MovedBack1Was	
+ck_MovedBack2	
+ck_MovedBack2Now	
+ck_MovedBack2Title	
+ck_MovedBack2Was	
+ck_MovedBack3	
+ck_MovedBack3Now	
+ck_MovedBack3Title	
+ck_MovedBack3Was	
+ck_MovedForward	
+ck_NewPOD	
+ck_NewPOD1	
+ck_NewPOD1Title	
+ck_NewPOD2	
+ck_NewPOD2Title	
+ck_NewPOD3	
+ck_NewPOD3Title	
+ck_NextDecision1	
+ck_NextDecision1Due	
+ck_NextDecision1State	
+ck_NextDecision1Title	
+ck_NextDecision2	
+ck_NextDecision2Due	
+ck_NextDecision2State	
+ck_NextDecision2Title	
+ck_NextDecision3	
+ck_NextDecision3Due	
+ck_NextDecision3State	
+ck_NextDecision3Title	
+ck_OnHold	0
+ck_POD	0
+ck_PODPrev	
+ck_ProgramStart	Jan. 4, 2027
+ck_ProgressProgram	.1
+ck_ProofOverdue	0
+ck_Quoted	0
+ck_Rejected	0
+ck_ReportDate	March 15, 2027
+ck_Stopped	0
+ck_TopLate1Exception	
+ck_TopLate1ExceptionDue	
+ck_TopLate1ExceptionNotes	
+ck_TopLate1ExceptionOwner	
+ck_TopLate1LateType	
+ck_TopLate1Note	
+ck_TopLate2Exception	
+ck_TopLate2ExceptionDue	
+ck_TopLate2ExceptionNotes	
+ck_TopLate2ExceptionOwner	
+ck_TopLate2LateType	
+ck_TopLate2Note	
+ck_TopLate3Exception	
+ck_TopLate3ExceptionDue	
+ck_TopLate3ExceptionNotes	
+ck_TopLate3ExceptionOwner	
+ck_TopLate3LateType	
+ck_TopLate3Note	
+ck_TopLate4Exception	
+ck_TopLate4ExceptionDue	
+ck_TopLate4ExceptionNotes	
+ck_TopLate4ExceptionOwner	
+ck_TopLate4LateType	
+ck_TopLate4Note	
+ck_TopLate5Exception	
+ck_TopLate5ExceptionDue	
+ck_TopLate5ExceptionNotes	
+ck_TopLate5ExceptionOwner	
+ck_TopLate5LateType	
+ck_TopLate5Note	
+ck_ValuePlanned	0
+ck_ValueProven	0
+ck_ValueProvenPrev	
+ck_WorkbookEdition	1.0
+ck_TopLate	ID	Title	OwnerRole	DaysLate
+ck_TopLate				
+ck_TopLate				
+ck_TopLate				
+ck_TopLate				
+ck_TopLate				

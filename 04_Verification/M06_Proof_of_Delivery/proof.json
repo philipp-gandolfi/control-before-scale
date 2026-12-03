@@ -1,0 +1,30 @@
+{
+ "module": "M06_Proof_of_Delivery",
+ "result": "PASS",
+ "files": 15,
+ "tests": {
+  "M06": {
+   "ok": true,
+   "note": "not automated; acceptance in Excel by hand: host checks H01 to H23 and 25 host cases, see 04_Verification/M06_Proof_of_Delivery/TEST_RECORD.txt"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M06_Proof_of_Delivery/VBA_Source/SHA256SUMS.txt",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "8a19c7b78f986eeb09223e53a2f994abb21d5fb8cee95aba0e03cfa430fadc75",
+  "after_module_sha256": "891a0edaeb2148c0c0f7b46d3f415424c793f8a17a03161e0509156951c26f03",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": []
+}

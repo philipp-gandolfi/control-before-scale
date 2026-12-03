@@ -1,0 +1,71 @@
+{
+  "_note": "MODEL estimate to validate before the pilot opens. Days are working days over the 90 days. No new hires; any backfill is the branch sponsor's request.",
+  "roles": [
+    {
+      "role": "Executive sponsor",
+      "who": "One regional executive",
+      "days": 1.5,
+      "basis": "Kickoff, midpoint and Day 90 decisions"
+    },
+    {
+      "role": "Branch sponsor",
+      "who": "Houston branch leader",
+      "days": 4,
+      "basis": "Readiness, weekly 30-minute check, stop authority"
+    },
+    {
+      "role": "Desk Lead",
+      "who": "Houston ocean import Desk Lead",
+      "days": 21,
+      "basis": "About one-third of the Desk Lead's time for 90 days"
+    },
+    {
+      "role": "Deputies",
+      "who": "Two qualified deputies",
+      "days": 6,
+      "basis": "Training, simulation and the absence test"
+    },
+    {
+      "role": "Desk champions",
+      "who": "Two existing specialists",
+      "days": 13,
+      "basis": "Half a day a week each for 13 weeks"
+    },
+    {
+      "role": "Freight Process Owner",
+      "who": "One person, part time",
+      "days": 13,
+      "basis": "One day a week; not in the live path"
+    },
+    {
+      "role": "Finance reviewer",
+      "who": "One named reviewer",
+      "days": 6,
+      "basis": "Definitions, baseline, billing tests, Day 90"
+    },
+    {
+      "role": "CargoWise specialist",
+      "who": "One administrator",
+      "days": 8,
+      "basis": "Week-zero demonstrations, test template, rollback"
+    },
+    {
+      "role": "Microsoft 365 administrator",
+      "who": "One administrator",
+      "days": 4,
+      "basis": "Shared mailbox, membership, access tests"
+    },
+    {
+      "role": "HR observer",
+      "who": "HR business partner",
+      "days": 3,
+      "basis": "Observes real work; no regrading"
+    },
+    {
+      "role": "Origin counterpart",
+      "who": "Origin export Desk Lead",
+      "days": 5,
+      "basis": "Handover tests and the wrong-pickup case"
+    }
+  ]
+}

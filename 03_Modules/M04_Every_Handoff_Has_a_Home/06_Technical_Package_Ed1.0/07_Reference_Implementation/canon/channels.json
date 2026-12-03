@@ -1,0 +1,23 @@
+{
+  "title": "Supported-channel register",
+  "owner": "integration_lead",
+  "rule": "A channel or path is usable only if it is listed here. OFF means not supported. Every listed entry stays OPEN until Kinward Freight runs it at H0 and records PASS or FAIL.",
+  "status_values": {
+    "OPEN": "Listed for test. Not yet executed in Kinward Freight's test company.",
+    "PASS": "Executed at H0 and met the same evidence test.",
+    "FAIL": "Executed at H0 and did not meet the evidence test. A thin adapter needs a documented gap and IT confirmation.",
+    "OFF": "Not supported for this scope."
+  },
+  "customer_intake": {
+    "ORG-MODEL-RHEIN": {"edi": "OPEN", "email": "OPEN", "portal": "OPEN"},
+    "ORG-MODEL-OTHER": {"edi": "OPEN", "email": "OFF", "portal": "OPEN"}
+  },
+  "email_rule": "Email intake relates to an order only after an authorized extraction. The extractor must be listed in authorized_extractors.",
+  "authorized_extractors": ["MSG-EXTRACTOR-MODEL"],
+  "partner_paths": {
+    "truck": {"native": "OPEN", "api_edi": "OPEN", "portal": "OPEN"},
+    "barge": {"native": "OFF", "api_edi": "OPEN", "portal": "OPEN"},
+    "ocean": {"native": "OPEN", "api_edi": "OPEN", "portal": "OFF"},
+    "dray": {"native": "OFF", "api_edi": "OPEN", "portal": "OPEN"}
+  }
+}

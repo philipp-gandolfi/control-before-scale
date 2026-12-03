@@ -1,0 +1,10 @@
+Code,Count,Message
+DQ-101,3,Customer code not approved in the customer master.
+DQ-102,0,Finance line without a house link.
+DQ-103,24,First ETA recorded after departure; the house is not measurable.
+DQ-104,1,Lane not in the trade-lane map.
+DQ-105,0,"ETA passed, no arrival recorded."
+BX-201,5,House with negative gross profit.
+BX-202,4,Credit note issued in the period.
+BX-203,11,Customer margin below the watch level.
+BX-204,5,Customer receivables more than 30 days past due above the watch level.

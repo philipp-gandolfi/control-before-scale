@@ -1,0 +1,38 @@
+CompanyCode,CustomerCode,ReportingCustomerID,CustomerName,Segment,IsApproved,MasterAsOfLocalDate
+USMODEL,C001,R001,Lone Star Machinery Inc.,Key account,1,2026-10-31
+USMODEL,C002,R002,Gulf Coast Chemicals Co.,Key account,1,2026-10-31
+USMODEL,C003,R003,Bayou Medical Devices LLC,Key account,1,2026-10-31
+USMODEL,C004,R004,Prairie Auto Parts Corp.,Key account,1,2026-10-31
+USMODEL,C005,R005,Harbor Home Goods Inc.,Key account,1,2026-10-31
+USMODEL,C006,R006,Great Lakes Apparel Co.,Key account,1,2026-10-31
+USMODEL,C007,R007,Redwood Precision Tools LLC,Core,1,2026-10-31
+USMODEL,C008,R008,Peachtree Energy Equipment Corp.,Core,1,2026-10-31
+USMODEL,C009,R009,Pacific Packaging Inc.,Core,1,2026-10-31
+USMODEL,C010,R010,Alpine Solar Systems Co.,Core,1,2026-10-31
+USMODEL,C011,R011,Desert Furniture LLC,Core,1,2026-10-31
+USMODEL,C012,R012,Magnolia Electronics Corp.,Core,1,2026-10-31
+USMODEL,C013,R013,Riverbend Foods Inc.,Core,1,2026-10-31
+USMODEL,C014,R014,Cedar Polymers Co.,Core,1,2026-10-31
+USMODEL,C015,R015,Summit Steel Works LLC,Core,1,2026-10-31
+USMODEL,C016,R016,Ironwood Pharma Supply Corp.,Core,1,2026-10-31
+USMODEL,C017,R017,Bluebonnet Outdoor Gear Inc.,Core,1,2026-10-31
+USMODEL,C018,R018,Granite Beverages Co.,Core,1,2026-10-31
+USMODEL,C019,R019,Silverline Aerospace Parts LLC,Core,1,2026-10-31
+USMODEL,C020,R020,Northfield Pumps and Valves Corp.,Core,1,2026-10-31
+USMODEL,C021,R021,Westport Machinery Inc.,Small,1,2026-10-31
+USMODEL,C022,R022,Eastgate Chemicals Co.,Small,1,2026-10-31
+USMODEL,C023,R023,Pinecrest Medical Devices LLC,Small,1,2026-10-31
+USMODEL,C024,R024,Clearwater Auto Parts Corp.,Small,1,2026-10-31
+USMODEL,C025,R025,Brightwater Home Goods Inc.,Small,1,2026-10-31
+USMODEL,C026,R026,Oakridge Apparel Co.,Small,1,2026-10-31
+USMODEL,C027,R027,Sandstone Precision Tools LLC,Small,1,2026-10-31
+USMODEL,C028,R028,Copperfield Energy Equipment Corp.,Small,1,2026-10-31
+USMODEL,C029,R029,Stonebridge Packaging Inc.,Small,1,2026-10-31
+USMODEL,C030,R030,Fairhaven Solar Systems Co.,Small,1,2026-10-31
+USMODEL,C031,R031,Lakeshore Furniture LLC,Small,1,2026-10-31
+USMODEL,C032,R032,Highland Electronics Corp.,Small,1,2026-10-31
+USMODEL,C033,R033,Southfork Foods Inc.,Small,1,2026-10-31
+USMODEL,C034,R034,Mesa Polymers Co.,Small,1,2026-10-31
+USMODEL,C035,R035,Coastal Steel Works LLC,Small,1,2026-10-31
+USMODEL,C036,R011,Midland Pharma Supply Corp.,Small,1,2026-10-31
+USMODEL,C037,,Bayou City Retail Supply LLC,Small,0,2026-10-31

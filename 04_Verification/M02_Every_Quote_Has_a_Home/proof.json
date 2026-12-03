@@ -1,0 +1,206 @@
+{
+ "module": "M02_Every_Quote_Has_a_Home",
+ "result": "PASS",
+ "files": 113,
+ "tests": {
+  "M02_pkg": {
+   "ok": true,
+   "ids_before": 4,
+   "ids_after": 4,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 4
+   },
+   "counts_after": {
+    "passed": 4
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "40ee149e076c06431e071271dc446c339af0c660a8e9426706486fb3cc01c48b"
+  },
+  "M02_model": {
+   "ok": true,
+   "ids_before": 77,
+   "ids_after": 77,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 77
+   },
+   "counts_after": {
+    "passed": 77
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "9a1f3cd0033c209d11145ba09f433a0ac25e075b879a8721e5ad9cb98d7024c4"
+  },
+  "M02_c2": {
+   "ok": true,
+   "ids_before": 31,
+   "ids_after": 31,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 31
+   },
+   "counts_after": {
+    "passed": 31
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "1480f1b2dcb05e17be383be11e1ad5cd0891ac3dbb14afc618aeca461b6a2c30"
+  },
+  "M02_c3": {
+   "ok": true,
+   "ids_before": 21,
+   "ids_after": 21,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 21
+   },
+   "counts_after": {
+    "passed": 21
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "2d096a38f1293af37fbfef4f792b39c5adcf44ee668db0975262a25c7b2efcaa"
+  },
+  "M02_portal": {
+   "ok": true,
+   "ids_before": 25,
+   "ids_after": 25,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 25
+   },
+   "counts_after": {
+    "passed": 25
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "f5ae4934ed1f3b0d0eb858213350655746ae40306f76ace286ae501b3c16a0c7"
+  },
+  "M02_web": {
+   "ok": true,
+   "ids_before": 4,
+   "ids_after": 4,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 4
+   },
+   "counts_after": {
+    "passed": 4
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "48ab873fdbb00d4dc8bb29441940889b71e87a913a060c3d59a67294796ca740"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-BUDGET/01_Customer_Quote.pdf",
+   "rule": "python -m c2 --output OUT (06_IT_Kit/source)",
+   "sha256": "1f5ce9218646f2502f105fded1e416b9a69285bfe5431271edbd1279f8b59215",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-BUDGET/02_Internal_Calculation.json",
+   "rule": "python -m c2 --output OUT (06_IT_Kit/source)",
+   "sha256": "44f9b013061070cac9b435bd086fd127c863f8d72af866fcbaad39dda45a7b09",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-FIRM/01_Customer_Quote.pdf",
+   "rule": "python -m c2 --output OUT (06_IT_Kit/source)",
+   "sha256": "1b1b5644dc049430b59d0f3f62de72a9a53bf5594c770cbea2a7d9ef27843ae9",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/BA0-FIRM/02_Internal_Calculation.json",
+   "rule": "python -m c2 --output OUT (06_IT_Kit/source)",
+   "sha256": "d67897e5f502586940c08b5ab4ff7aefc2a114fc5d7a87245edef87dc237d8be",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/Model_Evidence.json",
+   "rule": "python -m c2 --output OUT (06_IT_Kit/source)",
+   "sha256": "995d932c21c85e7deab8487057366406dc6395416ab6ecb055b4ed68117c6ddd",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/BA0_Test_Data/SHA256SUMS.txt",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/evidence/Portal_Demo_Recording.json",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "21cee4a4f12953f846515c05aeb909bbef4e3e655f3cb93880e88902f20264ac",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/06_IT_Kit/source/web/dist/eq-quote-form.js",
+   "rule": "npm run build (06_IT_Kit/source/web)",
+   "sha256": "0c0d3c28aa635af34bc9348f0b302bc785dbc11f326a0e9d733c53181025018e",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/Every_Quote_Demo.html",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "8ea7dce61af0ab44cf9c00eae56681fd7c96c105d9b2649634228ca2d0b6b6df",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Booking_Confirmed.eml",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "1149261eeb4374fcb1b7de60641c4264f16d436d06583cd689da0779fb1ba4e6",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Onboarding_Request.eml",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "9351bebfca4eaca9a540a1b403c8a437a8de13d73801525bf43eb93cf38c7907",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Quote_to_Customer.eml",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "0a1937e592c124b3ca3a86b8a70cfd1119ee4218c04a1e275d9366ec85675d9b",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Email_Sales_Lead.eml",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "a47ffc0ddc40d0b9b347127e0a58266b5b321c549f974e0d3f95a20c0d1f9c31",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Firm_Quote_Customer_Contract_Rate.pdf",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "80db599d29da04e158c4e7703d7055de7eac4de1f795146cb51aa118bef99fb0",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Firm_Quote_Guest_Standard_Tariff.pdf",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "82ce0dd0dbdb8e6b1efed3cbe150015276f79293d7a867092f68be16e2ef075a",
+   "ok": true
+  },
+  {
+   "file": "03_Modules/M02_Every_Quote_Has_a_Home/07_Demo/sample_documents/Project_Budget_Range.pdf",
+   "rule": "python build_demo.py OUT --trace TRACE (06_IT_Kit/source)",
+   "sha256": "79a311b26ee9b997b267b67c91f2ef19c0bcc7aa4f2bc2a9180772e30fea8575",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "2ce2b340cf4c6662c82fe3585294689d815a35e27ae5722ed6aa02c79be5936c",
+  "after_module_sha256": "603c0a3e2b27924e15124fb0f4b158756d117164bfad1d8352b02b9e3f62d297",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": []
+}

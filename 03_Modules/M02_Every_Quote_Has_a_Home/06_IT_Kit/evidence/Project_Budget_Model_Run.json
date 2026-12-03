@@ -1,0 +1,60 @@
+{
+  "model": true,
+  "schema_revision": "MODEL-C1-2",
+  "catalog_revision": "MODEL-CATALOG-3",
+  "rule_revision": "MODEL-RULES-3",
+  "calculated_at": "2026-11-29T12:00:00+00:00",
+  "tariff": "organization",
+  "product": "RUHR-HOU-PROJECT",
+  "scope": "Packed machine modules · pickup, ocean freight and destination delivery",
+  "pickup": "2027-04-15",
+  "service_end": "2027-04-15",
+  "units": 2,
+  "customer_terms": {
+    "kind": "budget",
+    "currency": "USD",
+    "amount": null,
+    "low": 2400000,
+    "high": 3200000,
+    "accept_by": null,
+    "assumptions": "Packed modules in the approved model profile.",
+    "data_as_of": "2026-10-31",
+    "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+    "exclusions": "Duties and crane unloading are not included.",
+    "alternative_product": null
+  },
+  "price_in_minor_units": {
+    "kind": "budget",
+    "reason": "COVERAGE_GAP",
+    "currency": "USD",
+    "amount": null,
+    "low": 2400000,
+    "high": 3200000,
+    "accept_by": null,
+    "assumptions": "Packed modules in the approved model profile.",
+    "data_as_of": "2026-10-31",
+    "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+    "exclusions": "Duties and crane unloading are not included.",
+    "source_ids": [
+      "BUDGET-MODULE-1"
+    ],
+    "rate_issues": [
+      {
+        "charge": "PICKUP",
+        "reason": "COVERAGE_GAP"
+      },
+      {
+        "charge": "SEA",
+        "reason": "COVERAGE_GAP"
+      },
+      {
+        "charge": "DELIVERY",
+        "reason": "COVERAGE_GAP_ONCARRIAGE"
+      }
+    ],
+    "alternative_product": null,
+    "lines": [],
+    "margin_rule_id": null,
+    "margin_amount": null
+  }
+}

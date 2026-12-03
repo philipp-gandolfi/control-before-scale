@@ -1,0 +1,102 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/order_acceptance.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "accepted_by": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "conflicts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resolved_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "values": {
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "field",
+          "resolved_by",
+          "values"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "order_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "quote_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "quote_version": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "receipts": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "incoterm": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "named_place": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "equipment",
+        "incoterm",
+        "named_place"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "accepted_at",
+    "accepted_by",
+    "conflicts",
+    "order_id",
+    "quote_id",
+    "quote_version",
+    "receipts",
+    "scope"
+  ],
+  "title": "order_acceptance v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

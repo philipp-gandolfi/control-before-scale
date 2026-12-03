@@ -1,0 +1,43 @@
+EVERY ORDER HAS A HOME
+Scope and stages
+Gandolfi Insight | Edition 1.2 | November 2026
+
+For Kinward Freight leadership, procurement and the development team.
+
+THE COMMISSION
+
+Give Kinward Freight the decision, workflow and evidence needed to make an order visible from receipt through billing on one ocean lane. Each commissioned stage ends with an artifact that Kinward Freight can review and use. Kinward Freight tests the platform and its carrier connection before selecting the technical work.
+
+THIS PACKAGE
+
+The package holds the leadership brief, the technical design with its data contracts, the pilot and acceptance plan, the questions and A0 checklist, the reference implementation with its tests, the fact sheet and the working files. It is priced in a separate offer from Gandolfi Insight. Kinward Freight may use, copy, adapt and share it within Kinward Freight, and use, change and run the reference implementation with its own developers or contractors. Test results are recorded by Kinward Freight when the work is performed.
+
+STAGE 1 | PROVE THE PATH
+
+Offered at a fixed fee in a separate offer from Gandolfi Insight.
+
+Gandolfi Insight prepares the model order and its test data for Kinward Freight's environment from the package: two organizations, the quote editions, the purchase order, the change messages and the carrier samples. Before the session it reviews the filled mapping and carrier profile and lists every blocking question still open. It facilitates the half-day A0 session by video, or in Houston on request with travel billed at cost. Within three business days it delivers the dated evidence record (the filled acceptance matrix with its result under one rule, the carrier profile, the CargoWise mapping and the decision register entries), the path recommendation, and each gap with its smallest supported change, cost driver and repeat test.
+
+Kinward Freight supplies the test Enterprise, the two model organizations with their shipping and billing roles, the applicable commercial and interface permissions, a pilot desk, a carrier integration owner, a Finance test role and the evidence workspace. Chapter 6 of the brief estimates Kinward Freight's effort at about 11 working days. The CargoWise administrator and the integration owner operate their systems throughout.
+
+The pilot owner accepts the record and the proposed path (Decision_Register D07).
+
+STAGE 2 | SPECIFY THE CHANGE
+
+If A0 supports a pilot, Gandolfi Insight and the Kinward Freight team turn the selected path into a configuration and delivery brief. It states the approved operations, order and event mappings, roles, handoff rules, the smallest remaining build, the acceptance cases and the measurement charter. Kinward Freight approves the scope, ownership and the way to reverse the change. A bounded extension is commissioned only against a named, evidenced gap.
+
+STAGE 3 | VERIFY AND HAND OVER
+
+Kinward Freight's developers and administrators configure or build the approved scope. Gandolfi Insight can support acceptance, scorecard review and handover under a separate order. The deliverables are the release evidence, the pilot review and the operating runbook for the selected path. Kinward Freight owns the release decision, production changes, customer communications and ongoing support.
+
+ORDERING AND ACCEPTANCE
+
+Kinward Freight may order each stage separately and use the accepted outputs to continue with its own team. Kinward Freight may also run A0 with its own team using this package. Stage 2, the build and Stage 3 are offered after A0, once the record shows where the remaining work sits. The design assumes one FCL lane, one carrier and one Enterprise. Additional carriers, regions or modes are scoped after the review.
+
+NOT INCLUDED
+
+Work in Kinward Freight's CargoWise instance beyond facilitating A0; the build on the selected path; the pilot itself; operation, support and maintenance; meetings with WiseTech or carriers; licenses; legal review and third-party rights.
+
+The model case and historical baselines describe no actual Kinward Freight volumes, rates, performance or contract rights. Kinward Freight retains evidence with real customer data in its approved workspace. License, hosting and carrier terms are confirmed by Kinward Freight with the appropriate providers.
+
+Gandolfi Insight | Pratteln, Switzerland

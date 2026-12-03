@@ -1,0 +1,7 @@
+Title,Code,GateDay,TargetTotal,TargetGC,TargetNote,IsGate
+Booked,BOOKED,0,,,,Yes
+Picked up,PICKEDUP,20,,,Baseline,Yes
+In Transit,INTRANSIT,60,40%,55%,Guide,Yes
+Arrived,ARRIVED,90,55%,72%,Guide,Yes
+Delivered,DELIVERED,120,68%,84%,,Yes
+Proof of Delivery,POD,365,95%,,Standard products,Yes

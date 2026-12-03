@@ -1,0 +1,300 @@
+ID;Statement;Value;Unit;Source;Date of source;Class;Chapter
+F001;Size of the defined body of work;28;works;List of works (Appendix A), Works 1–28 | this paper;2026-12-02;sourced;1, 4, 5
+F002;Book series excluding the bonus volume;7;volumes;List of works (Appendix A), Works 1–8 | Work 8, p. 2;2026-12-02;sourced;5
+F003;Bonus volume of the book series;1;volume;List of works (Appendix A), Work 4 | Work 4, cover;2026-12-02;sourced;5
+F004;Work packages delimited in this paper;10;packages;this paper | List of works (Appendix A), Works 17–27;2026-12-02;sourced;4, 5, 7, 8
+F005;Letters in the archived corpus;34;letters;List of letters (Appendix C) | archive copies of the letters;2026-12-02;sourced;1, 4, 5
+F006;Start of the archived correspondence;2026-11-14;date;List of letters (Appendix C), Letter 1 | archive copy, Letter 1, first sheet;2026-11-14;sourced;4, 5
+F007;End of the archived correspondence;2026-12-01;date;List of letters (Appendix C), Letter 34 | archive copy, Letter 34, first sheet;2026-12-01;sourced;4, 5
+F008;Time span including both end days;18;calendar days;List of letters (Appendix C), first and last row;2026-12-02;sourced;4, 5
+F009;Days with at least one letter in the archive;16;calendar days;List of letters (Appendix C), date column | archive copies of the letters;2026-12-02;sourced;4, 5
+F010;Editorial phases of the genesis;3;phases;this paper, Section 5.2 | this paper;2026-12-02;proposal;5
+F011;Layers of this paper’s architecture model;5 layers and an edge;layers;this paper, Section 7.1 | Work 3, pp. 10–11 | Work 28, pp. 12–15;2026-12-02;proposal;6, 7
+F012;Design principles of this paper;5;principles;this paper, Section 6.2 | Work 3, pp. 11 and 17;2026-12-02;proposal;6
+F013;Founding year of Kinward;2013;year;Section 2.3, case specification;2026-12-02;model;2
+F016;Headquarters of Kinward;Campbell, California;place;Section 2.3, case specification;2026-12-02;model;2, 10
+F017;Legal form of Kinward;Delaware stock corporation;legal form;Section 2.3, case specification;2026-12-02;model;2, 10
+F021;Employees of Kinward Freight at the end of fiscal 2025, people on the payroll in Houston, Duisburg and remote roles;320;people;Section 2.3, case specification;2026-12-02;model;2
+F025;Ownership of Kinward Freight;"Wholly and directly owned by Kinward; own board";ownership;Section 2.3, case specification;2026-12-02;model;2, 3, 10
+F026;Year in which Kinward Freight adopted CargoWise One;2023;year;Section 2.3, case specification;2026-12-02;model;2, 7
+F027;System of record of Kinward Freight in the case;CargoWise One;system;Section 2.3, case specification;2026-12-02;model;2, 7
+F029;Enabled modules, permissions and approved write paths of Kinward Freight (open until the IT check before day 0);open;system and permission status;"Work 20, pp. 2–3 and Annexes C1–C4, pp. 1–2 | Works 23, pp. 9–10; 24, p. 30; 26, p. 10 | https://www.wisetechglobal.com/news/wisetech-global-launches-cargowise-value-packs-introducing-substantial-new-product-capabilities-and-simplified-billing/";2026-12-02;open;2, 7, 8
+F030;Cisco expansion and AI licenses in the target picture of Work 28;Cisco expansion proposed, license inventory open;system and contract status;Work 28, pp. 2, 5, 7 and 26–27;2026-12-01;open;2, 7, 10
+F033;Pilot duration for the company-governed AI assistant;90;days;Work 1, pp. 5 and 15–16;2026-11-14;proposal;5, 6, 10
+F034;Participants in the AI assistant pilot;about 25;people;Work 1, pp. 5 and 16;2026-11-14;proposal;5, 6, 10
+F035;Use of unapproved AI applications in the cited survey;49;%;Work 1, p. 5 and source note 2;2026-11-14;open;2, 6
+F036;Questions in the strategy catalog;100;questions;Work 2, p. 6 and Chapters 1–10;2026-11-14;sourced;4, 5, 10
+F037;First-month priorities in the strategy catalog;20;questions;Work 2, pp. 61–62, Table 6;2026-11-14;sourced;5, 10
+F038;Sequence from proposal to review in the strategy catalog;6;phases;Work 2, p. 60;2026-11-14;proposal;4, 5
+F039;Extra effort in the container teaching case;45;minutes;Work 2, pp. 4–5 | Work 10, p. 16;2026-11-14;model;5, 9
+F040;Number of tiers in the early interface target picture;3;tiers;Work 3, pp. 10–11;2026-11-14;proposal;5, 7
+F041;Partner groups in the early interface target picture;9;partner groups;Work 3, pp. 10–11;2026-11-14;model;7
+F042;Manual contacts in the early shipment example, before;30;contacts;Work 3, pp. 5 and 36;2026-11-14;model;6, 9
+F043;Manual contacts in the early shipment example, after;9;contacts;Work 3, pp. 5 and 36;2026-11-14;model;6, 9
+F044;Volume of the modeled US import operation;24,000;shipments per year;Work 3, pp. 13 and 36 | Work 10, p. 7;2026-11-14;model;6, 9
+F045;Import workstations in the model;10;workstations;Work 3, p. 2 | Work 10, p. 7;2026-11-14;model;9
+F046;Handling time per shipment in the baseline model;120;minutes;Work 3, pp. 13 and 36 | Work 10, pp. 7 and 17–18;2026-11-14;model;6, 9
+F047;Net time saving in the base case;15;minutes per shipment;Work 3, pp. 5, 13 and 36 | Work 10, p. 17;2026-11-14;model;6, 9
+F048;Total effort in the baseline model;48,000;hours per year;Work 3, pp. 13 and 36;2026-11-14;model;9
+F049;Assumed annual working time in the model;1,800;hours per position;Work 3, p. 36;2026-11-14;model;9
+F050;Free capacity in the model;6,000;hours per year;Work 3, pp. 13 and 36 | Work 10, p. 17;2026-11-14;model;6, 9
+F051;Potential additional volume if used purely for growth;about 3,400;shipments per year;Work 3, p. 13 | Work 10, pp. 17–18;2026-11-15;model;9
+F052;Potential additional capacity relative to the baseline volume;about 14;%;Work 3, pp. 5 and 13 | Work 10, pp. 17–18;2026-11-15;model;9
+F053;Share of shipments with avoidable extra costs in the model;8;%;Work 3, p. 13 | Work 8, p. 10;2026-11-14;model;9
+F054;Internal effort for the early connection program;about 100;person-hours per month;Work 3, pp. 15 and 37;2026-11-14;model;9
+F055;Profiles compared in Work 4;6;profiles;Work 4, pp. 5 and 10–11, Table 2;2026-11-14;sourced;2, 5
+F056;Approved stories as the goal of the first stage;12;stories;Work 4, p. 15;2026-11-14;proposal;5, 6, 10
+F057;Answers with a process rule in Volume 4;20;questions;Work 5, p. 4;2026-11-20;sourced;5
+F058;Further data or rule contributions in Volume 4;21;questions;Work 5, p. 4;2026-11-20;sourced;5
+F059;Ocean imports to be replayed;50;shipments;Work 5, pp. 4 and 17 | Work 10, p. 5;2026-11-20;proposal;5, 8, 9, 10
+F060;Compliance gates along a transaction;7;gates;Work 6, pp. 16–17;2026-11-20;proposal;5, 6, 7, 10
+F061;New answers from Volume 5;18;questions;Work 6, p. 4;2026-11-20;sourced;5
+F062;Cumulative answers reported after Volume 5;59;questions;Work 6, p. 4 and Appendix A | Work 7, p. 15;2026-11-20;sourced;5
+F063;Questions with an answer or prepared decision after Volume 6;86;questions;Work 7, pp. 4 and 15, Table 2;2026-11-20;sourced;5
+F064;Questions prepared for group-level decision in Volume 6;5;questions;Work 7, p. 15, Table 2;2026-11-20;sourced;5
+F065;First-month priorities with an answer or prepared decision after Volume 6;19;questions;Work 7, p. 15;2026-11-20;sourced;5
+F066;Decisions in the common register of Volume 6;33;decisions;Work 7, pp. 14–18, Table 3;2026-11-20;sourced;5, 10
+F067;Papers in the register of Volume 6;11;papers;Work 7, pp. 14 and 18;2026-11-20;sourced;5
+F068;Assumed financing rate in the growth model;6;% per year;Work 10, p. 7 | Work 7, p. 10;2026-11-15;model;9
+F069;Example hurdle for development and process projects;8–12;%;Work 7, p. 11, Table 1;2026-11-20;model;9
+F070;Example hurdle for new services or markets;12–16;%;Work 7, p. 11, Table 1;2026-11-20;model;9
+F071;Example hurdle for acquisitions;14–18;%;Work 7, p. 11, Table 1;2026-11-20;model;9
+F072;Example hurdle for long-lived assets;7–10;%;Work 7, p. 11, Table 1;2026-11-20;model;9
+F073;Questions with an answer or prepared decision after Volume 7;96;questions;Work 8, pp. 4 and 14, Table 2;2026-11-20;sourced;5
+F074;Questions still partly answered after Volume 7;4;questions;Work 8, p. 14, Table 2;2026-11-20;sourced;5
+F075;First-month priorities with an answer or prepared decision after Volume 7;20;questions;Work 8, pp. 4 and 14 | Work 2, p. 61;2026-11-20;sourced;5
+F076;Modeled success rate for project bids;4 of 20;winning bids per bids;Work 8, p. 10, Table 1;2026-11-20;model;9
+F077;Entries in the example decision cube;36;entries;Work 9, pp. 3 and 22–26;2026-11-14;model;3, 10
+F078;Levers in the strategic growth model;6;levers;Work 10, p. 5;2026-11-15;sourced;5, 9
+F079;Diagnosis time in the growth plan;3;weeks;Work 10, pp. 5 and 20;2026-11-15;proposal;5, 9, 10
+F080;Customer assumption in the growth case;10;customer accounts;Work 10, pp. 3, 5 and 18;2026-11-15;model;9
+F081;Volume assumption per new customer account;500;containers per year;Work 10, pp. 3, 5 and 18;2026-11-15;model;9
+F082;Requirement in the growth case;5,000;containers per year;Work 10, p. 18;2026-11-15;model;9
+F083;Gross profit margin as a rule of thumb in the growth model;about 10;% of revenue;Work 10, p. 7;2026-11-15;model;9
+F084;Average customer payment period in the growth model;45;days;Work 10, pp. 7 and 17–18;2026-11-15;model;9
+F085;Assumed reduction of the customer payment period in the growth case;5;days;Work 10, p. 17;2026-11-15;model;9
+F086;Sources of earnings in the comparison paper;8;sources of earnings;Work 11, version sent, Ed. 1.1, pp. 3 and 10–11;2026-11-18;sourced;5, 9
+F087;Residual value after five years with a loss of one percent per cycle;about 74;%;Work 11, version sent, Ed. 1.1, p. 4, Figure 1;2026-11-18;model;9
+F088;Residual value after five years with a loss of two percent per cycle;about 55;%;Work 11, version sent, Ed. 1.1, p. 4, Figure 1;2026-11-18;model;9
+F089;Required added value at friction losses of 1, 10 and 30 percent;about 1.01 | 11.11 | 42.86;%;Work 11, version sent, Ed. 1.1, pp. 4–5;2026-11-18;model;9
+F090;Scope of the sent and the linked edition of Work 11;20 | 19;PDF pages;Work 11, version sent, cover and p. 20 | second version, pp. 1 and 19 | Letter 7;2026-11-18;sourced;4, 5, 8
+F091;Predecessor papers of the strategic synthesis;13;papers;Work 12, §§ 7 and 9, PDF pages 7–10 without printed page numbers;2026-11-20;sourced;5
+F092;Requested decisions in the strategic synthesis;4;motions;Work 12, § 9, PDF page 10 without printed page number;2026-11-20;sourced;5, 10
+F093;Values of the culture package;4;values;Work 13, p. 4;2026-11-16;proposal;5, 6
+F094;Proposed pay band midpoint above the reference market;3–5;%;Work 13, p. 4;2026-11-16;proposal;6, 10
+F095;Columns in the reading edition;12;columns;Work 14, cover and pp. 2–41;2026-11-16;sourced;5, 6
+F096;Duration of the Houston training mandate;90;days;Work 15, pp. 5 and 14–16;2026-11-17;proposal;5, 6, 10
+F097;Relief shipments in the annual proposal;12;shipments;Work 16, pp. 5 and 9–22;2026-11-24;proposal;5, 6, 10
+F098;Release steps per relief shipment;4;gates;Work 16, pp. 5 and 7;2026-11-24;proposal;6, 10
+F099;Measurement point for the baseline of the share without manual work;20;program day;Work 19, pp. 5–6 | Work 20, p. 3 | Work 28, p. 8;2026-11-26;proposal;4, 6, 8, 10
+F100;Actual value of the baseline on day 20;open;%;Work 19, pp. 5–6 | Work 28, p. 8;2026-11-26;open;6, 8, 10
+F101;Overall target for the branch on day 120;68;% of applicable steps;Work 19, pp. 5–6 | Work 20, p. 3 | Work 28, p. 8, K6;2026-11-26;proposal;6, 8, 10
+F102;Target for general cargo on day 120;84;% of applicable steps;Work 19, pp. 5–6 | Work 20, p. 3 | Work 28, p. 8, K6;2026-11-26;proposal;6, 8, 10
+F103;Target for standard products on day 365;95;% of applicable steps;Work 19, p. 6 | Work 20, p. 3 | Work 28, p. 8, K6;2026-11-26;proposal;6, 8, 10
+F104;Day of the decision on the branch pilot;120;program day;Work 19, pp. 6–7 | Work 20, p. 3;2026-11-26;proposal;6, 8, 10
+F105;Day of the proposed network proof;365;program day;Work 19, pp. 6 and 14 | Work 28, p. 8;2026-11-26;proposal;6, 8, 10
+F106;Orientation values on day 60;about 40 | about 55;% of applicable steps;Work 19, p. 6;2026-11-26;proposal;6, 10
+F107;Orientation values on day 90;about 55 | about 72;% of applicable steps;Work 19, p. 6;2026-11-26;proposal;6, 10
+F108;Steps in the measurement contract for the branch;8;step types;Work 19, p. 5 | Work 28, p. 8;2026-11-26;proposal;4, 6, 7
+F109;Formula of the share without manual work;100 × steps without manual work / all applicable steps;%;Work 19, p. 5 | Work 21, review guide pp. 5–6 | Work 28, p. 8;2026-11-26;proposal;4, 6, 7
+F110;Service controls beside the share without manual work;4;controls;Work 19, p. 5;2026-11-26;proposal;6, 8
+F111;Credible evidence in the infrastructure draft;at least 98;% of applicable scored steps;Work 28, p. 8, K7;2026-12-01;proposal;6, 8, 10
+F112;Standard chain without re-keying by day 365;at least 85;% of eligible standard shipments;Work 28, p. 8, K5;2026-12-01;proposal;6, 7, 8
+F113;Proofs before the first regional order;4;proofs;Work 28, pp. 5–6, 9 and 48, Table 9.1;2026-12-01;proposal;7, 8, 10
+F114;Pilot scope of the IT workplace;80–150;users;Work 28, p. 5;2026-12-01;proposal;7, 10
+F115;AI assistant licenses in the IT pilot;25;licenses;Work 28, pp. 5 and 27 | Work 1, p. 16;2026-12-01;proposal;7, 10
+F116;Shipments forwarded once in the IT base scenario of Work 28 (model case of the work, not the case companies);550,000;shipments per year;Work 28, pp. 2, 26 and 40;2026-12-01;model;2, 7, 9, 10
+F117;Licensed workforce in the IT base scenario of Work 28 (model case of the work);2,650;people;Work 28, p. 26, A01;2026-12-01;model;7, 9, 10
+F118;Fee events per unique shipment in the IT base scenario of Work 28;1.10;events per shipment;Work 28, pp. 26 and 40;2026-12-01;model;7, 9
+F119;Mapping of shipments to fee classes to be reviewed;50;shipments;Work 28, pp. 2 and 6;2026-12-01;proposal;7, 9, 10
+F120;Successful end-to-end checks per branch and critical node;99.90 | 99.95;% per month;Work 28, p. 8, K1;2026-12-01;proposal;7, 10
+F121;Phishing-resistant multi-factor authentication at wave exit;100 | at least 99;% of identities;Work 28, p. 8, K2;2026-12-01;proposal;7, 10
+F122;First controlled invoice in the recovery test;72;hours;Work 28, p. 8, K3;2026-12-01;proposal;7, 10
+F123;Urgent incidents with on-time response;at least 95;% of priority 1 incidents;Work 28, p. 8, K8;2026-12-01;proposal;7, 10
+F124;EN · VBA modules in the beta package;7;modules;Work 17, beta ZIP, 06_CargoVault/modCV_*.bas | 10_Verification/Verification_Report.md, § 2;2026-11-25;sourced;8
+F125;EN · Physical VBA source lines;3,223;lines;Work 17, beta ZIP, 06_CargoVault/modCV_*.bas | 10_Verification/Verification_Report.md, § 2;2026-11-25;sourced;8
+F126;EN · VBA lines without blank lines;3,010;lines;Work 17, beta ZIP, 06_CargoVault/modCV_*.bas;2026-11-25;sourced;8
+F127;EN · Documented VBA procedures;183;procedures;Work 17, beta ZIP, 10_Verification/Verification_Report.md, § 2;2026-11-25;sourced;8
+F128;EN · Power Query queries;13;queries;Work 17, beta ZIP, 07_Cockpit/*.m | 10_Verification/Verification_Report.md, § 3;2026-11-25;sourced;7, 8
+F129;EN · Formulas in the cockpit workbook;2,522;formula cells;Work 17, beta ZIP, 07_Cockpit/Every_Number_Cockpit.xlsx, worksheets | 10_Verification/Verification_Report.md, § 3;2026-11-25;sourced;8
+F130;EN · Model months, key figures and independent computation paths;3 | 12 | 2;months | key figures per month | computation paths;Work 17, beta ZIP, 10_Verification/Verification_Report.md, § 1;2026-11-25;sourced;4, 8
+F131;EN · Matching key figure values;36;comparison values;Work 17, beta ZIP, 10_Verification/Verification_Report.md, § 1;2026-11-25;sourced;8
+F132;EN · Package files reproduced byte for byte;27;files;Work 17, beta ZIP, 10_Verification/Verification_Report.md, § 2;2026-11-25;sourced;8
+F133;EN · Regular model import files;159;files;Work 17, beta ZIP, 10_Verification/Verification_Report.md, §§ 1–2;2026-11-25;model;8
+F134;EN · Error case file groups for static matching;12;model cases;Work 17, beta ZIP, 09_Sample_Data/expected_results/import_tests.csv | 10_Verification/Verification_Report.md, § 2;2026-11-25;sourced;8
+F135;EN · Entries in the pilot test register;51;cases;Work 17, beta ZIP, 10_Verification/Pilot_Test_Register.csv and Verification_Report.md, § 6;2026-11-25;sourced;4, 8
+F136;PD · Worksheets in the workbook sent;31;sheets;Work 18, ProofOfDelivery.xlsx, attachment to Letter 18, xl/workbook.xml;2026-11-25;sourced;8
+F137;PD · Formula cells in the workbook sent;471,752;formula cells;Work 18, ProofOfDelivery.xlsx, attachment to Letter 18, xl/worksheets/ | test report, workbook 1.0, § 1;2026-11-25;sourced;8
+F138;PD · Macros and array formulas in the workbook sent;0 | 0;macro projects | array formulas;Work 18, ProofOfDelivery.xlsx, attachment to Letter 18, ZIP/XML structure | test report, workbook 1.0, § 1;2026-11-25;sourced;8
+F139;PD · Formula and check cases from the test plan, passed;84 of 84;cases;Work 18, Testbericht_Proof_of_Delivery_Mappe_1.0.md, § 1;2026-11-25;sourced;4, 8
+F140;PD · Counter-checks and additional cases passed;35 of 35 | 3 of 3;cases;Work 18, Testbericht_Proof_of_Delivery_Mappe_1.0.md, §§ 1 and 3;2026-11-25;sourced;8
+F141;PD · Values compared;30,949;check values;Work 18, Testbericht_Proof_of_Delivery_Mappe_1.0.md, §§ 1 and 3;2026-11-25;sourced;8
+F142;PD · Deviations after correction of the test plan;0;deviations;Work 18, Testbericht_Proof_of_Delivery_Mappe_1.0.md, §§ 1 and 4;2026-11-25;sourced;8
+F143;PD · Excel errors in stored cell types;0;error cells;Work 18, ProofOfDelivery.xlsx, attachment to Letter 18 | test report, workbook 1.0, § 1;2026-11-25;sourced;8
+F144;PD · Duration of a full recalculation at full model load;about 3;seconds;Work 18, test report, workbook 1.0, §§ 1, 3 and 5;2026-11-25;model;8
+F145;PD · Excel acceptance and continuation of the key figures;open;acceptance status;Work 18, test report, workbook 1.0, §§ 6–7;2026-11-25;open;8
+F146;CT · Python source lines of the control tower;3,616;lines;Work 19, Build Kit 4.0.2, control_tower/**/*.py | RELEASE_4.0.2.md, file list;2026-11-26;sourced;8
+F147;CT · Python test lines of the control tower;1,559;lines;Work 19, Build Kit 4.0.2, tests/**/*.py | RELEASE_4.0.2.md, file list;2026-11-26;sourced;8
+F148;CT · HTML prototypes with separate line count;2 | 1,849;files | lines;Work 19, package, 02_Exhibit_A_Landscape_Map.html and 03_Exhibit_B_Control_Tower.html;2026-11-26;sourced;7, 8
+F149;CT · Registered automated tests;69;test cases;Work 19, Build Kit 4.0.2, RELEASE_4.0.2.md, release checks;2026-11-26;sourced;8
+F150;CT · Automated tests passed;68;test cases;Work 19, Build Kit 4.0.2, RELEASE_4.0.2.md, release checks;2026-11-26;sourced;8
+F151;CT · Skipped tests;1;test case;Work 19, Build Kit 4.0.2, RELEASE_4.0.2.md, release checks;2026-11-26;sourced;8
+F152;CT · Files checked and consistency findings;53 | 0;files | consistency issues;Work 19, Build Kit 4.0.2, RELEASE_4.0.2.md, release checks;2026-11-26;sourced;8
+F153;CT · Shares in the model week;80.6 | 83.3 | 31.3;% of applicable steps;Work 19, Build Kit 4.0.2, BK06_Touchless_Engine.md, model week and first run;2026-11-26;model;6, 8
+F154;CT · Missing evidence for project steps in the model week;6.3;% of project steps;Work 19, Build Kit 4.0.2, BK06_Touchless_Engine.md, model week;2026-11-26;model;6, 8
+F155;CT · Run-time evidence for embedded platform logic;open;acceptance status;Work 19, Build Kit 4.0.2, RELEASE_4.0.2.md | BK07_Test_Plan.md | BK10, § 5;2026-11-26;open;8
+F156;WT · Requirements in the conformance package;8;requirements;Work 21, Annex_D_Review_Guide_for_WiseTech_2026-11.pdf, pp. 2–3 | requirements/requirements.csv;2026-11-27;sourced;7, 8, 10
+F157;WT · Acceptance criteria for conformance;42;criteria;Work 21, Annex_D_Review_Guide_for_WiseTech_2026-11.pdf, pp. 2–3 | requirements/acceptance-criteria.csv;2026-11-27;sourced;4, 8, 10
+F158;WT · Tests of the test pack;304;test cases;Work 21, conformance kit, README.md, contents and conformance kit;2026-11-27;sourced;8
+F159;WT · Gherkin feature descriptions;8;files;Work 21, conformance kit, tests/features/ | README.md, contents;2026-11-27;sourced;8
+F160;WT · Physical Python source lines of the reference check;4,341;lines;Work 21, conformance kit, src/cw1kit/**/*.py;2026-11-27;sourced;8
+F161;WT · Physical Python lines of the test files;2,015;lines;Work 21, conformance kit, tests/**/*.py;2026-11-27;sourced;8
+F162;WT · Metamorphic rules and deliberately faulty measurement variants;14 | 7;check rules | variants;Work 21, conformance kit, README.md, conformance kit | tests/test_mutants.py;2026-11-27;sourced;4, 8
+F163;WT · Operational acceptance and comparison with native measurement;open;acceptance status;Work 21, Annex D advisory note, pp. 4–6 | README.md, conformance kit;2026-11-27;open;8, 10
+F164;CC · Technical specifications in the work package;11;specifications;Work 22, ZIP, 00_Contents.txt and T0_README_v2.md, § 1;2026-11-27;sourced;7, 8
+F165;CC · Workbooks and simple planning formulas;2 | 36;workbooks | formula cells;Work 22, ZIP, T2_Carrier_Channel_Register_v2.xlsx and T10_Pilot_Plan_v2.xlsx, worksheets;2026-11-27;sourced;7, 8
+F166;CC · Draft of the agent checks;16;planned checks;Work 22, ZIP, T0_README_v2.md, § 1 | T7_Carrier_Desk_Agent_Spec_v2.md;2026-11-27;proposal;8
+F167;CC · Documents for international organizations;17;organizations;Work 22, ZIP, 00_Contents.txt and 04_Cover_Letters_Word/;2026-11-27;sourced;5, 7
+F168;CC · Carrier pilot duration;120;days;Work 22, The Carrier’s Easiest Yes, pp. 4 and 12–20 | T10_Pilot_Plan_v2.md;2026-11-27;proposal;6, 7, 10
+F169;CC · Process steps recorded in the carrier measurement contract;5;step types;Work 22, ZIP, T3_Measurement_Contract_v2.md, §§ 1 and 4;2026-11-27;proposal;4, 6, 7, 8
+F170;CC · Planned completion of the manual carrier sample;30;program day;Work 22, ZIP, T3_Measurement_Contract_v2.md, § 5 | T10_Pilot_Plan_v2.md;2026-11-27;proposal;6, 8, 10
+F171;CC · Reference software tests run and lines of code;none reported;test cases or source lines;Work 22, ZIP, 00_Contents.txt | T0_README_v2.md, §§ 1 and 7;2026-11-27;sourced;8
+F172;EQ · Edition 1.0, distinct automated checks;162;test cases;Work 23, package, Ed. 1.0, 06_IT_Kit/Architecture_and_Release_Checks.txt, § 8 | evidence/Tests_*.txt;2026-12;sourced;8
+F173;EQ · Edition 1.0, functional and web checks without the package verifier;158;test cases;Work 23, package, Ed. 1.0, 06_IT_Kit/Architecture_and_Release_Checks.txt, § 8 | evidence/Tests_*.txt;2026-12;sourced;8
+F174;EQ · Breakdown of the logs by check group;77 | 31 | 21 | 25 | 4 | 4;test cases;Work 23, package, Ed. 1.0, 06_IT_Kit/evidence/Tests_C1.txt, Tests_C2.txt, Tests_C3.txt, Tests_Portal.txt, Tests_Web.txt and Tests_Package_Verifier.txt;2026-12;sourced;8
+F175;EQ · Test count in pre-release RC2, superseded;103;test cases;this paper | Work 23, Ed. 1.0, 06_IT_Kit/Architecture_and_Release_Checks.txt, § 8;2026-12-02;sourced;8
+F176;EQ · Physical source lines of the reference implementation and the package verifier;6,556;lines;Work 23, package, Ed. 1.0, 06_IT_Kit/source/{model,c2,c3,portal,web}/ and package verifier in 06_IT_Kit/;2026-12;sourced;8
+F177;EQ · Scope and parallelism in the model load test;200 | 20;requests | parallel requests;Work 23, p. 8 | package, 06_IT_Kit/evidence/K02_Load_Test.json;2026-12;model;8
+F178;EQ · Errors in the model load test;0;errors;Work 23, package, Ed. 1.0, 06_IT_Kit/evidence/K02_Load_Test.json;2026-12;model;8
+F179;EQ · Response time figures in the model load test;496.1 | 1,893.0 | 3,948.1;milliseconds;Work 23, 06_IT_Kit/evidence/K02_Load_Test.json;2026-12;model;8
+F180;EQ · Target for visual response time;at least 90;% of complete eligible requests;Work 23, pp. 9–10 | Work 28, p. 8, K4;2026-11-29;proposal;6, 7, 8
+F181;EQ · Set of the most frequently booked legs;16;% of legs;Work 23, p. 7 | Work 28, p. 9;2026-11-29;model;6, 7, 9
+F182;EQ · Minimum lead time of valid tariffs;14;days;Work 23, p. 7;2026-11-29;proposal;6, 7
+F183;EQ · Cases for choosing the CargoWise path;2;acceptance cases;Work 23, pp. 9–10 | 03_CargoWise_Acceptance.txt;2026-11-29;proposal;4, 7, 8
+F184;EM · Development increments of the reference implementation;7;increments;Work 24, p. 30 | package v3, L03_CargoWise-M365-V2_C7_v2.zip;2026-11-30;sourced;5, 7, 8
+F185;EM · Python tests passed in the final run;1,554;test cases;Work 24, p. 30 | package v3, C7 v2, TESTS_RUN.md, ll. 3–8;2026-11-30;sourced;8
+F186;EM · Older test count in the acceptance sheet, superseded;1,486;test cases;Work 24, package v3, C7 v2, ACCEPTANCE.md, ll. 69–79 | TESTS_RUN.md, ll. 3–8;2026-11-30;sourced;8
+F187;EM · PowerShell checks passed;20;test cases;Work 24, package v3, C7 v2, TESTS_RUN.md, ll. 9–19;2026-11-30;sourced;8
+F188;EM · Branch coverage achieved in the logged Python run;100;%;Work 24, p. 30 | package v3, C7 v2, TESTS_RUN.md, ll. 7–8 and 358;2026-11-30;sourced;8
+F189;EM · Python source lines specifically counted;17,055;lines;Work 24, package v3, C7 v2, src/**/*.py and app/**/*.py;2026-11-30;sourced;8
+F190;EM · Physical Python test lines;19,594;lines;Work 24, package v3, C7 v2, tests/**/*.py;2026-11-30;sourced;8
+F191;EM · Run time of the logged Python test;143.67;seconds;Work 24, package v3, C7 v2, TESTS_RUN.md, ll. 7 and 383;2026-11-30;sourced;8
+F192;EM · Correct automatic assignments in a synthetic corpus;57 of 200;assignments per messages;Work 24, p. 30;2026-11-30;model;4, 8
+F193;EM · Harmful errors observed in the second synthetic corpus;0 of 100;errors per messages;Work 24, pp. 26, 30 and 40;2026-11-30;model;4, 8
+F194;EM · Scope of the pilot planning;8 | 5;weeks | gates;Work 24, pp. 27–28;2026-11-30;proposal;7, 8, 10
+F195;EM · Mutation evidence for the final state;open;current mutation test;Work 24, package v3, C7 v2, TESTS_RUN.md, ll. 193–195 | ACCEPTANCE.md, l. 77;2026-11-30;open;8
+F196;EO · Reference tests passed;348;test cases;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/TESTS_RUN.md, ll. 3–11;2026-11-30;sourced;8
+F197;EO · Branch coverage of the reference implementation;100;%;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/TESTS_RUN.md, l. 6;2026-11-30;sourced;8
+F198;EO · Rule mutants detected;47 of 47;mutants;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/RULE_MUTANTS.md, table and final line;2026-11-30;sourced;8
+F199;EO · Physical Python source lines of the reference implementation;3,216;lines;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/src/**/*.py;2026-11-30;sourced;8
+F200;EO · Physical Python test lines;2,092;lines;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/tests/**/*.py;2026-11-30;sourced;8
+F201;EO · Proposed stages of the order journey;7;steps;Work 25, pp. 3 and 5;2026-11-30;proposal;6, 7
+F202;EO · Proposed A0 proofs;2;acceptance cases;Work 25, pp. 8–9 and 12 | technical package, 03_Pilot_and_Acceptance.md;2026-11-30;proposal;7, 8
+F203;EO · Modeled effort up to the A0 test;about 11;working days;Work 25, p. 12;2026-11-30;model;8, 10
+F204;EH · Reference tests passed;113;test cases;Work 26, p. 6 | technical package, 07_Reference_Implementation/TESTS_RUN.md, §§ 1–3;2026-12-01;sourced;8
+F205;EH · Tests passed in the separate historical sketch;13;test cases;Work 26, technical package, 07_Reference_Implementation/TESTS_RUN.md, § 2;2026-12-01;sourced;8
+F206;EH · Branch coverage of the reference implementation;100;%;Work 26, p. 6 | technical package, 07_Reference_Implementation/COVERAGE.txt, total line;2026-12-01;sourced;8
+F207;EH · Rule mutants detected;56 of 56;mutants;Work 26, p. 6 | technical package, 07_Reference_Implementation/RULE_MUTANTS.md, result;2026-12-01;sourced;8
+F208;EH · Physical Python source lines of the reference implementation;2,083;lines;Work 26, technical package, 07_Reference_Implementation/src/**/*.py;2026-12-01;sourced;8
+F209;EH · Physical Python test lines;1,789;lines;Work 26, technical package, 07_Reference_Implementation/tests/**/*.py;2026-12-01;sourced;8
+F210;EH · Proposed H0 success checks and guardrails;2 | 21;checks | guardrails;Work 26, pp. 6 and 9–11 | technical package, 03_Pilot_and_Acceptance.md;2026-12-01;proposal;7, 8
+F211;EH · Open decisions for the trial;15;decisions;Work 26, p. 10 and the package’s decision register;2026-12-01;sourced;8, 10
+F212;WD · Reference tests registered and passed;398;test cases;Work 27, pp. 6 and 11 | technical package, 07_Reference_Implementation/TESTS_RUN.md, result;2026-12-01;sourced;8
+F213;WD · Branch coverage of the reference implementation;100;%;Work 27, pp. 6 and 11 | technical package, 07_Reference_Implementation/TESTS_RUN.md, total line;2026-12-01;sourced;8
+F214;WD · Rule mutants detected;108 of 108;mutants;Work 27, pp. 6 and 11 | technical package, 07_Reference_Implementation/RULE_MUTANTS.md, result;2026-12-01;sourced;8
+F215;WD · Physical Python source lines of the reference implementation;2,429;lines;Work 27, technical package, 07_Reference_Implementation/src/**/*.py;2026-12-01;sourced;8
+F216;WD · Physical Python test lines;2,267;lines;Work 27, technical package, 07_Reference_Implementation/tests/**/*.py;2026-12-01;sourced;8
+F217;WD · Decision rights and role profiles in the draft;15 | 25;rights | profiles;Work 27, pp. 1, 4 and 6;2026-12-01;sourced;7, 8, 10
+F218;WD · Modeled total effort of the pilot;about 84.5;person-days;Work 27, pp. 1, 7 and 11;2026-12-01;model;8, 10
+F219;WD · Acceptance cases for the pilot decision;5 plus 1;cases plus failover drill;Work 27, p. 9 | technical package, 03_Pilot_and_Acceptance.md;2026-12-01;proposal;4, 8
+F220;Total of the main automated tests that can be delimited for comparison;2,948;test cases;Work 19, RELEASE_4.0.2.md | Work 21, README.md | Work 23, architecture and test logs § 8 | Works 24–27, TESTS_RUN.md;2026-12-02;sourced;8
+F221;Work packages with reference software or a standalone calculating core tool;9;packages;this paper, Section 8.1, Table 9 | package inventory of Works 17–19 and 21–27;2026-12-02;sourced;8
+F222;Documented operational go-lives of the ten proposed work packages;open;go-lives;this paper, Section 8.2 | Works 17–19, 21–27, acceptance and test documents;2026-12-02;open;4, 8, 10
+F223;Article on the nontransferable duties of a Swiss board (box in Section 3.5);716a;article, SR 220;https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/html/fedlex-data-admin-ch-eli-cc-27-317-321-377-20261001-de-html.html;2026-10-01;sourced;3
+F224;Principal operating location and import desk of Kinward Freight;Houston, Texas;place;Section 2.3, case specification;2026-12-02;model;2, 10
+F226;Shipper portal of Kinward Freight for authorized users;Verified shipment status;system;Section 2.3, case specification;2026-12-02;model;2, 7
+F227;Effective date of the US rule on importers of record;2027-01-05;date;https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22735.htm;2026-11-06;sourced;2, 10
+F228;Latest date for full compliance of customs brokers granted delayed compliance under 19 CFR §111.29;2027-05-06;date;https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22735.htm;2026-11-06;sourced;2, 10
+F229;EN · Worksheets of the cockpit;26;sheets;Work 17, beta ZIP, 07_Cockpit/Every_Number_Cockpit.xlsx, xl/workbook.xml;2026-11-25;sourced;8
+F230;PD · Total of logged primary, counter and additional cases;122;cases;Work 18, test report, workbook 1.0, § 1;2026-11-25;sourced;8
+F231;CT · Formula cells in the delivery scope;not applicable;formula cells;Work 19, Build Kit 4.0.2, BK03–BK06 and RELEASE_4.0.2.md;2026-11-26;sourced;8
+F232;WT · Formula cells in the delivery scope;not applicable;formula cells;Work 21, conformance package, package contents and conformance kit, README.md;2026-11-27;sourced;8
+F233;EQ · Formula cells in the delivery scope;not applicable;formula cells;Work 23, IT kit, 06_IT_Kit/source and Architecture_and_Release_Checks.txt;2026-12;sourced;8
+F234;EM · Formula cells in the delivery scope;not applicable;formula cells;Work 24, technical package C7 v2, src and app;2026-11-30;sourced;8
+F235;EO · Formula cells in the delivery scope;not applicable;formula cells;Work 25, technical package Ed. 1.2, 07_Reference_Implementation/;2026-11-30;sourced;8
+F236;EH · Formula cells in the delivery scope;not applicable;formula cells;Work 26, technical package Ed. 1.0, 07_Reference_Implementation/;2026-12-01;sourced;8
+F237;WD · Formula cells in the delivery scope;not applicable;formula cells;Work 27, technical package Ed. 1.0, 07_Reference_Implementation/;2026-12-01;sourced;8
+F238;WT · License of the conformance package;Apache 2.0;license;Work 21, conformance kit, LICENSE and NOTICE;2026-11-27;sourced;7, 8
+F239;CT · Form of the log check in the model week;3;warnings;Work 19, Build Kit 4.0.2, BK06, model week and first run;2026-11-26;model;8
+F240;Scope of Work 1 · Working with an AI assistant;60;PDF pages;Work 1, cover and printed p. 60;2026-11-14;sourced;5
+F241;Scope of Work 2 · Every Shipment Counts;65;PDF pages;Work 2, cover and printed p. 65;2026-11-14;sourced;5
+F242;Scope of Work 3 · Every Handoff Counts;65;PDF pages;Work 3, cover and printed p. 65;2026-11-14;sourced;5
+F243;Scope of Work 4 · Every Promise Counts;59;PDF pages;Work 4, cover and printed p. 59;2026-11-14;sourced;5
+F244;Scope of Work 5 · Back to Thursday;85;PDF pages;Work 5, cover and printed p. 85;2026-11-20;sourced;5
+F245;Scope of Work 6 · The License to Sell;107;PDF pages;Work 6, cover and printed p. 107;2026-11-20;sourced;5
+F246;Scope of Work 7 · Every Dollar Counts;108;PDF pages;Work 7, cover and printed p. 108;2026-11-20;sourced;5
+F247;Scope of Work 8 · The Other Half;110;PDF pages;Work 8, cover and printed p. 110;2026-11-20;sourced;5
+F248;Scope of Work 9 · Owned for the Long Run;27;PDF pages;Work 9, cover, printed pp. 2–26 and unnumbered final page;2026-11-14;sourced;5
+F249;Scope of Work 10 · The Easiest Yes;23;PDF pages;Work 10, cover and printed p. 23;2026-11-15;sourced;5
+F250;Scope of Work 11 · The Unlucky Investor;20;PDF pages;Work 11, version sent, cover and printed p. 20;2026-11-18;sourced;5
+F251;Scope of Work 12 · The Forwarder That Comes Next;13;PDF pages;Work 12, file unpaginated, PDF pages 1–13;2026-11-20;sourced;5
+F252;Scope of Work 13 · Ahead of the Curve;58;PDF pages;Work 13, cover and printed p. 58;2026-11-16;sourced;5
+F253;Scope of Work 14 · The Long Haul;41;PDF pages;Work 14, cover and printed p. 41;2026-11-16;sourced;5
+F254;Scope of Work 15 · Solved Here. Shared Everywhere.;50;PDF pages;Work 15, cover and printed p. 50;2026-11-17;sourced;5
+F255;Scope of Work 16 · Twelve Loads;38;PDF pages;Work 16, cover and printed p. 38;2026-11-24;sourced;5
+F256;Scope of Work 17 · Every Number Has a Home;11;PDF pages;Work 17, guide, cover and printed p. 11;2026-11-25;sourced;5
+F257;Scope of Work 19 · Run It Like a Shipment;19;PDF pages;Work 19, guide, cover and printed p. 19;2026-11-26;sourced;5
+F258;Scope of Work 20 · From Case Study to Co-Author;39 | 6 | 6;PDF pages;Work 20, cover and printed pp. 1–38 | memo pp. 1–6 | Annexes C1–C4 pp. 1–6;2026-11-27;sourced;5
+F259;Scope of Work 21 · Annex D;9 | 7;PDF pages;Work 21, WiseTech review guide and internal memo, covers and printed pp. 9 and 7;2026-11-27;sourced;5
+F260;Scope of Work 22 · Carrier communication;23 | 32;PDF pages;Work 22, The Carrier’s Easiest Yes, cover and printed p. 23 | Closing the Long Tail, cover and printed pp. 1–29;2026-11-27;sourced;5
+F261;Scope of Work 23 · Every Quote Has a Home;12;PDF pages;Work 23, leadership brief, cover and printed p. 12;2026-11-29;sourced;5
+F262;Scope of Work 24 · Every Message Has a Home;42;PDF pages;Work 24, cover and printed p. 42;2026-11-30;sourced;5
+F263;Scope of Work 25 · Every Order Has a Home;13;PDF pages;Work 25, leadership brief, cover and printed p. 13;2026-11-30;sourced;5
+F264;Scope of Work 26 · Every Handoff Has a Home;12 | 8;PDF pages;Work 26, leadership brief pp. 1–12 | prospectus pp. 1–8;2026-12-01;sourced;5
+F265;Scope of Work 27 · Who Decides Next?;11;PDF pages;Work 27, leadership brief pp. 1–11;2026-12-01;sourced;5
+F266;Scope of Work 28 · Technology Architecture and Procurement Plan;63;PDF pages;Work 28, cover and printed p. 63;2026-12-01;sourced;5
+F267;The Easiest Yes · Upper limit of avoidable extra costs;576,000;USD per year;Work 10, Chapters 1 and 2;2026-11-15;model;6, 9
+F268;The Easiest Yes · Gross profit from ten new accounts with 500 containers each;about 1.25 million;USD per year;Work 10, Chapters 1 and 2;2026-11-15;model;6, 9
+F269;The Easiest Yes · Gross profit per container;about 250;USD;Work 10, Chapter 2;2026-11-15;model;6, 9
+F270;Volume 2 · A call on Thursday: gross profit of the shipment before;250;USD;Work 2 | Work 10;2026-11-14;model;9
+F271;Volume 2 · A call on Thursday: result after;loss of 20;USD;Work 2 | Work 10;2026-11-14;model;9
+F272;Volume 7 · Quote for three transformers;1.5 million;USD;Work 8 | Work 12, Section 7;2026-11-20;model;9
+F273;Volume 7 · Gross profit of this quote;250,000;USD;Work 8 | Work 12, Section 7;2026-11-20;model;9
+F274;Volume 7 · Amount remaining after planning and waiting time;40,000;USD;Work 8 | Work 12, Section 7;2026-11-20;model;9
+F275;WD · Cost of avoidable demurrage cases;1,500;USD per month;Work 27, p. 5;2026-12-01;model;9
+F276;WD · Time spent on exceptions;200;minutes per week;Work 27, p. 5;2026-12-01;model;9
+F277;WD · Cash freed once by billing two days earlier;about 13,000;USD;Work 27, p. 5;2026-12-01;model;9
+F278;Work 28 · Gross IT cost cap for Houston in the procurement model of the work (2,650 people, 550,000 shipments);1.2 million;USD;Work 28, p. 1;2026-12-01;proposal;9, 10
+F279;Existing IT spending offset in the Work 28 model;None applied;;Work 28, p. 2;2026-12-01;model;9
+F280;CT · Price of Power BI Pro;14;USD per person and month, billed annually;Work 19, Chapter 6, note 2;2026-11-26;sourced;9
+F281;Upper bound of the ceiling if Finance releases every invoice individually;87.5;% of process steps;this paper, Section 6.3;2026-12-02;model;6, 10
+F282;Upper bound of the ceiling for imports if the customs release is also reserved;75;% of process steps;this paper, Section 6.3;2026-12-02;model;6, 10
+F283;Source lines in eight packages;42,519;lines;Sum of F125, F146, F160, F176, F189, F199, F208, F215;2026-12-02;sourced;1, 8
+F284;Scope of all 28 works;1,242;PDF pages;List of works (Appendix A);2026-12-02;sourced;1, 4, 5
+F285;Interfaces between the packages;18;interfaces;this paper, Section 7.3 | Appendix B;2026-12-02;sourced;7
+F286;Of which specified;13;interfaces;this paper, Section 7.3 | Appendix B;2026-12-02;sourced;7
+F287;Interfaces tested jointly;0;interfaces;this paper, Section 7.3 | Appendix B;2026-12-02;sourced;7, 8
+F288;Contradictions and tensions between the works;41;entries;this paper, Section 8.3;2026-12-02;sourced;8
+F289;Budget for wave 1;open;USD;this paper, Sections 9.2 and 10.2;2026-12-02;open;9, 10
+F290;Effort of the roles for wave 1;open;person-days;this paper, Section 9.2;2026-12-02;open;9, 10
+F291;Share of electronic bills of lading and sea waybills in container shipping, 2022;2.1;% of documents;FIATA, FIT Alliance, https://fiata.org/fit-alliance/;2026-12-02;sourced;2
+F292;Usable responses to the 2026 survey on electronic bills of lading;190;responses;ICC (2026);2026-10-21;sourced;2
+F293;Respondents using electronic bills of lading;51.1;% of respondents;ICC (2026);2026-10-21;sourced;2
+F294;Respondents using electronic bills of lading exclusively;11.2;% of respondents;ICC (2026);2026-10-21;sourced;2
+F295;Convoy, digital freight broker: valuation in 2022;3.8 billion;USD;Work 12, Section 2;2026-11-20;sourced;2
+F296;Business of a Delaware corporation managed by or under the direction of its board;§141(a);section, 8 Del. C.;https://delcode.delaware.gov/title8/c001/sc004/index.html#141;2026-12-02;sourced;3, 10
+F297;Officer duties set in the bylaws or by board resolution;§142(a);section, 8 Del. C.;https://delcode.delaware.gov/title8/c001/sc004/index.html#142;2026-12-02;sourced;3, 10
+F298;"Oversight liability requires bad faith; two routes, knowledge of the failure";911 A.2d 362;reporter citation;Stone v. Ritter (Del. 2006) | https://courts.delaware.gov/Opinions/Download.aspx?id=84060;2006-11-06;sourced;3, 10
+F299;Board-level reporting on a risk essential to the business;212 A.3d 805;reporter citation;Marchand v. Barnhill (Del. 2019) | https://courts.delaware.gov/Opinions/Download.aspx?id=291200;2019-06-18;sourced;3, 10
+F300;Delegation of management by the board of a Swiss stock corporation unless the articles of association provide otherwise (box in Section 3.5);716b paras. 1 and 2;article, SR 220;https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/html/fedlex-data-admin-ch-eli-cc-27-317-321-377-20261001-de-html.html;2026-10-01;sourced;3
+F301;PD · Host cases for the acceptance in Excel: import 9, edit log 6, snapshot 4, monthly report 3, environment 3;25;cases;Work 18, Testbericht_Proof_of_Delivery_Mappe_1.0.md, § 6 | T4 test plan v2, cases I01–I09, L01–L06, S01–S04, M01–M03, E01–E03;2026-11-25;sourced;8
+F302;Test IDs recorded in the kit to this paper for the same code (type check of EQ, reference check of EN, WT with the optional HTTP extra);2,951;test IDs;Kit to this paper, 04_Verification/expected_counts.json and run_all_2026-12-02.json;2026-12-02;sourced;8
+CF01;Founding year of Kinward Freight;2018;year;Section 2.3, case specification;2026-12-02;model;2
+CF02;Businesses of Kinward;Social platform, digital advertising, marketplace for independent merchants, connected devices;businesses;Section 2.3, case specification;2026-12-02;model;2
+CF03;Shipments handled by Kinward Freight in fiscal 2025, each counted once across all modes;52,000;shipments;Section 2.3, case specification;2026-12-02;model;2
+CF04;Countries of origin or destination of Kinward Freight's shipments in fiscal 2025;18;countries;Section 2.3, case specification;2026-12-02;model;2
+CF05;Gross revenue of Kinward Freight in fiscal 2025, including purchased transportation and billings to group device programs, before group consolidation;78 million;USD;Section 2.3, case specification;2026-12-02;model;2
+CF06;"Share of marketplace merchants in active shipper accounts in fiscal 2025; shares of shipments and revenue open";96;%;Section 2.3, case specification;2026-12-02;model;2
+CF07;Board and executive roles of each case corporation;"Own board and executive roles; audit and risk committee of Kinward reviews and recommends";governance;Section 2.3, case specification;2026-12-02;model;2, 3, 10
+CF08;Export desk of Kinward Freight;"Duisburg, Germany; branch of Kinward Freight, Inc.";place;Section 2.3, case specification;2026-12-02;model;2, 10
+CF09;Year in which Kinward Freight adopted Microsoft 365;2019;year;Section 2.3, case specification;2026-12-02;model;2, 7

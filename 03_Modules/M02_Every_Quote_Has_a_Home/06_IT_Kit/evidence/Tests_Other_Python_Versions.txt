@@ -1,0 +1,12 @@
+Python 3.11.15
+  model: Ran 77 tests in 0.958s  OK 
+  c2: Ran 31 tests in 1.334s  OK 
+  c3: Ran 21 tests in 0.699s  OK 
+  portal: Ran 25 tests in 9.823s  OK 
+
+Python 3.13.18
+  model: Ran 77 tests in 1.182s  OK 
+  c2: Ran 31 tests in 1.446s  OK 
+  c3: Ran 21 tests in 0.536s  OK 
+  portal: Ran 25 tests in 9.307s  OK 
+

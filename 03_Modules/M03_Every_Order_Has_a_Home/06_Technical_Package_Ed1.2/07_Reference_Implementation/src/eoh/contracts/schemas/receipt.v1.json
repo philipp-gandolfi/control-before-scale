@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/receipt.v1.json",
+  "title": "Receipt",
+  "description": "One inbound order message and what intake did with it. Message IDs are transport keys only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "channel",
+    "transport_key",
+    "received_at",
+    "sender",
+    "customer_order_id",
+    "disposition",
+    "order_ref",
+    "facts"
+  ],
+  "properties": {
+    "contract": {
+      "const": "receipt.v1"
+    },
+    "channel": {
+      "enum": [
+        "portal",
+        "edi",
+        "email"
+      ]
+    },
+    "transport_key": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "received_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "sender": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "customer_order_id": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "new_order",
+        "clarification",
+        "duplicate",
+        "duplicate_of_amendment",
+        "amendment_proposed",
+        "unresolved",
+        "retry"
+      ]
+    },
+    "order_ref": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "facts": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/facts"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quote_id",
+        "quote_edition",
+        "origin",
+        "destination",
+        "delivery_to",
+        "lines"
+      ],
+      "properties": {
+        "quote_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[ -~]{1,80}$",
+              "description": "Printable ASCII reference"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote_edition": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}[A-Z2-9]{3}$",
+          "description": "UN/LOCODE after the approved alias list"
+        },
+        "delivery_to": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_no",
+        "containers",
+        "equipment",
+        "ready_date",
+        "pickup"
+      ],
+      "properties": {
+        "line_no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "containers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "equipment": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        },
+        "ready_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "pickup": {
+          "type": "string",
+          "pattern": "^[ -~]{1,80}$",
+          "description": "Printable ASCII reference"
+        }
+      }
+    }
+  }
+}

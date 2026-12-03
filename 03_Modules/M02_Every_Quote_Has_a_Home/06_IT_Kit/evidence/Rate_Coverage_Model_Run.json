@@ -1,0 +1,187 @@
+{
+  "model": true,
+  "policy_revision": "MODEL-COVERAGE-1",
+  "catalog_revision": "MODEL-CATALOG-3",
+  "checked_at": "2026-11-29T12:00:00+00:00",
+  "window": {
+    "from": "2025-11-30",
+    "through": "2026-11-29"
+  },
+  "rule": {
+    "top_legs_pct": "16",
+    "lead_days": 14,
+    "escalation_days": 7,
+    "ties_at_cutoff": "included"
+  },
+  "legs_total": 9,
+  "legs_in_scope": 3,
+  "bookings": 3,
+  "bookings_on_policy_legs": 2,
+  "bookings_on_policy_legs_pct": "66.67",
+  "legs_meeting_rule": 0,
+  "policy_met": false,
+  "legs": [
+    {
+      "leg": "DEST-USHOU-40HC",
+      "description": "Terminal and import services in Houston, 40-foot high cube",
+      "owner": "MODEL-HOUSTON-PRICING",
+      "bookings": 2,
+      "inquiries": 9,
+      "blocked_inquiries": 1,
+      "status": "RENEW",
+      "coverage_status": "RENEW",
+      "notify": [
+        "MODEL-HOUSTON-PRICING"
+      ],
+      "escalation": null,
+      "exception": null,
+      "checks": [
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-DOOR",
+          "charge": "DESTINATION",
+          "status": "RENEW",
+          "covered_until": "2026-12-07T00:00:00+00:00",
+          "days_left": "7.5",
+          "engine_result": "DOOR-DEST-1",
+          "rates": [
+            "DOOR-DEST-1"
+          ]
+        },
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-PORT",
+          "charge": "DESTINATION",
+          "status": "RENEW",
+          "covered_until": "2026-12-07T00:00:00+00:00",
+          "days_left": "7.5",
+          "engine_result": "DEST-1",
+          "rates": [
+            "DEST-1"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": "ORIGIN-DEHAM-40HC",
+      "description": "Terminal and export services in Hamburg, 40-foot high cube",
+      "owner": "MODEL-ORIGIN-PRICING",
+      "bookings": 2,
+      "inquiries": 9,
+      "blocked_inquiries": 0,
+      "status": "RENEW",
+      "coverage_status": "RENEW",
+      "notify": [
+        "MODEL-ORIGIN-PRICING"
+      ],
+      "escalation": null,
+      "exception": null,
+      "checks": [
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-DOOR",
+          "charge": "ORIGIN",
+          "status": "RENEW",
+          "covered_until": "2026-12-08T00:00:00+00:00",
+          "days_left": "8.5",
+          "engine_result": "DOOR-ORIGIN-1",
+          "rates": [
+            "DOOR-ORIGIN-1"
+          ]
+        },
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-PORT",
+          "charge": "ORIGIN",
+          "status": "RENEW",
+          "covered_until": "2026-12-08T00:00:00+00:00",
+          "days_left": "8.5",
+          "engine_result": "ORIGIN-1",
+          "rates": [
+            "ORIGIN-1"
+          ]
+        }
+      ]
+    },
+    {
+      "leg": "SEA-DEHAM-USHOU-40HC",
+      "description": "Ocean freight Hamburg to Houston, 40-foot high cube",
+      "owner": "MODEL-OCEAN-PRICING",
+      "bookings": 2,
+      "inquiries": 9,
+      "blocked_inquiries": 0,
+      "status": "RENEW",
+      "coverage_status": "RENEW",
+      "notify": [
+        "MODEL-OCEAN-PRICING"
+      ],
+      "escalation": null,
+      "exception": null,
+      "checks": [
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-DOOR",
+          "charge": "SEA",
+          "status": "RENEW",
+          "covered_until": "2026-12-08T00:00:00+00:00",
+          "days_left": "8.5",
+          "engine_result": "DOOR-SEA-1",
+          "rates": [
+            "DOOR-SEA-1"
+          ]
+        },
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-PORT",
+          "charge": "SEA",
+          "status": "RENEW",
+          "covered_until": "2026-12-08T00:00:00+00:00",
+          "days_left": "8.5",
+          "engine_result": "SEA-1",
+          "rates": [
+            "SEA-1"
+          ]
+        },
+        {
+          "tariff": "MODEL-ALPHA",
+          "product": "HAM-HOU-FCL-PORT",
+          "charge": "SEA",
+          "status": "RENEW",
+          "covered_until": "2026-12-08T00:00:00+00:00",
+          "days_left": "8.5",
+          "engine_result": "SEA-A-1",
+          "rates": [
+            "SEA-A-1"
+          ]
+        }
+      ]
+    }
+  ],
+  "watch_list": [
+    {
+      "leg": "DELIVERY-USHOU-AREA-40HC",
+      "description": "Delivery from the Houston port to the Houston area, 40-foot high cube",
+      "owner": "MODEL-HOUSTON-PRICING",
+      "bookings": 0,
+      "inquiries": 3,
+      "blocked_inquiries": 3,
+      "status": "GAP",
+      "coverage_status": "GAP",
+      "notify": [],
+      "escalation": null,
+      "exception": null,
+      "checks": [
+        {
+          "tariff": "STANDARD",
+          "product": "HAM-HOU-FCL-DOOR",
+          "charge": "DELIVERY",
+          "status": "GAP",
+          "covered_until": null,
+          "days_left": null,
+          "engine_result": "COVERAGE_GAP_ONCARRIAGE",
+          "rates": []
+        }
+      ]
+    }
+  ]
+}

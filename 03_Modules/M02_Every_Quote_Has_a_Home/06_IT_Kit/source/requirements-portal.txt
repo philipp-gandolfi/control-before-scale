@@ -1,0 +1,5 @@
+-r requirements-c2.txt
+fastapi==0.136.3
+starlette==1.10.0
+uvicorn==0.38.0
+httpx==0.28.1

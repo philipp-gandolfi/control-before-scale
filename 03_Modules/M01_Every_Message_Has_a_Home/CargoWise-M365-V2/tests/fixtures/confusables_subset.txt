@@ -1,0 +1,9 @@
+# Synthetic test subset in the file format of TR39 confusables.txt. This is NOT the Unicode data file.
+# The production table is the pinned Unicode 18.0.0 file (open item O5 in README.md).
+0405 ;	0053 ;	MA	# CYRILLIC CAPITAL LETTER DZE -> S
+0421 ;	0043 ;	MA	# CYRILLIC CAPITAL LETTER ES -> C
+0410 ;	0041 ;	MA	# CYRILLIC CAPITAL LETTER A -> A
+0412 ;	0042 ;	MA	# CYRILLIC CAPITAL LETTER VE -> B
+041E ;	004F ;	MA	# CYRILLIC CAPITAL LETTER O -> O
+0399 ;	0049 ;	MA	# GREEK CAPITAL LETTER IOTA -> I
+039F ;	004F ;	MA	# GREEK CAPITAL LETTER OMICRON -> O

@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/form.spec.ts:64:1 › a customer gets a firm quote and books it with the keyboard alone (2.8s)
+  ✓  2 tests/form.spec.ts:119:1 › a guest gets the standard tariff, follows the alternative and is sent to onboarding (1.8s)
+  ✓  3 tests/form.spec.ts:151:1 › mistakes are named, linked to their fields and announced (915ms)
+  ✓  4 tests/form.spec.ts:174:1 › on a phone, the project budget fits the screen without sideways scrolling (1.1s)
+
+  4 passed (8.5s)

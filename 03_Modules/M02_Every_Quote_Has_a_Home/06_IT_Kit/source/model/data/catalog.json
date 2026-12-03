@@ -1,0 +1,100 @@
+{
+  "revision": "MODEL-CATALOG-3",
+  "currency": "USD",
+  "organizations": [
+    "MODEL-ALPHA",
+    "MODEL-BETA"
+  ],
+  "products": {
+    "HAM-HOU-FCL-PORT": {
+      "name": "Hamburg → Houston",
+      "scope": "FCL 40HC · port to port",
+      "unit": "Container",
+      "max_units": 10,
+      "required_charges": [
+        "SEA",
+        "ORIGIN",
+        "DESTINATION"
+      ],
+      "rates": [
+        {"id": "SEA-1", "charge": "SEA", "cost": 125000, "sell": 168000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-08T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "SEA-A-1", "charge": "SEA", "customer": "MODEL-ALPHA", "cost": 125000, "sell": 163000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-08T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "ORIGIN-1", "charge": "ORIGIN", "cost": 21500, "sell": 27500, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-08T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "DEST-1", "charge": "DESTINATION", "cost": 20000, "sell": 28000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-07T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"}
+      ],
+      "pickup_zone": "Europe/Berlin"
+    },
+    "HAM-HOU-FCL-DOOR": {
+      "name": "Hamburg → Houston",
+      "scope": "FCL 40HC · door to door",
+      "unit": "Container",
+      "max_units": 10,
+      "required_charges": [
+        "PICKUP",
+        "SEA",
+        "ORIGIN",
+        "DESTINATION",
+        "DELIVERY"
+      ],
+      "alternative": "HAM-HOU-FCL-PORT",
+      "rates": [
+        {"id": "DOOR-PICKUP-1", "charge": "PICKUP", "cost": 26000, "sell": 40000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-07T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "DOOR-SEA-1", "charge": "SEA", "cost": 125000, "sell": 168000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-08T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "DOOR-ORIGIN-1", "charge": "ORIGIN", "cost": 21500, "sell": 27500, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-08T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"},
+        {"id": "DOOR-DEST-1", "charge": "DESTINATION", "cost": 20000, "sell": 28000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-07T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"}
+      ],
+      "pickup_zone": "Europe/Berlin"
+    },
+    "RTM-HOU-FCL-PORT": {
+      "name": "Rotterdam → Houston",
+      "scope": "FCL 40HC · port to port",
+      "unit": "Container",
+      "max_units": 10,
+      "required_charges": [
+        "BUNDLE"
+      ],
+      "rates": [
+        {"id": "RTM-1", "charge": "BUNDLE", "cost": 157500, "sell": 216000, "service_from": "2026-12-01", "service_to": "2027-01-31", "quote_until": "2026-12-07T00:00:00Z", "approved": true, "cost_currency": "USD", "sell_currency": "USD"}
+      ],
+      "pickup_zone": "Europe/Amsterdam"
+    },
+    "RUHR-HOU-PROJECT": {
+      "name": "Ruhr region → Houston area",
+      "scope": "Packed machine modules · pickup, ocean freight and destination delivery",
+      "unit": "Module",
+      "max_units": 3,
+      "required_charges": [
+        "PICKUP",
+        "SEA",
+        "DELIVERY"
+      ],
+      "rates": [],
+      "budget": {
+        "id": "BUDGET-MODULE-1",
+        "service_from": "2026-12-01",
+        "service_to": "2027-06-30",
+        "review_by": "2027-01-31",
+        "currency": "USD",
+        "low": 1200000,
+        "high": 1600000,
+        "approved": true,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "allowed_gaps": [
+          "COVERAGE_GAP",
+          "COVERAGE_GAP_ONCARRIAGE"
+        ],
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included."
+      },
+      "pickup_zone": "Europe/Berlin"
+    }
+  },
+  "margin_rule": {
+    "id": "MODEL-MARGIN-1500",
+    "min_amount": 0,
+    "min_bps": 1500
+  },
+  "fx_source": "MODEL-FINANCE",
+  "fx_rates": []
+}

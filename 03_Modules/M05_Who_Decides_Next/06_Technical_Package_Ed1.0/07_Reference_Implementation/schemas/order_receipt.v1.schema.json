@@ -1,0 +1,74 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/order_receipt.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "channel": {
+      "enum": [
+        "EMAIL",
+        "EDI",
+        "PORTAL",
+        "CONFIRMATION"
+      ],
+      "type": "string"
+    },
+    "customer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "fields": {
+      "additionalProperties": false,
+      "properties": {
+        "equipment": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "incoterm": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "named_place": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quote_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quote_version": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "order_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "po": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "receipt_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "received_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel",
+    "customer",
+    "fields",
+    "order_id",
+    "po",
+    "receipt_id",
+    "received_at"
+  ],
+  "title": "order_receipt v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

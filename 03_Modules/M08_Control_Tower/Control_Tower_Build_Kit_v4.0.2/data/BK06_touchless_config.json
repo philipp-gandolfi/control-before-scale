@@ -1,0 +1,18 @@
+{
+  "_read_me": "SAMPLE values. The CargoWise Specialist replaces automation_users with Kinward Freight's CW1 service accounts and product_map with Kinward Freight's own product groups, as agreed in the measurement contract.",
+  "automation_users": [
+    "EADAPTOR",
+    "WORKFLOW",
+    "RATEFEED"
+  ],
+  "product_map": {
+    "SEA-GC": "GeneralCargo",
+    "AIR-GC": "GeneralCargo",
+    "PROJECT": "Project",
+    "BROKERAGE": "Other"
+  },
+  "branch_map": {},
+  "product_skip_steps": {},
+  "date_format": "%m/%d/%Y",
+  "unknown_warn_pct": 5
+}

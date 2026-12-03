@@ -1,0 +1,27 @@
+# R8 First-class routes for the hard cases.
+# Source: "From Case Study to Co-Author", chapter 03 and Annex A; Kinward Freight working volumes on
+# compliance and on project logistics (Nov. 2026).
+status: PROPOSAL
+requirement: R8
+priority: {compliance_gate: Must, project_logistics: Should}
+tests: tests/features/R8-hard-cases.feature
+
+compliance_gate:
+  defined_by: the customer, as configuration and data
+  attributes: [gate_id, condition, blocked_milestone, override_roles, reason_required, record]
+  behavior:
+    - While the condition is open, the named milestone cannot complete.
+    - The blocked step emits step.exception with reason family compliance_hold and blocking true.
+    - An override needs a named role, a reason and a record on the job.
+    - Any route that sets the milestone without a passed gate or a recorded override fails the test.
+  review_results_on_the_job: [result, source relied on, reviewer actor type, time]
+  measure: M-R8-01
+
+project_logistics:
+  product_class: project
+  step_set: the eight canonical steps, each declared applicable or not applicable by rule
+  additional_project_steps: OPEN   # to be defined from Kinward Freight's project-logistics volume in the working session
+  reporting: its own touchless rate; never part of all_standard or general_cargo
+  measure: M-R8-02
+
+boundary: Screening rules, the block and the override belong in CargoWise. Legal interpretation and risk appetite stay with the customer and its counsel.

@@ -1,0 +1,42 @@
+WHO DECIDES NEXT? TECHNICAL PACKAGE, START HERE
+Gandolfi Insight. Ed1.0, Dec. 1, 2026. Five minutes.
+
+THE GOAL
+At every moment that changes cost, risk or service, from the firm quote to the
+released invoice, the record names who decides, who covers, the limit and the
+evidence that must exist first. This package makes those rules precise enough
+to enforce and proves them on one model shipment. MODEL data only.
+
+WHAT IS IN HERE
+00_Start_Here.txt              this page
+02_Technical_Design.md         objects, states, rules, CargoWise propositions and
+                               gaps, 18 design decisions (E-01 ff.)
+02D_Contracts.md               12 data contracts; JSON Schemas in the code
+03_Pilot_and_Acceptance.md     the pilot, the acceptance cases and their tests,
+                               the model shipment step by step
+04_Scope_and_Stages.txt        what is in, what is out, the stages
+05_Working_Files/              17 CSV files, generated from the canon
+06_Questions_and_W0_Checklist.md   12 open points, blocking ones marked;
+                               the week-zero checklist
+07_Reference_Implementation/   Python package, tests, tools, README with build
+                               decisions (D-01 ff.), TESTS_RUN.md, RULE_MUTANTS.md
+08_Fact_Sheet.md               dated sources
+SHA256SUMS.txt                 checksums for every file in this folder
+
+READ IN THIS ORDER
+1. This page.
+2. 02_Technical_Design.md, sections 1 to 4: the objects and their rules.
+3. 07_Reference_Implementation/README.md: how to run it.
+4. 03_Pilot_and_Acceptance.md: what the pilot must prove and which tests prove
+   it in the model.
+5. 06_Questions_and_W0_Checklist.md before week zero.
+
+START THE TESTS
+With Python 3.10 or later and nothing else installed:
+    cd 07_Reference_Implementation
+    python -m unittest discover -s tests -t .
+Expect 398 tests and OK in a few seconds.
+Then: cd src, python -m who_decides replay
+
+CHECK THE FILES
+    sha256sum -c SHA256SUMS.txt       (Linux, macOS: shasum -a 256 -c)

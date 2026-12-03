@@ -1,0 +1,13 @@
+KPI_ID,Label,Unit,Value,DisplayValue,PriorValue,DisplayPriorValue,Change,ChangeUnit,DisplayChange,Target,WatchLevel,Better,Status,StatusReason,Numerator,Denominator,Coverage,Basis,DisplayNumerator,DisplayDenominator,DisplayCoverage
+KPI01,Departed shipments,count,147,147,143,143,2.8,percent,+2.8%,155,140,higher,Watch,,,,,ATD month,,,
+KPI02,Revenue,usd,645707.49,"$645,707",680965.89,"$680,966",-5.2,percent,-5.2%,750000,625000,higher,Watch,,,,,Finance period,,,
+KPI03,Gross profit,usd,107793.08,"$107,793",105875.17,"$105,875",1.8,percent,+1.8%,115000,100000,higher,Watch,,,,,Finance period,,,
+KPI04,Gross margin,pct,0.166938,16.7%,0.155478,15.5%,1.1,points,+1.1 pts,0.16,0.145,higher,On plan,,,,,Finance period,,,
+KPI05,Ocean FCL TEU,count,159,159,148,148,7.4,percent,+7.4%,170,140,higher,Watch,,,,,ATD month,,,
+KPI06,Air chargeable kg,count,41132,"41,132",41156,"41,156",-0.1,percent,-0.1%,45000,38000,higher,Watch,,,,,ATD month,,,
+KPI07,Arrived by first ETA,pct,0.708661,70.9%,0.882353,88.2%,-17.4,points,-17.4 pts,0.85,0.75,higher,Critical,,90,127,0.8944,"Month of first ETA, up to cutoff",90,127,89.4%
+KPI08,Open receivables,usd,966855.38,"$966,855",1120390.44,"$1,120,390",-13.7,percent,-13.7%,,,lower,Not rated,no target set,,,,Cutoff,,,
+KPI09,Receivables 30+ days late,pct,0.056301,5.6%,0.050863,5.1%,0.5,points,+0.5 pts,0.08,0.12,lower,On plan,,54670.98,971055.38,,Cutoff,"$54,671","$971,055",
+KPI10,Top-10 customer share,pct,0.698756,69.9%,0.696164,69.6%,0.3,points,+0.3 pts,0.65,0.75,lower,Watch,,,,,Finance period,,,
+KPI11,Unbilled revenue,usd,109551.2,"$109,551",47844.04,"$47,844",129.0,percent,+129.0%,90000,140000,lower,Watch,,,,,Cutoff,,,
+KPI12,Jobs closed late,pct,0.203252,20.3%,0.126506,12.7%,7.7,points,+7.7 pts,0.08,0.12,lower,Critical,,25,123,,"Deadline month, up to cutoff",25,123,

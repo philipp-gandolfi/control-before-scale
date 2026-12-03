@@ -1,0 +1,35 @@
+M07  EVERY NUMBER HAS A HOME
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+The CEO's monthly figures from the core system's exports: twelve KPI cards, an Access application
+(CargoVault) that imports and archives the exports, an Excel cockpit with Power Query, MODEL data
+for three months and a prompt pack for an AI assistant (reference: Claude) that drafts the monthly
+letter from released figures only.
+
+FOR
+The controller, IT, the CFO and the pilot owner.
+
+START WITH
+03_KPI_Cards.md, then 04_Implementation_and_Pilot_Test_Guide.md.
+
+TESTS
+Suite M07 is a reference check: it computes all twelve KPIs for three MODEL months twice, once with
+pandas and once with SQLite, and requires ALL MATCH. Working folder 09_Sample_Data, environment
+tools/env/py-m07.txt.
+In that folder alone, follow steps 1 to 3 of 09_Sample_Data/README.md.
+The Access and Excel parts are checked by hand with 04_Implementation_and_Pilot_Test_Guide.md and
+10_Verification/Pilot_Test_Register.csv.
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- 08_Claude is a prompt pack. It names the AI assistant it was written for; another assistant may
+  need other wording.

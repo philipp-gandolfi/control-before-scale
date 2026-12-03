@@ -1,0 +1,10 @@
+﻿ID,Purpose,Medium,Address,Owner,Status,Note
+CH-01,customer_update,shared_mailbox,oceanimport.hou01@kinward-model.example.org,HOU-DESK,approved,Desk sender identity; drafts approved by the Shipment Owner
+CH-02,order_intake,shared_mailbox,orders.hou01@kinward-model.example.org,HOU-INT,approved,Email orders; receipts linked to one candidate
+CH-03,order_intake,EDI,Northline TMS (MODEL),HOU-INT,approved,"EDI orders are receipts, never acceptances"
+CH-04,partner_evidence,partner_message,Venmaas Haulage (MODEL),ORG-INL,approved,Pickup evidence verified against leg 1
+CH-05,partner_evidence,carrier_feed,Ashbar Wake Ocean (MODEL),HOU-DESK,approved,Departure and arrival; publication only for trusted event codes
+CH-06,partner_evidence,terminal_feed,Terminals (MODEL),HOU-DESK,approved,Gate-in and discharge
+CH-07,partner_evidence,partner_message,Fenlug Cartage (MODEL),HOU-DESK,approved,Delivery confirmation and POD
+CH-08,billing,approved_billing_channel,billing@northline-model.example.org,HOU-FAP,approved,Invoices only to the authorized billing contact
+CH-09,customer_update,cargowise_trigger_email,-,HOU-CW,blocked,Workflow triggers do not write to customers in the pilot

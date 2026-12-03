@@ -1,0 +1,194 @@
+{
+  "_note": "MODEL partner and carrier events for the timeline steps, plus the handover checklist and the event rules. A partner event is an observation until it matches the shipment, leg, equipment, location and time.",
+  "events": {
+    "T13": {
+      "source": "TRK-VMH",
+      "kind": "PICKUP",
+      "refs": {
+        "release": "REL-MODEL-907",
+        "shipment": "S-MODEL-7712"
+      },
+      "container": "MODEL-CNTR-0406",
+      "leg": null,
+      "location": "Venlo",
+      "actual": "2027-01-14T13:10:00Z",
+      "received": "2027-01-14T13:10:00Z",
+      "channel": "partner message"
+    },
+    "T16": {
+      "source": "TRK-VMH",
+      "kind": "PICKUP",
+      "refs": {
+        "cmr": "CMR-MODEL-31187",
+        "shipment": "S-MODEL-7731"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L1",
+      "location": "Venlo",
+      "actual": "2027-01-15T05:40:00Z",
+      "received": "2027-01-15T05:44:00Z",
+      "channel": "partner message"
+    },
+    "T17": {
+      "source": "TERMINAL",
+      "kind": "GATE_IN",
+      "refs": {
+        "booking": "BKG-MODEL-55120"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L1",
+      "location": "Antwerp",
+      "actual": "2027-01-15T09:15:00Z",
+      "received": "2027-01-15T09:18:00Z",
+      "channel": "terminal feed"
+    },
+    "T18": {
+      "source": "CAR-ASH",
+      "kind": "DEPARTURE",
+      "refs": {
+        "booking": "BKG-MODEL-55120"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L2",
+      "location": "Antwerp",
+      "actual": "2027-01-16T20:00:00Z",
+      "received": "2027-01-16T20:20:00Z",
+      "channel": "carrier feed"
+    },
+    "T31": {
+      "source": "CAR-ASH",
+      "kind": "ARRIVAL",
+      "refs": {
+        "booking": "BKG-MODEL-55120"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L2",
+      "location": "Houston",
+      "actual": "2027-02-02T11:10:00Z",
+      "received": "2027-02-02T11:25:00Z",
+      "channel": "carrier feed"
+    },
+    "T32": {
+      "source": "TERMINAL",
+      "kind": "DISCHARGE",
+      "refs": {
+        "booking": "BKG-MODEL-55120"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L2",
+      "location": "Houston",
+      "actual": "2027-02-02T15:30:00Z",
+      "received": "2027-02-02T15:33:00Z",
+      "channel": "terminal feed"
+    },
+    "T37": {
+      "source": "TRK-FEN",
+      "kind": "DELIVERY",
+      "refs": {
+        "delivery": "DLV-MODEL-2291",
+        "shipment": "S-MODEL-7731"
+      },
+      "container": "MODEL-CNTR-0418",
+      "leg": "L3",
+      "location": "Northline distribution center",
+      "actual": "2027-02-03T15:40:00Z",
+      "received": "2027-02-03T15:52:00Z",
+      "channel": "partner message"
+    }
+  },
+  "event_rules": {
+    "leg_by_kind": {
+      "PICKUP": "L1",
+      "GATE_IN": "L1",
+      "DEPARTURE": "L2",
+      "ARRIVAL": "L2",
+      "DISCHARGE": "L2",
+      "DELIVERY": "L3"
+    },
+    "location_by_kind": {
+      "PICKUP": "from",
+      "GATE_IN": "to",
+      "DEPARTURE": "from",
+      "ARRIVAL": "to",
+      "DISCHARGE": "to",
+      "DELIVERY": "to"
+    },
+    "source_by_kind": {
+      "PICKUP": "leg_partner",
+      "GATE_IN": "TERMINAL",
+      "DEPARTURE": "leg_partner",
+      "ARRIVAL": "leg_partner",
+      "DISCHARGE": "TERMINAL",
+      "DELIVERY": "leg_partner"
+    },
+    "requires": {
+      "PICKUP": null,
+      "GATE_IN": "PICKUP",
+      "DEPARTURE": "GATE_IN",
+      "ARRIVAL": "DEPARTURE",
+      "DISCHARGE": "ARRIVAL",
+      "DELIVERY": "DISCHARGE"
+    },
+    "milestone_by_kind": {
+      "PICKUP": "PICKED_UP",
+      "GATE_IN": "GATED_IN",
+      "DEPARTURE": "DEPARTED",
+      "ARRIVAL": "ARRIVED",
+      "DISCHARGE": "DISCHARGED",
+      "DELIVERY": "DELIVERED"
+    },
+    "customer_text": {
+      "PICKED_UP": "Picked up",
+      "GATED_IN": "In the origin terminal",
+      "DEPARTED": "Departed",
+      "ARRIVED": "Arrived",
+      "DISCHARGED": "Discharged",
+      "DELIVERED": "Delivered"
+    }
+  },
+  "exception_rule": {
+    "due_business_minutes": 120,
+    "cutoff_margin_minutes": 60,
+    "escalate_after_due": "Duty Lead of the owner's desk",
+    "label": "PROPOSAL"
+  },
+  "feed_rule": {
+    "heartbeat_silence_minutes": 120,
+    "label": "PROPOSAL",
+    "note": "A quiet feed with a recent heartbeat is healthy; an overdue milestone on it is Operations work. A feed in error or silent past the threshold is an IT incident with the affected shipments named."
+  },
+  "handover_checklist": [
+    {
+      "key": "job_ref",
+      "text": "Job and order references"
+    },
+    {
+      "key": "quote_ref",
+      "text": "Accepted quote version"
+    },
+    {
+      "key": "leg_evidence",
+      "text": "Verified leg evidence so far"
+    },
+    {
+      "key": "documents",
+      "text": "Required documents and their state"
+    },
+    {
+      "key": "open_actions",
+      "text": "Open actions with due times"
+    },
+    {
+      "key": "next_update",
+      "text": "Next customer update time"
+    },
+    {
+      "key": "assignee",
+      "text": "New assignee"
+    },
+    {
+      "key": "deputy",
+      "text": "New deputy"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+ "module": "M03_Every_Order_Has_a_Home",
+ "result": "PASS",
+ "files": 68,
+ "tests": {
+  "M03": {
+   "ok": true,
+   "ids_before": 348,
+   "ids_after": 348,
+   "same_ids": true,
+   "same_outcomes": true,
+   "counts_before": {
+    "passed": 348
+   },
+   "counts_after": {
+    "passed": 348
+   },
+   "skipped_reasons": [],
+   "ids_sha256": "0d871acec9be3be46069d38658b695f5200b66f94ba4ad527b8697fd673dac33"
+  }
+ },
+ "tree": [],
+ "data": [],
+ "ast": [],
+ "tokens": [],
+ "regenerated": [
+  {
+   "file": "03_Modules/M03_Every_Order_Has_a_Home/06_Technical_Package_Ed1.2/SHA256SUMS.txt",
+   "rule": "checksums: same files and order, digests verified",
+   "ok": true
+  }
+ ],
+ "inputs": {
+  "before_module_sha256": "60a4f23a5a3a3da459310c6693a86a972f8a4b517e8cc614402b2a004d65aef7",
+  "after_module_sha256": "51a05232f64f8920f1350d39a04833221ccad263d60310055be18d20547b306f",
+  "list_sha256": "6ae0803de0c2f060cd71995d9a132fa88b9e15944581fc1feef9b218bcc610a7",
+  "pairs": 68,
+  "identifier_renames": 9
+ },
+ "renames": [
+  {
+   "pair": "R58",
+   "new": "kinward",
+   "identifier": true,
+   "capture_free": true
+  }
+ ]
+}

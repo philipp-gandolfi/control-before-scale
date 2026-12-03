@@ -1,0 +1,18 @@
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.json
+htmlcov/
+mutants/
+.venv/
+*.egg-info/
+build/
+dist/
+
+# the offline demo and evaluation runs (emh demo, emh eval)
+demo/out/
+eval/out/

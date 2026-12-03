@@ -1,0 +1,6 @@
+# Only function_app.py, host.json, requirements.txt and the emh package are deployed (release.yml builds the package).
+__pycache__/
+*.pyc
+tests/
+.venv/
+local.settings.json

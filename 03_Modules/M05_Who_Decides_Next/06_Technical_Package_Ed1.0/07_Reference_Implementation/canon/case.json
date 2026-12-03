@@ -1,0 +1,302 @@
+{
+  "_note": "MODEL. Invented case for the Who Decides Next? package. No real customer, partner, person or Kinward Freight record. One source for the brief, the visual, the demo, the working files and the tests.",
+  "customer": {
+    "id": "CUS-NLC",
+    "name": "Northline Components",
+    "label": "MODEL",
+    "site": "Northline distribution center, Houston area",
+    "billing_contact": "billing@northline-model.example.org",
+    "operations_contact": "logistics@northline-model.example.org",
+    "authorized_recipients": [
+      "billing@northline-model.example.org",
+      "logistics@northline-model.example.org"
+    ]
+  },
+  "seller": {
+    "id": "SUP-KSM",
+    "name": "Kessmar Parts B.V.",
+    "label": "MODEL",
+    "site": "Venlo"
+  },
+  "partners": {
+    "carrier": {
+      "id": "CAR-ASH",
+      "name": "Ashbar Wake Ocean",
+      "label": "MODEL"
+    },
+    "origin_trucker": {
+      "id": "TRK-VMH",
+      "name": "Venmaas Haulage",
+      "label": "MODEL"
+    },
+    "destination_trucker": {
+      "id": "TRK-FEN",
+      "name": "Fenlug Cartage",
+      "label": "MODEL"
+    },
+    "broker": {
+      "id": "BRK-SER",
+      "name": "Serracove Entry Office",
+      "label": "MODEL"
+    }
+  },
+  "po": "NL-44821",
+  "order_id": "O-MODEL-7731",
+  "shipment_id": "S-MODEL-7731",
+  "container": "MODEL-CNTR-0418",
+  "equipment": "40HC",
+  "equipment_text": "one 40-foot high-cube container",
+  "booking": "BKG-MODEL-55120",
+  "vessel": "Ashbar Meridian (MODEL), voyage 702W",
+  "accepting_desk": "HOU-01",
+  "quote": {
+    "id": "Q-1844",
+    "issued_version": 3,
+    "versions": [
+      {
+        "version": 1,
+        "kind": "budgetary",
+        "status": "superseded",
+        "created": "2027-01-05T21:10:00Z",
+        "note": "Budget range for planning, labeled budgetary. Not a binding price."
+      },
+      {
+        "version": 2,
+        "kind": "firm",
+        "status": "withdrawn",
+        "created": "2027-01-06T16:15:00Z",
+        "note": "Draft from the default rate family. The peak season surcharge was missing, so it was never issued.",
+        "charges_omitted": [
+          "PSS"
+        ]
+      },
+      {
+        "version": 3,
+        "kind": "firm",
+        "status": "issued",
+        "created": "2027-01-07T15:05:00Z",
+        "issued": "2027-01-07T15:40:00Z",
+        "valid_through": "2027-01-21",
+        "author": "HOU-PRC",
+        "approver": "HOU-PAP",
+        "price_exception": true,
+        "calculation_ref": "CALC-MODEL-1844-3",
+        "read_back": true,
+        "note": "Firm quote. The surcharge is added with its source and approved by an independent Pricing Approver."
+      }
+    ],
+    "currency": "USD",
+    "validity_days": 14,
+    "incoterm": "FCA",
+    "named_place": "Venlo",
+    "scope_text": "FCA Venlo: pickup at the seller in Venlo, ocean freight from Antwerp to Houston, delivery to the Northline distribution center",
+    "exclusions": [
+      "Duties, taxes and customs entry fees",
+      "Demurrage and detention beyond the terminal free time",
+      "Waiting time beyond two hours at pickup or delivery"
+    ],
+    "charges": [
+      {
+        "code": "PUP",
+        "text": "Pickup in Venlo by truck to Antwerp",
+        "amount": 1180,
+        "event": "FREIGHT"
+      },
+      {
+        "code": "OTHC",
+        "text": "Origin terminal handling, Antwerp",
+        "amount": 290,
+        "event": "FREIGHT"
+      },
+      {
+        "code": "OFR",
+        "text": "Ocean freight, Antwerp to Houston",
+        "amount": 2450,
+        "event": "FREIGHT"
+      },
+      {
+        "code": "PSS",
+        "text": "Peak season surcharge, per carrier notice",
+        "amount": 400,
+        "event": "FREIGHT"
+      },
+      {
+        "code": "DOC",
+        "text": "Documentation",
+        "amount": 85,
+        "event": "FREIGHT",
+        "accrual": false
+      },
+      {
+        "code": "DTHC",
+        "text": "Destination terminal handling, Houston",
+        "amount": 525,
+        "event": "DESTINATION"
+      },
+      {
+        "code": "DLV",
+        "text": "Delivery by truck to the Northline distribution center",
+        "amount": 690,
+        "event": "DESTINATION"
+      }
+    ],
+    "required_charges": [
+      "PUP",
+      "OTHC",
+      "OFR",
+      "PSS",
+      "DOC",
+      "DTHC",
+      "DLV"
+    ]
+  },
+  "legs": [
+    {
+      "id": "L1",
+      "mode": "truck",
+      "from": "Venlo",
+      "to": "Antwerp",
+      "partner": "TRK-VMH",
+      "pickup_location": "Venlo",
+      "events": [
+        "PICKUP",
+        "GATE_IN"
+      ],
+      "cutoff": "2027-01-15T11:00:00Z",
+      "cutoff_text": "Antwerp container yard cut-off"
+    },
+    {
+      "id": "L2",
+      "mode": "ocean",
+      "from": "Antwerp",
+      "to": "Houston",
+      "partner": "CAR-ASH",
+      "events": [
+        "DEPARTURE",
+        "ARRIVAL",
+        "DISCHARGE"
+      ],
+      "eta": "2027-02-02T11:00:00Z"
+    },
+    {
+      "id": "L3",
+      "mode": "truck",
+      "from": "Houston terminal",
+      "to": "Northline distribution center",
+      "partner": "TRK-FEN",
+      "delivery_location": "Northline distribution center",
+      "events": [
+        "DELIVERY"
+      ]
+    }
+  ],
+  "free_time": {
+    "last_free_day": "2027-02-04",
+    "label": "MODEL"
+  },
+  "other_movement": {
+    "_note": "The movement the wrong pickup report belongs to. Same PO family, different shipment and container.",
+    "shipment_id": "S-MODEL-7712",
+    "container": "MODEL-CNTR-0406",
+    "release": "REL-MODEL-907"
+  },
+  "limits": {
+    "deputy_operational_spend_usd": 250,
+    "desk_lead_operational_spend_usd": 1000,
+    "recovery_truck_usd": 180,
+    "premium_requested_usd": 480,
+    "label": "MODEL"
+  },
+  "receipts": {
+    "T04": {
+      "id": "RCV-MODEL-1",
+      "channel": "EMAIL",
+      "customer": "CUS-NLC",
+      "po": "NL-44821",
+      "fields": {
+        "incoterm": "FCA",
+        "named_place": "Venlo",
+        "equipment": "40HC",
+        "quote_id": "Q-1844",
+        "quote_version": 3
+      },
+      "text": "Proceed on Q-1844 v3, PO NL-44821, FCA Venlo."
+    },
+    "T05": {
+      "id": "RCV-MODEL-2",
+      "channel": "EDI",
+      "customer": "CUS-NLC",
+      "po": "NL-44821",
+      "fields": {
+        "incoterm": "DAP",
+        "named_place": "Houston DC",
+        "equipment": "40HC"
+      },
+      "text": "EDI purchase order NL-44821, terms DAP Houston DC."
+    },
+    "T09": {
+      "id": "RCV-MODEL-3",
+      "channel": "CONFIRMATION",
+      "customer": "CUS-NLC",
+      "po": "NL-44821",
+      "fields": {
+        "incoterm": "FCA",
+        "named_place": "Venlo"
+      },
+      "text": "Confirmed in writing: FCA Venlo, as quoted."
+    }
+  },
+  "tasks": {
+    "delivery_appointment": {
+      "id": "TSK-MODEL-DLV",
+      "kind": "BOOK_DELIVERY",
+      "due": "2027-02-01T16:00:00Z",
+      "text": "Book the delivery appointment before the trucker's 10 a.m. cut-off for Wednesday",
+      "evidence": "APPT-MODEL-0203-0900"
+    }
+  },
+  "accruals": {
+    "PUP": {
+      "accrued": 1020,
+      "invoiced": 1020,
+      "tolerance_usd": 25
+    },
+    "OTHC": {
+      "accrued": 255,
+      "invoiced": 255,
+      "tolerance_usd": 25
+    },
+    "OFR": {
+      "accrued": 2150,
+      "invoiced": 2150,
+      "tolerance_usd": 25
+    },
+    "PSS": {
+      "accrued": 400,
+      "invoiced": 400,
+      "tolerance_usd": 25
+    },
+    "DTHC": {
+      "accrued": 470,
+      "invoiced": 470,
+      "tolerance_usd": 25
+    },
+    "DLV": {
+      "accrued": 640,
+      "invoiced": 640,
+      "tolerance_usd": 25
+    }
+  },
+  "invoices": {
+    "FREIGHT": "INV-MODEL-1",
+    "DESTINATION": "INV-MODEL-2"
+  },
+  "handover_values": {
+    "job_ref": "S-MODEL-7731 / O-MODEL-7731",
+    "quote_ref": "Q-1844 v3",
+    "leg_evidence": "Pickup verified Jan. 15 (CMR-MODEL-31187); gate-in Antwerp Jan. 15; departure Jan. 16",
+    "documents": "Bill of lading draft, commercial invoice, packing list",
+    "open_actions": "Book the Wednesday delivery appointment before the trucker's cut-off",
+    "next_update": "Customer update after arrival"
+  }
+}

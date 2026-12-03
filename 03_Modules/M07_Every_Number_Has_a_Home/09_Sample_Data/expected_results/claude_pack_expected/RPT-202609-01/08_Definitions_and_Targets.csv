@@ -1,0 +1,13 @@
+KPI_ID,Label,FullName,Definition,Basis,Owner,Better,Target,WatchLevel,EffectiveFrom
+KPI01,Departed shipments,Departed house shipments,Number of valid house shipments whose main-carriage departure (ATD) falls in the month.,ATD month,COO,higher,155,140,2026-08-01
+KPI02,Revenue,Recognized revenue,"Revenue recognized in the finance period, in USD, from the approved CargoWise finance report, credit notes included.",Finance period,CFO,higher,750000,625000,2026-08-01
+KPI03,Gross profit,Gross profit,"Recognized revenue minus recognized direct cost, accruals included, for the same finance period.",Finance period,CFO,higher,115000,100000,2026-08-01
+KPI04,Gross margin,Gross margin,Gross profit divided by recognized revenue; not rated when revenue is zero or negative.,Finance period,CFO,higher,0.16,0.145,2026-08-01
+KPI05,Ocean FCL TEU,Departed FCL TEU,"TEU allocated to valid FCL house shipments that departed in the month, counted once per house.",ATD month,COO,higher,170,140,2026-08-01
+KPI06,Air chargeable kg,Departed air chargeable weight,"Chargeable weight of valid air house shipments that departed in the month, counted once per house.",ATD month,COO,higher,45000,38000,2026-08-01
+KPI07,Arrived by first ETA,Arrival by first observed ETA,Share of measurable house shipments due in the month that arrived no later than one day after their first ETA; a due house without an arrival counts as late.,"Month of first ETA, up to cutoff",COO,higher,0.85,0.75,2026-08-01
+KPI08,Open receivables,Net open trade receivables,"Signed open trade receivables in USD at cutoff, after payments, credit notes and unapplied receipts.",Cutoff,CFO,lower,,,2026-08-01
+KPI09,Receivables 30+ days late,Share of receivables more than 30 days past due,Positive open receivables more than 30 days past due divided by all positive open receivables at cutoff.,Cutoff,CFO,lower,0.08,0.12,2026-08-01
+KPI10,Top-10 customer share,Top-10 customer share of revenue,Revenue of the ten largest reporting customers divided by the revenue of all reporting customers with positive revenue in the finance period.,Finance period,CFO,lower,0.65,0.75,2026-08-01
+KPI11,Unbilled revenue,Recognized unbilled revenue,"Revenue already recognized but not yet invoiced at cutoff, from the approved unbilled report.",Cutoff,CFO,lower,90000,140000,2026-08-01
+KPI12,Jobs closed late,Late financial job close rate,Share of finance jobs whose close deadline (operations complete plus 10 calendar days) fell in the month and that were not closed by that deadline.,"Deadline month, up to cutoff",Controller,lower,0.08,0.12,2026-08-01

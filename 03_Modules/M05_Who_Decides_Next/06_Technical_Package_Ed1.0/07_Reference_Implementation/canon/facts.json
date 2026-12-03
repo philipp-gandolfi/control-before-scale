@@ -1,0 +1,48 @@
+{
+  "_note": "Dated public sources checked on Dec. 1, 2026. Everything about Kinward Freight itself is MODEL, PROPOSAL or OPEN.",
+  "checked": "2026-12-01",
+  "facts": [
+    {
+      "id": "F01",
+      "fact": "WiseTech describes CargoWise workflows as step-by-step processes with milestones, exceptions and triggers, with alerts when milestones or events are late and automated tasks, escalations and notifications.",
+      "source": "CargoWise, Workflow and productivity",
+      "url": "https://cargowise.com/solutions/cargowise-enterprise/workflow-and-productivity/"
+    },
+    {
+      "id": "F02",
+      "fact": "On its liner and agency page, CargoWise describes workflow triggers that can automatically advise customers, suppliers or staff of milestones, trigger data exchange or send documents.",
+      "source": "CargoWise, Liner and agency",
+      "url": "https://cargowise.com/solutions/cargowise-carrier/liner-and-agency/"
+    },
+    {
+      "id": "F03",
+      "fact": "VBA and macros are not supported in new Outlook.",
+      "source": "Microsoft Learn, VBA alternatives for new Outlook",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/vba-alternatives"
+    },
+    {
+      "id": "F04",
+      "fact": "Office Scripts are written in TypeScript or JavaScript and act on the Excel workbook only, not on the machine that hosts it.",
+      "source": "Microsoft Learn, Office Scripts code editor environment; Differences between Office Scripts and VBA macros",
+      "url": "https://learn.microsoft.com/en-us/office/dev/scripts/overview/code-editor-environment"
+    },
+    {
+      "id": "F05",
+      "fact": "Under FCA the buyer organizes the main carriage; under DAP the seller is responsible for carriage to the named place and the buyer for import clearance.",
+      "source": "DSV, Incoterms 2020 FAQ; ICC, Incoterms 2020",
+      "url": "https://www.dsv.com/en/support/faq/incoterms-2020"
+    },
+    {
+      "id": "F06",
+      "fact": "O*NET lists Freight Forwarder, Import Agent and Ocean Export Specialist among reported titles for freight forwarders (updated 2026).",
+      "source": "O*NET OnLine, 43-5011.01 Freight Forwarders",
+      "url": "https://onetonline.org/link/details/43-5011.01"
+    },
+    {
+      "id": "F07",
+      "fact": "Birthday of Martin Luther King, Jr., is the third Monday in January; in 2027 that is Monday, Jan. 18.",
+      "source": "5 U.S.C. 6103, U.S. Code",
+      "url": "https://uscode.house.gov/us/usc/119-118/t5/s6103/"
+    }
+  ]
+}

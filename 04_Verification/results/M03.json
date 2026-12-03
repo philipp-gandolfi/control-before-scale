@@ -1,0 +1,1397 @@
+{
+ "results": {
+  "tests/test_acceptance.py::test_a0_passes_when_every_must_pass_row_passes_and_the_optional_row_is_not_applicable": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_a_duplicate_case_is_reported": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_a_pass_without_a_dated_observation_outside_the_model_is_a_problem[change0-MODEL environment]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_a_pass_without_a_dated_observation_outside_the_model_is_a_problem[change1-Observed at UTC]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_a_pass_without_a_dated_observation_outside_the_model_is_a_problem[change2-PASS needs Evidence reference]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_a_pass_without_a_dated_observation_outside_the_model_is_a_problem[change3-PASS needs Observer]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change0-cannot be N/A]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change1-status must be]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change2-case ID]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change3-gate must be]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change4-Must pass]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_malformed_rows_are_reported[change5-FAIL needs Actual result]": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_one_must_pass_failure_fails_the_gate": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_the_command_reports_gates_and_exit_codes": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_the_delivered_matrix_is_well_formed_and_every_gate_is_open": [
+   "passed",
+   ""
+  ],
+  "tests/test_acceptance.py::test_unexpected_columns_are_refused": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_a_draft_invoice_is_invisible_to_every_customer_role": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_a_new_invoice_version_is_a_new_draft_until_released": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_an_order_is_invisible_until_readback_even_to_its_own_organization": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_only_finance_releases_an_invoice": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_organization_b_receives_no_notice_across_the_whole_model_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_access.py::test_search_never_returns_another_organizations_order_even_by_exact_reference": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_after_loading_keeps_the_loaded_status_and_shows_the_pending_change": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_cannot_rewrite_what_the_carrier_or_destination_already_reported[add-after-departure]": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_cannot_rewrite_what_the_carrier_or_destination_already_reported[below-reported-containers]": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_cannot_rewrite_what_the_carrier_or_destination_already_reported[destination-after-arrival]": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_cannot_rewrite_what_the_carrier_or_destination_already_reported[origin-after-loading]": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_cannot_rewrite_what_the_carrier_or_destination_already_reported[remove-delivered-line]": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_change_to_an_unaccepted_quote_edition_cannot_be_accepted": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_confirmation_created_before_the_change_does_not_restore_booked": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_confirmation_without_creation_time_does_not_end_a_pending_change": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_decided_change_cannot_be_decided_again": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_declined_change_keeps_scope_and_bookings_and_tells_the_customer_once": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_later_different_change_supersedes_the_pending_one": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_line_that_returns_after_removal_starts_again_without_its_old_booking": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_quantity_change_updates_the_shipment_count": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_removed_line_leaves_the_view_and_its_booking_goes_to_the_owner_to_cancel": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_removed_line_without_a_booking_needs_no_cancellation": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_a_repeated_change_message_is_a_duplicate_of_the_pending_change": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_an_accepted_change_after_booking_reopens_only_the_affected_leg": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_an_accepted_destination_change_moves_the_arrival_port_and_withdraws_the_old_eta": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_an_added_line_gets_its_own_leg_and_the_order_is_no_longer_delivered": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_fewer_containers_can_complete_a_container_milestone_and_close_the_gap": [
+   "passed",
+   ""
+  ],
+  "tests/test_amendments.py::test_more_containers_after_loading_withdraw_loaded_until_every_container_is_loaded": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_a_complete_carrier_profile_satisfies_its_contract": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_a_removed_leg_a_pending_change_and_an_eta_in_review_satisfy_the_contracts": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_a_secret_value_cannot_take_the_place_of_a_secret_reference": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_acceptance_record_passes_only_with_a_dated_observation_outside_the_model[record0-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_acceptance_record_passes_only_with_a_dated_observation_outside_the_model[record1-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_acceptance_record_passes_only_with_a_dated_observation_outside_the_model[record2-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_acceptance_record_passes_only_with_a_dated_observation_outside_the_model[record3-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_acceptance_record_passes_only_with_a_dated_observation_outside_the_model[record4-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_an_unresolved_receipt_satisfies_its_contract": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[carrier-evidence.v1-<lambda>0]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[carrier-evidence.v1-<lambda>1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[carrier-evidence.v1-<lambda>2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[feed-health.v1-<lambda>]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[work-item.v1-<lambda>0]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[work-item.v1-<lambda>1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[work-item.v1-<lambda>2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_contracts_reject_what_they_must[work-item.v1-<lambda>3]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_customer_views_satisfy_their_contract_and_carry_no_internal_fields[A-BILL]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_customer_views_satisfy_their_contract_and_carry_no_internal_fields[A-SHIP]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_piece_of_evidence_satisfies_its_contract": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_receipt_satisfies_its_contract": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[acceptance-record.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[carrier-evidence.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[carrier-profile.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[customer-view.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[feed-health.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[order.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[receipt.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_every_schema_is_a_valid_draft_2020_12_schema[work-item.v1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_feed_health_and_work_items_satisfy_their_contracts": [
+   "passed",
+   ""
+  ],
+  "tests/test_contracts.py::test_the_model_order_record_satisfies_its_contract": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_a_location_inside_the_location_object_is_read": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_a_missing_creation_time_is_kept_as_missing_not_invented": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_a_shipment_event_other_than_a_booking_confirmation_is_not_a_milestone": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_a_transport_call_and_an_event_location_that_name_different_places_are_refused": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_an_event_type_outside_track_and_trace_2_2_0_is_refused": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_events_outside_the_pilot_profile_are_refused_with_a_reason[change0-no eventID]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_events_outside_the_pilot_profile_are_refused_with_a_reason[change1-unknown eventClassifierCode]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_events_outside_the_pilot_profile_are_refused_with_a_reason[change2-not a customer milestone]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_events_outside_the_pilot_profile_are_refused_with_a_reason[change3-not a customer milestone]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_events_outside_the_pilot_profile_are_refused_with_a_reason[change4-no booking reference]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[arri_s2-arrival-ACT-USHOU-CBR-MODEL-02]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[conf_s1-booking_confirmed-ACT-None-CBR-MODEL-01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[disc_s1_a-discharged-ACT-USHOU-CBR-MODEL-01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[eta_s1_jan2-arrival-EST-USHOU-CBR-MODEL-01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[gtot_s1_b-gated_out-ACT-USHOU-CBR-MODEL-01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence[load_s1_a-loaded-ACT-DEHAM-CBR-MODEL-01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_the_booking_reference_is_found_among_other_document_references": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_the_locode_is_read_from_the_transport_call_or_the_event_location[both-agree]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_the_locode_is_read_from_the_transport_call_or_the_event_location[event-location-only]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_the_locode_is_read_from_the_transport_call_or_the_event_location[transport-call-only]": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_the_published_fixture_file_matches_the_model_events": [
+   "passed",
+   ""
+  ],
+  "tests/test_dcsa_adapter.py::test_times_need_an_offset_and_are_stored_in_utc": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_booking_without_a_planned_departure_has_no_loading_expectation": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_correction_with_another_quote_problem_keeps_the_order_in_clarification": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_new_booking_request_for_a_confirmed_leg_keeps_it_confirmed_and_rebinds": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_promised_update_is_noted_only_on_the_items_of_that_shipment": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_quote_withdrawn_after_receipt_blocks_acceptance": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_snapshot_is_never_shown_to_another_organization": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_timeout_after_commit_leaves_the_record_findable_by_its_business_key": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_a_write_that_did_not_commit_is_written_once_after_readback": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_clock[0-0-midnight]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_clock[12-0-noon]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_clock[12-5-12:05 p.m.]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_clock[15-30-3:30 p.m.]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_clock[9-0-9 a.m.]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_ap_dates_use_ap_month_names": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_bookings_follow_acceptance": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_closing_an_item_twice_keeps_the_first_closure": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_confirming_a_delivery_twice_keeps_the_first_confirmation": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_contract_helpers_refuse_unknown_names_and_carry_missing_facts": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_expectations_skip_orders_not_yet_accepted_and_wait_for_a_feed_answer_after_the_due_time": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_helpers": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_that_cannot_be_normalized_are_refused[facts0]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_that_cannot_be_normalized_are_refused[facts1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_that_cannot_be_normalized_are_refused[facts2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_that_cannot_be_normalized_are_refused[facts3]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_facts_that_cannot_be_normalized_are_refused[facts4]": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_keys_and_locations_normalize": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_last_action_is_per_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_edges.py::test_the_store_is_idempotent_per_request_and_refuses_a_second_record_for_one_key": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_a_confirmation_applies_to_the_bound_leg_only": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_a_container_loaded_after_its_vessel_left_does_not_make_the_leg_departed": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_a_departure_with_one_of_two_containers_loaded_leaves_the_leg_booked_and_operations_gets_the_gap": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_a_second_confirmation_of_a_confirmed_booking_changes_nothing": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_an_actual_departure_of_a_fully_loaded_leg_is_a_milestone": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_an_estimate_without_creation_time_is_held_for_review": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_classifiers_outside_the_profile_are_recorded_and_ignored[arrival-PLN-USHOU]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_classifiers_outside_the_profile_are_recorded_and_ignored[booking_confirmed-PLN-None]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_classifiers_outside_the_profile_are_recorded_and_ignored[departure-EST-DEHAM]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_classifiers_outside_the_profile_are_recorded_and_ignored[loaded-EST-DEHAM]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_estimates_are_ordered_by_creation_time_not_by_arrival": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_for_an_unbound_booking_goes_to_integration_not_to_a_shipment": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_that_does_not_fit_the_leg_goes_to_the_shipment_owner[<lambda>-discharge port]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_that_does_not_fit_the_leg_goes_to_the_shipment_owner[<lambda>-equipment reference]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_that_does_not_fit_the_leg_goes_to_the_shipment_owner[<lambda>-expected port]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_that_does_not_fit_the_leg_goes_to_the_shipment_owner[<lambda>-load port]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_evidence_that_does_not_fit_the_leg_goes_to_the_shipment_owner[<lambda>-more containers]": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_one_of_two_containers_loaded_is_shown_as_progress_never_as_loaded": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_planned_departure_moves_the_loading_expectation": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_the_same_estimate_published_twice_under_two_event_ids_is_a_repeat": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_the_same_event_is_applied_once": [
+   "passed",
+   ""
+  ],
+  "tests/test_evidence.py::test_two_equally_new_estimates_that_disagree_withdraw_the_eta_until_a_newer_one_settles_it": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_failure_recorded_late_inside_an_outage_starts_the_window_at_its_own_time": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_failure_recorded_late_with_an_earlier_time_does_not_backdate_the_window": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_leg_removed_by_an_accepted_change_is_neither_in_an_incident_nor_checked": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_restored_feed_starts_a_new_failure_window_for_the_next_outage": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_shipment_without_a_booking_on_this_carrier_has_no_carrier_expectation": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_success_recorded_late_with_an_earlier_time_does_not_end_the_outage": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_a_valid_empty_answer_is_a_success_and_changes_nothing_else": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_an_incident_lists_only_legs_that_are_still_open": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_an_older_success_never_moves_the_last_success_back": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_an_overdue_arrival_is_also_an_operations_item": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_an_overdue_milestone_while_the_feed_fails_opens_no_operations_item": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_an_overdue_milestone_with_a_healthy_feed_is_an_operations_item_not_an_incident": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_evidence_closes_the_operations_item_and_fulfils_the_promised_update": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_failures_inside_the_window_open_nothing_and_the_window_opens_one_incident": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_paged_results_end_an_outage_like_a_poll": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_paging_moves_the_checkpoint_only_after_every_page": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_reconciliation_republishes_a_drifted_customer_view": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_restoring_the_feed_closes_the_incident_and_applies_the_catch_up_once": [
+   "passed",
+   ""
+  ],
+  "tests/test_feed.py::test_the_customer_view_is_the_same_for_a_valid_empty_answer_and_a_failed_feed": [
+   "passed",
+   ""
+  ],
+  "tests/test_hold.py::test_a_hold_freezes_the_customer_view_and_notices_and_resumes_only_with_evidence": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_a_materially_different_email_copy_is_a_change_to_verify_not_a_second_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_a_reused_message_key_with_another_order_id_is_another_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_a_reused_message_key_with_changed_facts_is_a_change_not_a_resend": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_a_transport_retry_is_recognized_by_its_message_key": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_an_uncertain_write_is_resolved_by_readback_before_any_second_write": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_an_unknown_location_goes_to_intake_and_to_the_data_steward": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_an_unresolved_input_is_read_again_when_replayed_after_the_fix": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_customer_order_ids_are_normalized_before_matching": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_edi_then_email_copy_is_one_order_with_two_receipts_and_one_receipt_notice": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_email_first_then_edi_is_still_one_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_location_alias_from_config_is_applied": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_naive_times_are_rejected": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_the_same_order_id_from_another_organization_is_another_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_unresolved_input_stays_in_the_intake_queue_and_is_never_shown[receipt0-verified organization]": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_unresolved_input_stays_in_the_intake_queue_and_is_never_shown[receipt1-verified organization]": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_unresolved_input_stays_in_the_intake_queue_and_is_never_shown[receipt2-order ID]": [
+   "passed",
+   ""
+  ],
+  "tests/test_identity.py::test_unresolved_input_stays_in_the_intake_queue_and_is_never_shown[receipt3-unsupported characters]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M02]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M03]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M04]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M05]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M06]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M07]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M08]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M09]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M10]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M11]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M12]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M13]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M14]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M15]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M16]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M17]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M18]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M19]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M20]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M21]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M22]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M23]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M24]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M25]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M26]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M27]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_each_step_opens_and_closes_exactly_the_expected_work[M28]": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_final_state_matches_the_epilogue": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_one_receipt_notice_and_five_minutes_to_visible_receipt": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_org_b_never_sees_a_reference_a_title_a_count_a_document_or_a_notice": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_package_copy_of_the_trace_is_identical": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_replay_matches_the_trace_file_byte_for_byte": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_the_three_feed_cases_route_to_different_owners": [
+   "passed",
+   ""
+  ],
+  "tests/test_model_trace.py::test_trace_has_one_row_per_step_and_the_agreed_columns": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_a_vessel_event_never_moves_a_leg_past_a_container_that_has_not_loaded": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_any_mix_of_equivalent_receipts_is_one_order_and_one_receipt_notice": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_applying_any_event_twice_changes_nothing": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_the_effective_estimate_is_always_the_latest_created": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_the_effective_state_does_not_depend_on_arrival_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_properties.py::test_the_order_never_reads_delivered_without_destination_evidence": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_a_signed_notification_for_the_subscribed_scope_is_accepted": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers0-[{\"eventID\":\"MODEL-EV-0001\"}] -model-shared-secret-SUB-MODEL-1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers1-[{\"eventID\":\"MODEL-EV-0001\"}]-other-secret-SUB-MODEL-1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers2-[{\"eventID\":\"MODEL-EV-0001\"}]-model-shared-secret-SUB-MODEL-2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers3-[{\"eventID\":\"MODEL-EV-0001\"}]-model-shared-secret-SUB-MODEL-1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers4-[{\"eventID\":\"MODEL-EV-0001\"}]-model-shared-secret-SUB-MODEL-1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers5-[{\"eventID\":\"MODEL-EV-0001\"}]--SUB-MODEL-1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_anything_else_is_refused[headers6-[{\"eventID\":\"MODEL-EV-0001\"}]-model-shared-secret-]": [
+   "passed",
+   ""
+  ],
+  "tests/test_push.py::test_header_names_are_case_insensitive": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_a_corrected_order_resolves_the_clarification_through_one_recorded_change": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_a_superseded_edition_puts_the_order_in_clarification": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_each_quote_problem_has_its_own_reason[facts0-quote.missing]": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_each_quote_problem_has_its_own_reason[facts1-quote.expired]": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_each_quote_problem_has_its_own_reason[facts2-quote.other_org]": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_the_customer_retrieves_the_exact_accepted_edition_after_acceptance": [
+   "passed",
+   ""
+  ],
+  "tests/test_quote_edition.py::test_unknown_and_other_organization_quotes_read_the_same_to_the_customer": [
+   "passed",
+   ""
+  ],
+  "tests/test_replay_cli.py::test_check_passes_on_the_trace_and_fails_on_a_changed_copy": [
+   "passed",
+   ""
+  ],
+  "tests/test_replay_cli.py::test_line_endings_matter_for_excel": [
+   "passed",
+   ""
+  ],
+  "tests/test_replay_cli.py::test_write_and_print": [
+   "passed",
+   ""
+  ],
+  "tests/test_split_delivery.py::test_a_delivered_shipment_is_not_checked_for_overdue_milestones": [
+   "passed",
+   ""
+  ],
+  "tests/test_split_delivery.py::test_discharge_and_gate_out_never_count_as_delivery": [
+   "passed",
+   ""
+  ],
+  "tests/test_split_delivery.py::test_invoice_release_is_independent_of_delivery": [
+   "passed",
+   ""
+  ],
+  "tests/test_split_delivery.py::test_one_child_delivered_shows_one_of_two_and_the_pod_has_its_own_state": [
+   "passed",
+   ""
+  ],
+  "tests/test_split_delivery.py::test_only_an_authorized_last_mile_source_changes_delivery": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[__init__.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[acceptance.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[adapters/__init__.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[adapters/dcsa_tnt_220.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[adapters/push.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[contracts/__init__.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[keys.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[model.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[quotes.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[replay.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[scenario.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[service.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[text.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_no_clock_randomness_or_network[view.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[__init__.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[acceptance.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[adapters/__init__.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[adapters/dcsa_tnt_220.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[adapters/push.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[keys.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[model.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[quotes.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[replay.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[scenario.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[service.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[text.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_static.py::test_only_the_contract_layer_may_use_jsonschema[view.py]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.3]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.4]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.5]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.6]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.7]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-1.8]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.3]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.4]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.5]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.6]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.7]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[A0-2.8]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R01]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R02]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R03]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R04]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R05]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R06]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R07]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R08]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R09]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_each_case_points_to_an_existing_reference_test[R10]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_gate_case_of_the_design_is_in_the_matrix": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_access.py::test_organization_b_receives_no_notice_across_the_whole_model_order]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_access.py::test_search_never_returns_another_organizations_order_even_by_exact_reference]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_amendments.py::test_a_confirmation_created_before_the_change_does_not_restore_booked]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_amendments.py::test_a_declined_change_keeps_scope_and_bookings_and_tells_the_customer_once]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_contracts.py::test_a_complete_carrier_profile_satisfies_its_contract]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_dcsa_adapter.py::test_model_events_map_to_the_expected_evidence]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_evidence.py::test_a_confirmation_applies_to_the_bound_leg_only0]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_evidence.py::test_a_confirmation_applies_to_the_bound_leg_only1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_evidence.py::test_a_departure_with_one_of_two_containers_loaded_leaves_the_leg_booked_and_operations_gets_the_gap]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_feed.py::test_a_valid_empty_answer_is_a_success_and_changes_nothing_else]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_feed.py::test_an_overdue_milestone_with_a_healthy_feed_is_an_operations_item_not_an_incident]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_feed.py::test_failures_inside_the_window_open_nothing_and_the_window_opens_one_incident]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_feed.py::test_paging_moves_the_checkpoint_only_after_every_page]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_hold.py::test_a_hold_freezes_the_customer_view_and_notices_and_resumes_only_with_evidence]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_identity.py::test_a_materially_different_email_copy_is_a_change_to_verify_not_a_second_order]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_identity.py::test_an_unknown_location_goes_to_intake_and_to_the_data_steward]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_identity.py::test_edi_then_email_copy_is_one_order_with_two_receipts_and_one_receipt_notice]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_model_trace.py::test_one_receipt_notice_and_five_minutes_to_visible_receipt]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_model_trace.py::test_the_three_feed_cases_route_to_different_owners]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_push.py::test_a_signed_notification_for_the_subscribed_scope_is_accepted]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_quote_edition.py::test_a_superseded_edition_puts_the_order_in_clarification]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_quote_edition.py::test_unknown_and_other_organization_quotes_read_the_same_to_the_customer]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_split_delivery.py::test_discharge_and_gate_out_never_count_as_delivery]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_split_delivery.py::test_one_child_delivered_shows_one_of_two_and_the_pod_has_its_own_state]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Acceptance_Matrix.csv-tests/test_split_delivery.py::test_only_an_authorized_last_mile_source_changes_delivery]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Access_Matrix.csv-tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only0]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Access_Matrix.csv-tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Access_Matrix.csv-tests/test_access.py::test_only_finance_releases_an_invoice]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Access_Matrix.csv-tests/test_model_trace.py::test_org_b_never_sees_a_reference_a_title_a_count_a_document_or_a_notice]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_access.py::test_only_finance_releases_an_invoice]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_amendments.py::test_a_declined_change_keeps_scope_and_bookings_and_tells_the_customer_once]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_amendments.py::test_a_removed_line_leaves_the_view_and_its_booking_goes_to_the_owner_to_cancel]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_evidence.py::test_an_estimate_without_creation_time_is_held_for_review]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_evidence.py::test_evidence_for_an_unbound_booking_goes_to_integration_not_to_a_shipment]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_evidence.py::test_two_equally_new_estimates_that_disagree_withdraw_the_eta_until_a_newer_one_settles_it]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_feed.py::test_an_overdue_milestone_with_a_healthy_feed_is_an_operations_item_not_an_incident]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_feed.py::test_failures_inside_the_window_open_nothing_and_the_window_opens_one_incident]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_hold.py::test_a_hold_freezes_the_customer_view_and_notices_and_resumes_only_with_evidence]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_identity.py::test_an_unknown_location_goes_to_intake_and_to_the_data_steward]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_identity.py::test_unresolved_input_stays_in_the_intake_queue_and_is_never_shown]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_every_reference_test_named_in_a_working_file_exists[Exception_Routing.csv-tests/test_quote_edition.py::test_a_superseded_edition_puts_the_order_in_clarification]": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_the_dcsa_fixture_file_is_valid_json": [
+   "passed",
+   ""
+  ],
+  "tests/test_traceability.py::test_the_package_copy_of_each_working_file_matches_the_fixture[Acceptance_Matrix.csv]": [
+   "passed",
+   ""
+  ]
+ },
+ "suite": "M03"
+}

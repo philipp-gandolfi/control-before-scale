@@ -1,0 +1,25 @@
+TECHNICAL KIT | EVERY HANDOFF HAS A HOME
+Ed1.0 | December 2026
+
+Start in 07_Reference_Implementation/. Read canon/README.md and README.md.
+Run from the reference folder with Python 3.10 or later:
+
+    python -B -m unittest discover -s tests -t .
+
+Expected recorded result: 113 tests, 100% branch coverage,
+56 rule mutants caught. Compare with TESTS_RUN.md there.
+The suite needs no network. Optional jsonschema adds the schema cross-check.
+
+Read in order:
+02_Technical_Design.md         Rules, decisions and state boundaries
+02D_Contracts.md               Contracts and their matching JSON Schemas
+03_Pilot_and_Acceptance.md     Cases, owners and the tests that prove them
+04_Scope_and_Stages.txt        Boundaries from offline to G2
+05_Working_Files/              CSVs for the test and the desks
+06_Questions_and_H0_Checklist.md  OPEN decisions and their evidence
+07_Reference_Implementation/   Canon, Python, SQLite, contracts, fixtures and runs
+08_Fact_Sheet.md               Dated public sources and model boundaries
+
+Open ../03_H0_Run_Sheet.md for the live comparison. H0-S1 proves the
+customer view before booking. H0-S2 uses one evidence test on each available
+pickup path. A MODEL pass never closes an H0 result.

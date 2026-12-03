@@ -1,0 +1,59 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/desk_calendar.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "business_days": {
+      "items": {
+        "enum": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "closes": {
+      "pattern": "^\\d{2}:\\d{2}$",
+      "type": "string"
+    },
+    "code": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "holidays": {
+      "items": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "opens": {
+      "pattern": "^\\d{2}:\\d{2}$",
+      "type": "string"
+    },
+    "time_zone": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "utc_offset_minutes": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "business_days",
+    "closes",
+    "code",
+    "holidays",
+    "opens",
+    "time_zone",
+    "utc_offset_minutes"
+  ],
+  "title": "desk_calendar v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

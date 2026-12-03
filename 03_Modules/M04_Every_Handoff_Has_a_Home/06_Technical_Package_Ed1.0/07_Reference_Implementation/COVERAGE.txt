@@ -1,0 +1,17 @@
+coverage 7.18.0, Python 3.12.14, branch coverage of src/handoff_home
+Command: python -B -m coverage run --branch --source=src/handoff_home -m unittest discover -s tests -t .
+Then: python -B -m coverage report -m
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+src/handoff_home/__init__.py        6      0      0      0   100%
+src/handoff_home/canon.py          99      0     18      0   100%
+src/handoff_home/contracts.py     133      0     90      0   100%
+src/handoff_home/home.py          491      0    170      0   100%
+src/handoff_home/identity.py       48      0      0      0   100%
+src/handoff_home/journey.py        84      0     20      0   100%
+src/handoff_home/normalize.py     138      0     20      0   100%
+src/handoff_home/store.py          36      0      4      0   100%
+src/handoff_home/timefmt.py        49      0     16      0   100%
+---------------------------------------------------------------------------
+TOTAL                            1084      0    338      0   100%

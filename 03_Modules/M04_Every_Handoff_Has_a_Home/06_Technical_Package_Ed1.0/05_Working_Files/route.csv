@@ -1,0 +1,5 @@
+leg,from,to,assigned_partner,desk,events,releases_before
+truck,KAISERAUGST-YARD,DEDUI,TRK-MODEL-ALB,basel_export_desk,pickup_completed@@order.pickup_place; terminal_arrived@DEDUI,
+barge,DEDUI,NLRTM,BRG-MODEL-RHEIN,basel_export_desk,loaded@DEDUI; departed@DEDUI; arrived@NLRTM,
+ocean,NLRTM,USHOU,OCN-MODEL-GULF,houston_import_desk,loaded@NLRTM; departed@NLRTM; arrived@USHOU; discharged@USHOU; gated_out@USHOU,
+dray,USHOU,HOUSTON-CONSIGNEE,DRY-MODEL-GULF,houston_import_desk,collected@USHOU; delivered@@order.delivery_place,"collected: customs, line, terminal"

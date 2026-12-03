@@ -1,0 +1,31 @@
+# MODEL receiving settings for HOU-01 (receiving.v1, local to the package; joins config.v1 with Design v3).
+# Every value here is a MODEL value that Kinward Freight or the tenant confirms; ACCEPTANCE.md lists each one.
+schema_version: receiving.v1
+own_authserv_id: mx.kinward-model.example.org          # T28, EM08-Q15: which Authentication-Results header the tenant adds
+internal_domains: [kinward-model.example.org]
+public_suffixes:                                       # MODEL stand-in for the Public Suffix List
+  - example.com
+  - example.net
+  - example.org
+forward_min_quote_chars: 200                           # a forward links to its original only above this quote length
+provenance_min_chars: 64                               # Design 2A.5: a prose span counts as quoted from 64 characters
+they_wait_classes:                                     # classes that open "they wait for us" (TW)
+  - status_inquiry
+  - document_requested
+  - change_request
+  - quote_or_rate_request
+  - booking_or_order
+review_deadline_business_hours: 8                      # the review list's deadline, as in config.v1 review_list
+max_page_crashes: 2                                    # Design 2A.3
+draft:
+  per_sender_per_day: 3                                # rate limit for draft proposals per sender domain and day
+  global_stop: false
+  portal_hint_url: https://portal.kinward-model.example.org/track
+owner:
+  client_assignment:                                   # W21: the desk's client assignment from CargoWise (MODEL)
+    CUS-KEL: staff:0a1b2c3d4e5f6071
+    CUS-ALD: staff:1b2c3d4e5f607182
+  rotation:                                            # the desk rotation for everything else (MODEL)
+    - staff:0a1b2c3d4e5f6071
+    - staff:1b2c3d4e5f607182
+    - staff:2c3d4e5f60718293

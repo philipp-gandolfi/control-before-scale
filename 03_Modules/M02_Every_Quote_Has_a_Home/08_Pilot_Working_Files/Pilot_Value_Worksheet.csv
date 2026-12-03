@@ -1,0 +1,12 @@
+measure,unit,baseline,pilot,population_or_formula,owner,evidence_reference
+Usable price time,minutes,,,First input to the first visible archived usable price,Houston,
+K02 within 10 seconds,percent,,,"Eligible original submissions with the archived price visible within 10,000 ms, divided by all eligible original submissions",Kinward Freight IT,
+Firm quote coverage,percent,,,"Distinct original-scope inquiries with a firm quote, divided by all captured original-scope inquiries",Pricing,
+Budget estimate coverage,percent,,,"Distinct original-scope inquiries with a budget range, divided by all captured original-scope inquiries",Pricing,
+Manual handling per inquiry,minutes,,,"Comparable total handling minutes, divided by distinct inquiries",Operations,
+Rate upkeep,minutes,,,Total for the pilot scope during the measured period,Pricing,
+Firm acceptance rate,percent,,,"Unique valid firm quotes accepted, divided by eligible firm quotes",Operations,
+Booking rate,percent,,,"Unique confirmed bookings, divided by accepted firm orders",Operations,
+Realized margin,reporting currency,,,"Realized revenue less comparable allowed cost, by booked scope",Finance,
+Budget estimates that became firm quotes,percent,,,"Budget inquiries that became comparable firm quotes, divided by all comparable budget inquiries",Pricing,
+Budget range accuracy,percent,,,"Comparable actual costs inside the budget range, divided by all comparable cases with actual costs",Finance,

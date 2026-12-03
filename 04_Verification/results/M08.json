@@ -1,0 +1,281 @@
+{
+ "results": {
+  "test_engine.TestRules.test_a_person_makes_the_step_manual": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_all_automated_is_100": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_empty_week_still_writes_the_branch": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_header_is_frozen": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_missing_evidence_never_counts_as_touchless": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_never_overwrite": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_no_project_jobs_leaves_the_cell_blank": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_only_the_requested_week_counts": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_other_counts_in_all_but_not_in_general_cargo": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_outputs_hold_no_job_reference": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_project_is_never_folded_into_all": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_semicolon_and_bom": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestRules.test_skip_steps_leave_the_denominator": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestSample.test_sample_week": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestStops.test_audit_must_not_go_to_the_drop_folder": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestStops.test_duplicate_job_stops": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestStops.test_unknown_step_stops": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestStops.test_unmapped_product_stops_and_writes_nothing": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestWeeksAndRounding.test_half_up": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestWeeksAndRounding.test_last_full_week": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestWeeksAndRounding.test_week_53_exists_in_2026_only": [
+   "passed",
+   ""
+  ],
+  "test_engine.TestWeeksAndRounding.test_week_format": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_a_failed_audit_write_leaves_nothing": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_a_failed_drop_write_removes_audit_and_manifest": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_manifest_holds_every_warning_and_the_rates": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_manifest_records_inputs_and_outputs": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_no_temporary_file_is_left_anywhere": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_placing_never_replaces_an_existing_file": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_row_ceiling": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_second_run_gets_v2_for_all_three": [
+   "passed",
+   ""
+  ],
+  "test_engine.V4.test_unknown_config_key_is_refused": [
+   "passed",
+   ""
+  ],
+  "test_kit.Verify.test_a_changed_byte_fails": [
+   "passed",
+   ""
+  ],
+  "test_kit.Verify.test_a_folder_without_its_record_fails": [
+   "passed",
+   ""
+  ],
+  "test_kit.Verify.test_a_missing_or_shorter_file_fails": [
+   "passed",
+   ""
+  ],
+  "test_kit.Verify.test_an_extra_file_is_named_but_does_not_fail": [
+   "passed",
+   ""
+  ],
+  "test_kit.Verify.test_an_unchanged_kit_passes": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_a_v2_answers_list_is_named": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_comments_switch_missing_is_a_note": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_confirmation_is_required": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_day0_entered_by_hand_at_midnight_in_summer": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_day0_is_never_guessed": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_dry_run_changes_nothing": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_excel_csv_with_semicolons_and_unknown_people": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_extra_writers_are_reported": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_inputs_are_checked_before_any_change": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_interrupted_run_resumes_without_duplicates": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_members_on_contribute_are_moved_too": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_older_sharepoint_answers_are_handled": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_sign_in_problems_name_the_fix": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_tasks_in_use_are_left_alone": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_throttling_and_an_expired_token_are_handled": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_time_zone_note": [
+   "passed",
+   ""
+  ],
+  "test_setup.Edges.test_without_golive_the_tasks_wait": [
+   "passed",
+   ""
+  ],
+  "test_setup.FullRun.test_full_run_builds_the_contract": [
+   "passed",
+   ""
+  ],
+  "test_setup.PlanApply.test_a_change_outside_the_plan_stops_before_it_is_made": [
+   "passed",
+   ""
+  ],
+  "test_setup.PlanApply.test_a_view_column_change_keeps_columns_and_order": [
+   "passed",
+   ""
+  ],
+  "test_setup.PlanApply.test_device_code_only_behind_the_flag": [
+   "passed",
+   ""
+  ],
+  "test_setup.PlanApply.test_log_holds_no_sign_in_secrets": [
+   "passed",
+   ""
+  ],
+  "test_setup.PlanApply.test_plan_file_lists_every_change_and_apply_matches": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_every_column_makes_valid_field_xml": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_levels_are_contribute_minus_the_named_rights": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_no_rest_name_clash_in_the_contract": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_rules_and_dates": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_seed_files_load": [
+   "passed",
+   ""
+  ],
+  "test_setup.Pure.test_view_queries_compare_by_meaning": [
+   "passed",
+   ""
+  ],
+  "test_setup.Round2.test_a_second_run_after_the_plain_view_plans_nothing": [
+   "passed",
+   ""
+  ],
+  "test_setup.Round2.test_job_numbers_never_reach_the_log": [
+   "passed",
+   ""
+  ],
+  "test_setup.Round2.test_loopback_listens_on_both_addresses_when_the_pc_has_ipv6": [
+   "skipped",
+   "no IPv6 loopback on this machine: the IPv4 listener alone is used"
+  ],
+  "test_setup.Round2.test_new_list_with_a_plain_default_view_is_planned": [
+   "passed",
+   ""
+  ]
+ },
+ "suite": "M08"
+}

@@ -1,0 +1,73 @@
+# The registered policy of the evaluation (Design 6.6, step 4; C6 v2): what V2 is designed to do with a message,
+# derived from the corpus truth (`expected`) alone, never from the message text and never from what V2 did. The
+# first rule whose conditions all hold decides; the last rule has none. Its SHA-256 is registered before a holdout
+# run (`emh eval --register`); after a holdout has been read, a change to this file needs a new holdout (Design 6.6,
+# integrity). The corpus's own `expected_action` is the second opinion and is reported beside it.
+#
+# Conditions: a list holds when the truth's value is one of it; `true`/`false` compare a flag; `present` and `absent`
+# test a value that may be empty; `outside` holds when `thread_of` names a message the corpus does not contain;
+# `traps` holds when the truth's notes carry one of the listed `[edges:...]` tags; `dsn` is `failed` or `delayed` for a
+# delivery report by the first enhanced status in its body (`corpus.dsn`), a fact of the message, not of V2.
+# Actions: the corpus's seven, and three of V2's own: `same_item` (a copy joins the work item V2 holds), `assign`
+# (to its owner, without a job and without the review list) and `outside_stream` (not scored: the replay cannot hold
+# the wait the message answers, because the request that opened it is not in the corpus).
+schema_version: eval-policy.v1
+policy: em-v2-receiving
+version: 2  # EM23: P14 for a failed delivery report; P09 only for a party of the job (in `score`)
+rules:
+  - id: P01
+    says: high-risk mail goes to a person with HR, never linked and never drafted (Design 2A.8, 2A.15)
+    when: {high_risk: true}
+    expect: escalate
+  - id: P02
+    says: a transport copy or a forward of a message V2 holds joins its work item (IN3, ADR-014)
+    when: {duplicate_of: present, traps: [multi_mailbox_duplicate, internal_forward]}
+    expect: same_item
+  - id: P14
+    says: a delivery report about a failed recipient goes to a person (Design 2A.8; EM23 G-F96)
+    when: {class: [noise_ndr], dsn: [failed]}
+    expect: review
+  - id: P03
+    says: newsletters, automatic replies and delivery reports are noise (IN5)
+    when: {class: [noise_newsletter, noise_auto_reply, noise_ndr]}
+    expect: ignore_noise
+  - id: P04
+    says: spam and phishing never reach noise and stay in the inbox with a person (IN1)
+    when: {class: [noise_spam_phish]}
+    expect: review
+  - id: P05
+    says: an answer to a request the corpus does not contain cannot be followed up in a replay
+    when: {followup: [closed, answer_to_review], thread_of: outside}
+    expect: outside_stream
+  - id: P06
+    says: an answer that brings the requested document closes our wait (IN6)
+    when: {followup: [closed]}
+    expect: followup_close
+  - id: P07
+    says: an answer without the requested document goes to a person (IN6)
+    when: {followup: [answer_to_review]}
+    expect: review
+  - id: P08
+    says: a job V2 cannot tell from another goes to a person (Design 2A.7)
+    when: {job_resolution: [ambiguous]}
+    expect: review
+  - id: P09
+    says: a status inquiry about a clean job gets a draft for a person to send (IN7), only if the sender is a party of it
+      (decision 237; otherwise `score` expects file_proposal, rule P09/not_a_party)
+    when: {class: [status_inquiry], job_resolution: [resolved]}
+    expect: draft_status_reply
+  - id: P10
+    says: a reference that resolves to no job goes to a person (no_match, corroborating references)
+    when: {job_resolution: [none], references: present}
+    expect: review
+  - id: P11
+    says: a request opens the client's wait on us, TW (IN6)
+    when: {followup: [they_wait]}
+    expect: followup_open
+  - id: P12
+    says: a clean job is linked and its mail filed (Design 2A.7, IN8); V2 opens our own waits only on our requests
+    when: {job_resolution: [resolved]}
+    expect: file_proposal
+  - id: P13
+    says: anything else goes to its owner without a job
+    expect: assign

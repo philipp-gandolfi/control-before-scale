@@ -1,0 +1,49 @@
+{
+  "edition": "Ed1.0",
+  "as_of": "Dec. 1, 2026",
+  "month": "December 2026",
+  "release_month": "2026-12",
+  "brief_pages": 12,
+  "prospectus_pages": 8,
+  "part_a_usd": "61,440.00",
+  "part_b_usd": "9,060.00",
+  "pro_forma": "the Gandolfi Insight offer",
+  "finance_source": "Approved commercial inputs of the Gandolfi Insight offer, Nov. 30, 2026",
+  "public_facts": [
+    {
+      "id": "F01",
+      "claim": "CargoWise describes Neo as a web portal for customer access to order and shipment information.",
+      "boundary": "The description establishes the product category. Kinward Freight must prove the prebooking view and its permissions at H0-S1.",
+      "source": "CargoWise Neo",
+      "url": "https://www.cargowise.com/solutions/cargowise-neo/"
+    },
+    {
+      "id": "F02",
+      "claim": "DEDUI identifies Duisburg, Germany.",
+      "boundary": "This is the location code. The model calls its illustrative stop the Duisburg terminal.",
+      "source": "UNECE UN/LOCODE 2025-1, Germany",
+      "url": "https://unlocode.unece.org/publications/"
+    },
+    {
+      "id": "F03",
+      "claim": "NLRTM identifies Rotterdam, Netherlands.",
+      "boundary": "This is the location code. Terminal, vessel, schedule and carrier details in the case are illustrative.",
+      "source": "UNECE UN/LOCODE 2025-1, Netherlands",
+      "url": "https://unlocode.unece.org/publications/"
+    },
+    {
+      "id": "F04",
+      "claim": "USHOU identifies Houston, Texas.",
+      "boundary": "This is the location code. It does not identify the terminal or a consignee facility.",
+      "source": "UNECE UN/LOCODE 2025-1, United States",
+      "url": "https://unlocode.unece.org/publications/"
+    },
+    {
+      "id": "F05",
+      "claim": "The container check digit validates the recorded prefix and serial number.",
+      "boundary": "The model container fails the ISO 6346 digit check by design. Kinward Freight must agree its equipment and facility matching at H0.",
+      "source": "Bureau International des Containers, check digit calculator",
+      "url": "https://www.bic-code.org/check-digit-calculator/"
+    }
+  ]
+}

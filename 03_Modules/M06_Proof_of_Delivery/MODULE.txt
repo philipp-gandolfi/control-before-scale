@@ -1,0 +1,39 @@
+M06  PROOF OF DELIVERY
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+An Excel workbook that tracks every board decision and measure like a shipment, from Quoted through
+Booked and Delivered to POD, the documented proof that it was delivered. A cockpit shows deadlines,
+exceptions and owners. The workbook calculates without macros: 31 sheets, 471,752 formula cells. An
+optional VBA layer, delivered as source in VBA_Source, imports the decisions and measures of each
+paper edition as a manifest, takes month-end snapshots, writes the monthly report and logs every
+edit. Its six standard modules and two workbook events are imported by hand into desktop Excel on
+Windows. Without macros, the Guide sheet describes the manual steps.
+
+FOR
+The office that keeps the register for the CEO, the owners of the measures and Finance; IT for the
+VBA layer.
+
+START WITH
+ProofOfDelivery.xlsx, sheet Guide. For the VBA layer: VBA_Source/Installation.md, then
+VBA_Source/Host_Checks_H01_H23.md.
+
+TESTS
+No automated suite in this kit; tools/run_all.py reports the module as not_automated.
+The formulas were tested in LibreOffice in the original delivery: 84 of 84 formula and check cases,
+35 of 35 counter-checks, 3 of 3 additional cases, 30,949 compared values, no deviation.
+04_Verification/M06_Proof_of_Delivery/TEST_RECORD.txt sets out the run.
+Open, and possible only in desktop Excel on Windows: the host checks H01 to H23 for the VBA layer
+and 25 host cases for import, edit log, snapshot, monthly report and environment, in
+04_Verification/M06_Proof_of_Delivery/HOST_CASES.json. VBA_Source/Self_Check.md and
+VBA_Source/verification_static.json record the static checks of the VBA source.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.
+- Proof of Delivery names the end state of a decision. It is not the proof of delivery of a
+  shipment.
+- VBA_Source/Self_Check.md is partly in German.

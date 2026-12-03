@@ -1,0 +1,2671 @@
+{
+  "recorded": "prototype run on the model day, replayed offline",
+  "model_day": "2026-11-29",
+  "catalog_revision": "MODEL-CATALOG-3",
+  "context": {
+    "environment": "prototype",
+    "model": true,
+    "today": "2026-11-29",
+    "catalog_revision": "MODEL-CATALOG-3",
+    "note": "Prototype with synthetic test data. No real shipment, price or booking."
+  },
+  "products": [
+    {
+      "code": "HAM-HOU-FCL-DOOR",
+      "name": "Hamburg → Houston",
+      "scope": "FCL 40HC · door to door",
+      "unit": "Container",
+      "max_units": 10,
+      "project": false
+    },
+    {
+      "code": "HAM-HOU-FCL-PORT",
+      "name": "Hamburg → Houston",
+      "scope": "FCL 40HC · port to port",
+      "unit": "Container",
+      "max_units": 10,
+      "project": false
+    },
+    {
+      "code": "RTM-HOU-FCL-PORT",
+      "name": "Rotterdam → Houston",
+      "scope": "FCL 40HC · port to port",
+      "unit": "Container",
+      "max_units": 10,
+      "project": false
+    },
+    {
+      "code": "RUHR-HOU-PROJECT",
+      "name": "Ruhr region → Houston area",
+      "scope": "Packed machine modules · pickup, ocean freight and destination delivery",
+      "unit": "Module",
+      "max_units": 3,
+      "project": true
+    }
+  ],
+  "doors": {
+    "customer": {
+      "challenge": {
+        "challenge_id": "demo-challenge-customer",
+        "expires_in_seconds": 600,
+        "message": "If the code and the address belong to an account, we have sent a six-digit code."
+      },
+      "code": "190973",
+      "session": {
+        "token": "demo-session-customer",
+        "door": "customer",
+        "label": "Alpha Model Industries (test)",
+        "expires_at": "2026-11-29T16:00:00.229367Z"
+      },
+      "email": "john.doe@alpha-model.example"
+    },
+    "guest": {
+      "challenge": {
+        "challenge_id": "demo-challenge-guest",
+        "expires_in_seconds": 600,
+        "message": "We have sent a six-digit code to your email address."
+      },
+      "code": "399770",
+      "session": {
+        "token": "demo-session-guest",
+        "door": "guest",
+        "label": "Guest",
+        "expires_at": "2026-11-29T16:00:01.186784Z"
+      },
+      "email": "ana.planner@gamma-model.example"
+    }
+  },
+  "quotes": [
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-464301F3389142CFAB46DCAEDBAEBCF6",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 218500,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.239284Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-464301F3389142CFAB46DCAEDBAEBCF6/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 14.2
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-F5EC09940C5D427BB6802B7E26F078E7",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 437000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.351649Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-F5EC09940C5D427BB6802B7E26F078E7/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.2
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-75AF69532EFA4405A82E13B1381C3624",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 655500,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.460144Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-75AF69532EFA4405A82E13B1381C3624/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 14.6
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-D4D534F67A324C98BB644260F055EAE4",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {}
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-D7DF8D2A1E4846868174AAEA80434EDE",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {}
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-D2EF846BB32847E9A86EFD8B119417F5",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "customer",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {}
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-563774AB7FED49A0AA8CD422D250D355",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 216000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.632109Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-563774AB7FED49A0AA8CD422D250D355/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 12.0
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-CD31E05688FE4F049234309CE227E701",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 432000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.742027Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-CD31E05688FE4F049234309CE227E701/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 11.7
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-C63E9D9B12194D3DAA5739020A77BACF",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 648000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:00.849418Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-C63E9D9B12194D3DAA5739020A77BACF/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.8
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-383BBF46A1C54C0198982C55393A52F7",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 1200000,
+          "high": 1600000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-383BBF46A1C54C0198982C55393A52F7/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.5
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-3FEA6C7535734DD38FB44C8824C5E898",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 2400000,
+          "high": 3200000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-3FEA6C7535734DD38FB44C8824C5E898/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.9
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-6EB55D2BFED04EAE9AA51011D668077A",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 3600000,
+          "high": 4800000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-6EB55D2BFED04EAE9AA51011D668077A/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 11.0
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-EC61EF7C26E94820ACE08FD43BA3B573",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 1200000,
+          "high": 1600000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-EC61EF7C26E94820ACE08FD43BA3B573/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.5
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-5D56D01BDD574EA7884CE9A82016D14D",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 2400000,
+          "high": 3200000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-5D56D01BDD574EA7884CE9A82016D14D/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.5
+      }
+    },
+    {
+      "door": "customer",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-DD05938E2AA74838A8463D741AEB1931",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "customer",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 3600000,
+          "high": 4800000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-DD05938E2AA74838A8463D741AEB1931/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "contract rates of MODEL-ALPHA where they exist",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "john.doe@alpha-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.9
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-CDDDCE39CFAC475290E8C859255CFF1F",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 223500,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.195607Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-CDDDCE39CFAC475290E8C859255CFF1F/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.3
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-E9E23885C4464CA29DFE4D654564324A",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 447000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.249449Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-E9E23885C4464CA29DFE4D654564324A/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.5
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-4D25E3EC34C049618D3721CB955873C2",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 670500,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.301995Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-4D25E3EC34C049618D3721CB955873C2/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.8
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-ED0245176F8D4026B45BCB438D26A907",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        }
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-6BCA5F2DADCA4644A6376A79E9884504",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        }
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-C3F42A07110E4820A23B81C042681A09",
+        "version": 1,
+        "state": "UNAVAILABLE",
+        "door": "guest",
+        "request": {
+          "product": "HAM-HOU-FCL-DOOR",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": null,
+        "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+        "alternative": {
+          "product": "HAM-HOU-FCL-PORT",
+          "scope": "FCL 40HC · port to port"
+        },
+        "document_url": null,
+        "email": null,
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "UNAVAILABLE"
+        ],
+        "emails": {
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        }
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-C336CE3E2068477D8540A10903F771AB",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 216000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.416803Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-C336CE3E2068477D8540A10903F771AB/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 12.6
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-263F330FD0BC4C579E51293EFA66096E",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 432000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.469965Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-263F330FD0BC4C579E51293EFA66096E/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.3
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-751E77D73FAB4FDB92907580548F348F",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RTM-HOU-FCL-PORT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "firm",
+          "currency": "USD",
+          "amount": 648000,
+          "low": null,
+          "high": null,
+          "accept_by": "2026-12-01T12:00:01.520484Z",
+          "assumptions": "Capacity is confirmed at booking.",
+          "data_as_of": null,
+          "included_scope": "FCL 40HC · port to port",
+          "exclusions": null,
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-751E77D73FAB4FDB92907580548F348F/document",
+        "email": "sent",
+        "can_accept": true
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 11.2
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-BD2603229EDA44A8A1FCE5673AE09DA2",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 1200000,
+          "high": 1600000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-BD2603229EDA44A8A1FCE5673AE09DA2/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 13.2
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-CF0F00E132424AC097ED7692ED559E7E",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 2400000,
+          "high": 3200000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-CF0F00E132424AC097ED7692ED559E7E/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 17.7
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-EE99799146B94B7196DF7764D885A721",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2026-12-15",
+          "service_end": "2026-12-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 3600000,
+          "high": 4800000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-EE99799146B94B7196DF7764D885A721/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.2
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 1
+      },
+      "response": {
+        "reference": "EQ-EF958CBF5924455C890B7603AC4845E8",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 1
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 1200000,
+          "high": 1600000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-EF958CBF5924455C890B7603AC4845E8/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.6
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 2
+      },
+      "response": {
+        "reference": "EQ-C5CF539746154AC582D345C394059469",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 2
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 2400000,
+          "high": 3200000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-C5CF539746154AC582D345C394059469/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 10.5
+      }
+    },
+    {
+      "door": "guest",
+      "body": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": null,
+        "units": 3
+      },
+      "response": {
+        "reference": "EQ-E5113474F9034B9EB12D9109EA220EEB",
+        "version": 1,
+        "state": "PUBLISHED",
+        "door": "guest",
+        "request": {
+          "product": "RUHR-HOU-PROJECT",
+          "pickup": "2027-04-15",
+          "service_end": "2027-04-15",
+          "units": 3
+        },
+        "terms": {
+          "kind": "budget",
+          "currency": "USD",
+          "amount": null,
+          "low": 3600000,
+          "high": 4800000,
+          "accept_by": null,
+          "assumptions": "Packed modules in the approved model profile.",
+          "data_as_of": "2026-10-31",
+          "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+          "exclusions": "Duties and crane unloading are not included.",
+          "alternative_product": null
+        },
+        "summary": null,
+        "alternative": null,
+        "document_url": "/api/v1/quotes/EQ-E5113474F9034B9EB12D9109EA220EEB/document",
+        "email": "sent",
+        "can_accept": false
+      },
+      "behind": {
+        "tariff": "standard tariff (guest)",
+        "archive_steps": [
+          "CALCULATED_LOCAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVE_PARTIAL",
+          "ARCHIVED_UNPUBLISHED"
+        ],
+        "emails": {
+          "QUOTE": {
+            "to": "ana.planner@gamma-model.example",
+            "state": "SENT"
+          },
+          "LEAD": {
+            "to": "model-sales@kinward-model.example",
+            "state": "SENT"
+          }
+        },
+        "released_after_ms": 9.5
+      }
+    }
+  ],
+  "views": {
+    "EQ-464301F3389142CFAB46DCAEDBAEBCF6": {
+      "reference": "EQ-464301F3389142CFAB46DCAEDBAEBCF6",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 218500,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.239284Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-464301F3389142CFAB46DCAEDBAEBCF6/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-F5EC09940C5D427BB6802B7E26F078E7": {
+      "reference": "EQ-F5EC09940C5D427BB6802B7E26F078E7",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 437000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.351649Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-F5EC09940C5D427BB6802B7E26F078E7/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-75AF69532EFA4405A82E13B1381C3624": {
+      "reference": "EQ-75AF69532EFA4405A82E13B1381C3624",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 655500,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.460144Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-75AF69532EFA4405A82E13B1381C3624/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-D4D534F67A324C98BB644260F055EAE4": {
+      "reference": "EQ-D4D534F67A324C98BB644260F055EAE4",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-D7DF8D2A1E4846868174AAEA80434EDE": {
+      "reference": "EQ-D7DF8D2A1E4846868174AAEA80434EDE",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-D2EF846BB32847E9A86EFD8B119417F5": {
+      "reference": "EQ-D2EF846BB32847E9A86EFD8B119417F5",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "customer",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-563774AB7FED49A0AA8CD422D250D355": {
+      "reference": "EQ-563774AB7FED49A0AA8CD422D250D355",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 216000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.632109Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-563774AB7FED49A0AA8CD422D250D355/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-CD31E05688FE4F049234309CE227E701": {
+      "reference": "EQ-CD31E05688FE4F049234309CE227E701",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 432000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.742027Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-CD31E05688FE4F049234309CE227E701/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-C63E9D9B12194D3DAA5739020A77BACF": {
+      "reference": "EQ-C63E9D9B12194D3DAA5739020A77BACF",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 648000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:00.849418Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-C63E9D9B12194D3DAA5739020A77BACF/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-383BBF46A1C54C0198982C55393A52F7": {
+      "reference": "EQ-383BBF46A1C54C0198982C55393A52F7",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 1200000,
+        "high": 1600000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-383BBF46A1C54C0198982C55393A52F7/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-3FEA6C7535734DD38FB44C8824C5E898": {
+      "reference": "EQ-3FEA6C7535734DD38FB44C8824C5E898",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 2400000,
+        "high": 3200000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-3FEA6C7535734DD38FB44C8824C5E898/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-6EB55D2BFED04EAE9AA51011D668077A": {
+      "reference": "EQ-6EB55D2BFED04EAE9AA51011D668077A",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 3600000,
+        "high": 4800000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-6EB55D2BFED04EAE9AA51011D668077A/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-EC61EF7C26E94820ACE08FD43BA3B573": {
+      "reference": "EQ-EC61EF7C26E94820ACE08FD43BA3B573",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 1200000,
+        "high": 1600000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-EC61EF7C26E94820ACE08FD43BA3B573/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-5D56D01BDD574EA7884CE9A82016D14D": {
+      "reference": "EQ-5D56D01BDD574EA7884CE9A82016D14D",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 2400000,
+        "high": 3200000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-5D56D01BDD574EA7884CE9A82016D14D/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-DD05938E2AA74838A8463D741AEB1931": {
+      "reference": "EQ-DD05938E2AA74838A8463D741AEB1931",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "customer",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 3600000,
+        "high": 4800000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-DD05938E2AA74838A8463D741AEB1931/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-CDDDCE39CFAC475290E8C859255CFF1F": {
+      "reference": "EQ-CDDDCE39CFAC475290E8C859255CFF1F",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 223500,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.195607Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-CDDDCE39CFAC475290E8C859255CFF1F/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-E9E23885C4464CA29DFE4D654564324A": {
+      "reference": "EQ-E9E23885C4464CA29DFE4D654564324A",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 447000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.249449Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-E9E23885C4464CA29DFE4D654564324A/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-4D25E3EC34C049618D3721CB955873C2": {
+      "reference": "EQ-4D25E3EC34C049618D3721CB955873C2",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 670500,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.301995Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-4D25E3EC34C049618D3721CB955873C2/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-ED0245176F8D4026B45BCB438D26A907": {
+      "reference": "EQ-ED0245176F8D4026B45BCB438D26A907",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-6BCA5F2DADCA4644A6376A79E9884504": {
+      "reference": "EQ-6BCA5F2DADCA4644A6376A79E9884504",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-C3F42A07110E4820A23B81C042681A09": {
+      "reference": "EQ-C3F42A07110E4820A23B81C042681A09",
+      "version": 1,
+      "state": "UNAVAILABLE",
+      "door": "guest",
+      "request": {
+        "product": "HAM-HOU-FCL-DOOR",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": null,
+      "summary": "The requested scope has no approved destination delivery rate. Requested scope: FCL 40HC · door to door. The alternative is priced only after an explicit new request, its own calculation and a confirmed archive record.",
+      "alternative": {
+        "product": "HAM-HOU-FCL-PORT",
+        "scope": "FCL 40HC · port to port"
+      },
+      "document_url": null,
+      "email": null,
+      "can_accept": false
+    },
+    "EQ-C336CE3E2068477D8540A10903F771AB": {
+      "reference": "EQ-C336CE3E2068477D8540A10903F771AB",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 216000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.416803Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-C336CE3E2068477D8540A10903F771AB/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-263F330FD0BC4C579E51293EFA66096E": {
+      "reference": "EQ-263F330FD0BC4C579E51293EFA66096E",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 432000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.469965Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-263F330FD0BC4C579E51293EFA66096E/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-751E77D73FAB4FDB92907580548F348F": {
+      "reference": "EQ-751E77D73FAB4FDB92907580548F348F",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RTM-HOU-FCL-PORT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "firm",
+        "currency": "USD",
+        "amount": 648000,
+        "low": null,
+        "high": null,
+        "accept_by": "2026-12-01T12:00:01.520484Z",
+        "assumptions": "Capacity is confirmed at booking.",
+        "data_as_of": null,
+        "included_scope": "FCL 40HC · port to port",
+        "exclusions": null,
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-751E77D73FAB4FDB92907580548F348F/document",
+      "email": "sent",
+      "can_accept": true
+    },
+    "EQ-BD2603229EDA44A8A1FCE5673AE09DA2": {
+      "reference": "EQ-BD2603229EDA44A8A1FCE5673AE09DA2",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 1200000,
+        "high": 1600000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-BD2603229EDA44A8A1FCE5673AE09DA2/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-CF0F00E132424AC097ED7692ED559E7E": {
+      "reference": "EQ-CF0F00E132424AC097ED7692ED559E7E",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 2400000,
+        "high": 3200000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-CF0F00E132424AC097ED7692ED559E7E/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-EE99799146B94B7196DF7764D885A721": {
+      "reference": "EQ-EE99799146B94B7196DF7764D885A721",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2026-12-15",
+        "service_end": "2026-12-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 3600000,
+        "high": 4800000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-EE99799146B94B7196DF7764D885A721/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-EF958CBF5924455C890B7603AC4845E8": {
+      "reference": "EQ-EF958CBF5924455C890B7603AC4845E8",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 1
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 1200000,
+        "high": 1600000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-EF958CBF5924455C890B7603AC4845E8/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-C5CF539746154AC582D345C394059469": {
+      "reference": "EQ-C5CF539746154AC582D345C394059469",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 2
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 2400000,
+        "high": 3200000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-C5CF539746154AC582D345C394059469/document",
+      "email": "sent",
+      "can_accept": false
+    },
+    "EQ-E5113474F9034B9EB12D9109EA220EEB": {
+      "reference": "EQ-E5113474F9034B9EB12D9109EA220EEB",
+      "version": 1,
+      "state": "PUBLISHED",
+      "door": "guest",
+      "request": {
+        "product": "RUHR-HOU-PROJECT",
+        "pickup": "2027-04-15",
+        "service_end": "2027-04-15",
+        "units": 3
+      },
+      "terms": {
+        "kind": "budget",
+        "currency": "USD",
+        "amount": null,
+        "low": 3600000,
+        "high": 4800000,
+        "accept_by": null,
+        "assumptions": "Packed modules in the approved model profile.",
+        "data_as_of": "2026-10-31",
+        "included_scope": "Pickup, ocean freight and destination delivery, based on fictional actual costs.",
+        "exclusions": "Duties and crane unloading are not included.",
+        "alternative_product": null
+      },
+      "summary": null,
+      "alternative": null,
+      "document_url": "/api/v1/quotes/EQ-E5113474F9034B9EB12D9109EA220EEB/document",
+      "email": "sent",
+      "can_accept": false
+    }
+  },
+  "documents": {
+    "EQ-464301F3389142CFAB46DCAEDBAEBCF6": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS00NjQzMDFGMzM4OTE0MkNGQUI0NkRDQUVEQkFFQkNGNikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIxCj4+CnN0cmVhbQpHYXRuIzk1ZzpiJ1NaO1pNUi4rTFMnN0U+QXIvN2w8akBZRVouX2grOmxIKEEpQjxDcWFNM2M5VmxzJmpXUCcwLVVcZ1ZOKlxkZCUjJjtKMyV1XnQjQEtMUDoqRCFhUy06KTE0NCw2UWlRJWhkTW8iQiwtMFkjUERqRDI3SHBFYWYhRGsrJzVyTD4/R3A6LHU/ci0iYEhga0QxJT5DNmpeLV0idCRnJiViYihUb3BGUV1pZ2BvSTYwKjhiPGVcKXBHcEtdUS4mJmReOkdhXSQjSW0xa05vLTRLW05LJmZ0Ky0xP2RtMGdoVDY0L2pycWNwSzBULltjaURPcUhvVidALCxbL1MrUW8zNVU1QUdlcihicl9NTW05SmgqOFkzSlQsdU9WSUVoVmBHZks9TSV0a2loRnQiQysxIj02QiQ7VDRIK290ZTw7U0ItSz8zZUxVJDk1KmM0UFNlZVJEWCVZZDk0OjRwOUZiJSMpV15DSFRFRG9HPz1mNTpLPClRO2NdWTJWLWRBQ0ljSDQ0SGIuPklXS3IzI0NjMjlrV11RPipyViM7alMmYyM0cGVxXEpgQ3ExLyslZFZhIm5nT0ImYHJPM2FxJ01WSkI3IUJCLE4wOXUyJT1sciFlN11GNiFGIl1xQC90cSxuRlxXJDxGXjhFY19IbnFqY2EtaVoydFBQQ1FBXWw9TDBqW2JyN2BtSyVVJVlRPVBiOitYJ0wjKyhMKERjP2dJUTg9bCRUOSk4dF9fY2NHc2ZaRj5OPkY0ZkwvQFtsJFpdRDtlO2pMOC1XQjBWTD5II14ma1BvInI1SmInIVFwaCdDfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDYzYzkxNTE0YTBjZmJhNzRkMmJkY2Y0MmFkYjZhYjQwPjw2M2M5MTUxNGEwY2ZiYTc0ZDJiZGNmNDJhZGI2YWI0MD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY3NQolJUVPRgo=",
+    "EQ-F5EC09940C5D427BB6802B7E26F078E7": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1GNUVDMDk5NDBDNUQ0MjdCQjY4MDJCN0UyNkYwNzhFNykgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIxCj4+CnN0cmVhbQpHYXRuIzlva2J0J0xoY29NUyFdKktYJE1yQDBzbDpXJEVQJjstVSI9OSNxRVgiLj4qXDEmbnJoZGErblNWVEIkcUFBKicxXT4+NmIiTE5aRSM5X08rTSgnaipoTGZqPDZgM2M3XSFwbyFVaTdLVjchWiQpL0hWRj1LX2Q8O2FhP2kkOjpGOSY2JTtZa2NqL0BFJSI6RmZsLExEXzJkYTkwMkRgOGoyMU0qL0h0JzdzQFBxKDVlOyVGb1Y8VHIxKFsqZHVIIzlcYFVxO2QjRklXJnE7QGJbXDw0Vy4+NlFPOmVaT0g4XyRxdGdmUzA6OipUKzRzZltcYXNzM1Y3ZjA6J1k5WCYpNjUmbjsvQkg5dW5gQ091KERKVkAyJUgzJ0xpVlxiKkMhVEFkXz1VUytEaVlpcChBNGNQL1FNIW9CdE0mQnFdJHNlcHU6YihWSTchX0g4OTM4YVplODU8YT42aVYiYyZ1SGNWMydjNHJwc2ZnTkUuUzVIZUh1IlhiJDBjR0dtSm5fKz43S0VsW2xhQCt0VEMkPjdYcUcwKWpOVzIxUEgmOS8vcSxabWEoZVRNaiRrcWxVXWNAPTo9WiJRZ0pUInAqTD1dTzFLQEtLI2Q0LWthc3BFSzJPTUgkR2JJTjQlSW1pKEpEZUROL0xlJF1ebzNaOC9YcyJfMktoXyRaST9TMWtIJSI3KW9uU2MxQDMjNigsQGY6aF9EPipZZTshaCdySHVAXUJGYFY+WkFUNTtfPlUwJkNBKnRnRlFTP3NCXzYsSHFwP2AwYC5kcmg7L0FAZitiTmBidVZRQmRCIjcmI1lXK05qfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGJmMzJmODgwMWQwYmUzZjE0NTg1ZDEzN2ZiMzgwODY4PjxiZjMyZjg4MDFkMGJlM2YxNDU4NWQxMzdmYjM4MDg2OD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY3NQolJUVPRgo=",
+    "EQ-75AF69532EFA4405A82E13B1381C3624": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS03NUFGNjk1MzJFRkE0NDA1QTgyRTEzQjEzODFDMzYyNCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIwCj4+CnN0cmVhbQpHYXRuIzk1ZzpiJ1NaO1pNUi4rTFMnN0UuTyFWZUI+SyZLWUEkcVQ1VGJvL2EyKXJsbE9hZ149bVA+U1VDMlpALlVcZ1ZOKlxkZCUjM3FmISFMUlFVYCEjKUhIXVlUXEZGbSVmcEQwO3EuTC5UOi1rPWhBYEYpPzJPbWcpL1xNJmciRkRGVC1raVluT0lEQVMkaUhHQW00NzpZMnE9OHM8UjNMS1VvPSROODpZXXJwPUE+T25kPikrbC1JSFZtMEA0V0BvJUk6SThVIkZtZHIiNT8rcUhSWkVaRzxmT0RxYVZRR05CWkpcLGIpZD4qT1lkZkpkVGBmdSowNjJxPCsvV0JRSUNuIi9YTjBJM3VAdFFhTUI6Tlk1LyhnIWtUNiZaNW9xXDZuMzdbJHBgND8sUSVNdTdmWHBTWFk9K1dxXis9MHM7YSEyMzEmZnViRGlOY2c6WyZabU5lPWJcWyheRVZuJFxoUC9RWC8qaig5WiolTU8hMFNnXFMqMjpyZFNQTVNmUltjLCpmVGZVTkBEZSVIIkY+WzFsIlMjOzBYVzxYOzc+c2lRSC9CNSRIRnJaOlozKmdDSEooIjBKWT4mVCIrU3RQQD1rRmlTIWJeOis4Z1JkKyw0Y29jVUp0YW9FPWVrV0NULXUqXiFkNzBlKCElOEUiTDdsYk51Tk5dMURVQltFSmgwb1lNUi1oZ1QhX2JfcnBKbDJhPVBuI09wMmdgXFdPZ2JgQj1xVVFfMStNPWFbLE0/IjRtUmdDbTBdZHInL2lQZmFibUM2dW1jcGduXkVHN2ZubkBVKi4wJVFwbFQ3dWZBc05+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YTM5YTVhODdkNDRmZTUxZjYyMmIzYjE2ODY3Y2VmYjg+PGEzOWE1YTg3ZDQ0ZmU1MWY2MjJiM2IxNjg2N2NlZmI4Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNjc0CiUlRU9GCg==",
+    "EQ-563774AB7FED49A0AA8CD422D250D355": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS01NjM3NzRBQjdGRUQ0OUEwQUE4Q0Q0MjJEMjUwRDM1NSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIxCj4+CnN0cmVhbQpHYXRuIzk1ZzpiJ1NaO1pNUi4rTFMnN0UuQSFSc05EJihnWE43Q3RvTDE2XCJlclZrVDdLLl5HRTtFMVxQaE1VODFWMks+bUxfZm9AJWQzRXA7Iz49Qy1qJFFaTkVkI19CYXFzRjZDcDdWWGdCT1VZJVlQJVlIOVs3X1QrL0YnZlIjaVMjLmdkKkpbKEFyaXUhTFlpUlVhKVEjXWJTRDpRRmJJanRUIlVhN0ksVVs6SGw5bTBpX1JCUTojYFc5aGRHOl1hWF8jcy1mKjdXVVYiYTo2bUs0Mzg6KF1IK0pIPmxPaGxDaV8iQkY4a1gldENfXUdrNmBnNDpsNjJxPCs3aTp1KWZIdU5sI05SVitaIUpFVCcyQk9GLyVDYEtUNiVNP08vL0ViMzdac25gN2JCcSgpTzAvYXFJdCVAJnRfcSxsTjVzXydrNmZrN0xjSCZrWzo+TzExQ1ZSTXRnJiNLJVpVVmE0Wl5WOmYjTUJBa1c1WF1SJU9cdWwhOSIxOSxQWCNOY3FmZWknVkRPWjk0RDsmbl1TO1siKlZSKEBjMDIrJE9XQ21OImMkVktWRE1GPy8pNWJVTWt0YkpHakwpLFZqKV83dT1oI1MzISwoKlE5LXB1aVE/YSRyRUdAMyxnXj91Uzk7bSY0U15SUl1lKCEkO1lTWU9eb0JgYyExSmM4M1xdQihPb1pBITFoZ1QhX1JocypYWCpZT1Rdck1ZP0VmOGA0Q1hbWzdsPipqXkssQG5UKTlFcThIVy9YdUoxXjRBW15qWWZDQ1tSW0VEb3EtcldARkNQZGBRU010Nj0hRTFSJWspLnFKfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDk0MWJjMzAzZDE3ZDExOTQ4ZjcyOTNkNDNiNTYxOGNlPjw5NDFiYzMwM2QxN2QxMTk0OGY3MjkzZDQzYjU2MThjZT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY3NQolJUVPRgo=",
+    "EQ-CD31E05688FE4F049234309CE227E701": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DRDMxRTA1Njg4RkU0RjA0OTIzNDMwOUNFMjI3RTcwMSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIwCj4+CnN0cmVhbQpHYXRuIz8mdEY+J1NjKVAoJTVfZy1wKScqKHFFVGNXW1RGX1Inb1MpLixsanIia1Q8WWZSTWNhcDJfMTlYa2w8Ni1LZlpIbzdlREIwTXFBYnBWPWwwLTcwOlpoMTtAVEAxc0xEaDBYNi1XPC1iXWFTNFEpYTVHLiY7JkkrIzRJIWQoXV8rYDBvUS4kY2g7XWpFI2ItRCkyIiZvK2wyOkwhMitHNTZlJGchSzpIWyFrL11LLGdxKFM+OE0wVFItIm5wMnRdXyVNPmRLOygqXSRFXTcxazxvL0ZKLlAiJnQ1azYpMWlxSlwzPlRYRDI+XGFtXWgvQD8tcnJsb1kzKSJLKDYnckQ6VzQ8VCZAaCpYOm4rak4iYCxSJEdMJHBqO2JuYCIiRUZPOjozJV9aIkNoUF8zbmshKUBKO28iYlQqV0FCXFQqS2JRKHMlLVE+WDdkXFhLW1dIKGRKVVpwWDU+OU1JWVVjUXVtJVhMMmQzQHRaPT1PNlRYb0RRLDI0VT5BMyhiPUgsXGxFTnAhTFYrYys9WTdgRlg0VkJmXCVrZ1c8amcpTTBKJGxWQTpjSU4wWzRGS21uLDheIy9VRWkiKmFEbmo9XW1YbklMU0ZONyZRLjNXPWsvL1QmV1EiKDItVVxFSFUjJkRMOi1EUiE/IiU2PDosITIzWldqVWxaZF9fZG81dUY4Pz9mdVhnRnBcWj1haGoqSHBEIj5dQ05IYltgQkZQZkNkYiRdKE5aakxyISlvT25EWjdtTCElWEU1ZElJMktLYVpvYiJASm4jQS5oXioxXGtpbyUqbDBFMDYhbWxRL2pCISl+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8M2NmMDc5N2M0ZjZkZmUxMWJmZGZhMzY4MDA0OGUzMDI+PDNjZjA3OTdjNGY2ZGZlMTFiZmRmYTM2ODAwNDhlMzAyPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNjc0CiUlRU9GCg==",
+    "EQ-C63E9D9B12194D3DAA5739020A77BACF": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DNjNFOUQ5QjEyMTk0RDNEQUE1NzM5MDIwQTc3QkFDRikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjIxCj4+CnN0cmVhbQpHYXRuIzk1ZzpiJ1NaO1pNUi4rTFMnN0UuQSFXS1BEOksvNU80QDpyTDE2XCJmJi9OTzdLLl09XEJlLEZXUCY8VU5VRCMpSGMtSTQob1ZsRiNATUBlUDdXUGZscDknYjBKZ1llXFRkN2I7TC1XYk9XVSo/TFZdNj4sTiItU1xNJmciRlIra3BraVluT0YyMU1laU84blgxW2BmKmwvSSxxTmZeQCZsLl8nMi1na11tUVZmazRyI3FIKlpoUUUlKFJSLGpIMCkuLFVqSDlnRkkyZmRCRVhZOEJodVBbLFcmVEsxM2MjPUU4PzBZPyY1Oj0qTydqa0Q6Jl8pb1kzKi1ecHI6PVtbUlFaNWBWNVQ9PixdZSkoMW07JEVkcFZrOF5ZUyw6VmdvOjNBTXRaJCpzYGBQbmxka19bclFyJVczXkFMKnVtOmczWFFaVSFociYxNjVdaic/QkJcY1ZpXV8oXzdRUEZzUypkZDNfLTJyUU9aWF1SJU9aRT0uMSIxOSxQWCNRVjhaOlddaipVQW9DWGtTJVFTO1lTVy1JWyZYMDIrJE9XRztkQmMkVktSRE1MZUMpbENnT3ErazBXQXNGdDgnMURSOCd0Rl1NIil1OG5eL1MhVyhSWU06KG9JU3VPMWMpXlxxWU1ZZU4iKDhlVEhTSiQlJ01EXldeVCVnITNNUD5xUyVLKGpiLyNuU2MvcjQoYGI6QGVrUGVZNGd1QTshYTlISScyZT1BVGQ+NEFJdFc7PlUsYDliMipsQWJbSEQ3TWQ5cE5tLT49JE9sJy9NU3BgdGxrSmJoXDxGNVRvI0w3UCElOywvfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDE3MDZhNDNlODlkNmIzMGQzMjZjZWI4M2YxZjUyYWZlPjwxNzA2YTQzZTg5ZDZiMzBkMzI2Y2ViODNmMWY1MmFmZT5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY3NQolJUVPRgo=",
+    "EQ-383BBF46A1C54C0198982C55393A52F7": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS0zODNCQkY0NkExQzU0QzAxOTg5ODJDNTUzOTNBNTJGNykgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzk2Cj4+CnN0cmVhbQpHYXRuJDk2OGZAJ1NaO1pNUi4rXGkpbC1hR1xPci09cm1tO0Jib01RWjJjMT8tOlo4aHMxWCsvSTgiOC4yUilgMj4sMVxbSGBqT1lDdEttJztzXSRATVJ0IzRUaCpjWE5vX0NTK0Esa2EvVE5sOUhMUWIlWiJsTTNDZmpHP1BKRGg0ZSVkK0BqZWdSJDYlN1xVK1BsIW84Lmo+ZlpJPHE8XjVjamBfVzpkOEFNakJLOShBSHU1LFJwOzFkUTQqOj8rcTwmYTpPZzpGRzZtQ1tuPTZrPCE9IWI3NUxZXSEqUytePzxAQktfYSxHX3IvM2A7I15bN2M0RnR1NEEnJi9YMFJeQUxebG9BXDwyY25ONGA1W1NXbWhiLyRHKjojXTg+KUQ6cGdASlwnY0YkQjUmKF4mWUMkU2RXYEg9WzREZWE2dSdKXUUpdXQhIUw2Q3FzVyk5ZEEiT2lYT2VDUD86YXBxZSRob3ElRCZxOFxoJTZfOThFTCxQOjBAISdjUS9CTGNYSz8qZWQ9UURWK2QjMlo5P3EyNU9BUWMzaUJROmNfTyQiKm1IQ2xfOz4mVyhLMUJBKSQwT0NTYHNqLEVQUiRSYis/Ik51TFU7QWFDMW1AalJfSEkyZG0lPltxJjNbRmxJO1NLVSdQNWtAJHE5XWtWL1FIKG0pcGQmTD8xdEc5aD9MXSI/UiM6JjxgUEVPX0hYXShnb2pmbj5WcFImNGRWcyhbI2c6YjNmYnIlOVNUbTBwJyhtcFRAU3EsXlBXP0dmazxLQF5gLDEuXGU4KGsjWU0zQjkwRlxVQFFrKC05PUUiWjpGKCRVUm5kaG0wPTJSKypLaDhTPWBwJV8zOTpCQm41XThGQj5XZys6XS09OnJIJT08cz43JiUkUWM3LlkvcCRDJkBdYVwoMzYnMFA9NHJXJXFpYiVOPTRgSVokZUwkUi4hX2FVQk1pZSU7PGJhT29uKTUjS0ohW3QoM3UxZVhQI0ZNRFhlWjpOblM8RzskJzMuJG8yXkZdakhhNT5ITDwsOW5fOkBZL1FrQWQvIWRWUDMtYH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAwMDA5MDUgMDAwMDAgbiAKMDAwMDAwMDk2NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzwyNDRkNDc5NzRkNjZiMjE0YjJlZTZlMjYzN2Y1MjQyOT48MjQ0ZDQ3OTc0ZDY2YjIxNGIyZWU2ZTI2MzdmNTI0Mjk+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE4NTAKJSVFT0YK",
+    "EQ-3FEA6C7535734DD38FB44C8824C5E898": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS0zRkVBNkM3NTM1NzM0REQzOEZCNDRDODgyNEM1RTg5OCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzk3Cj4+CnN0cmVhbQpHYXRuJDk5WWYwJ1NaO1xNUix1U2IwVVlhUURiV3BJI0Y3bUFDSyM3ZywlQUBmTSVTMTRzYDc4ZTVWUUBGQC1jUEZqRzoiXWM3O19cMDA9JW1YUyZhXTA2N2g4Q2VwPWlDSEZvUEslWnI+aSwrIyI9L05RMjRiYT4qJDJbOm9cZnAwakZqOFsxY2JyYWNgLnUsJVgzPllZVVteaGpaXCY0OjswL1QqcjplPnBqJXRaNDdyXTdWbkk+LnBjXVZCN2UmdG9PJTtJKlBpbiYlVEJebUBjZyROMEVeSkshLW09MDFfLXIhI2U5ZiprXkc9MG8iTXJAcFpRYWx1ZFw5WzspZUJVJ1hQTzhhQzZdWl5ZOy8wZ2UkKV9WL1VPLydsKzQlWF0hKzFpI0UydCFDJnMtOyFGUjk8JWg8ZWQ4MT5OIlpvS0BMITUoKWYhSEcxPkhQSmUuRG09YTJxOyZocj9HTGZoYTRnSiVrTTo8Tm51YGU8X3RKQCZFTjYuZCVFTkg0Qy40b04rS0Q0L2dBXyxba25iWUYuL2YkRFArMSRUMlE4U1JXNjk6ZWMza1dgWkc9QSdEIzZtQ1VXcGZYIm5LYDdxbXUsaEI9MDhTMG0zckYxRyw2QUkxcy5qX0ktWHReIkhRcFA5Ti5JXmtjX0JXUU9qay5aUjRjTGtBPF4pbSRHMDRWQVdjWyYoaGRvN0szVXBWYzFGb2pmYkhOVDNULlZubTtYI2BJNUBkMkdcW1hrQDFbLTE1KzFAVTlDT1s2OSw1bXNAWWYrQzVgMlYxKCJdRz9vT2ZVKk4oNGAzYG1QX1NUTiVUMVxGIk9haD9DKUBjLlcnZVBjUW5MUFBRLWQrT2coPUpbZ1xyXV07YEBhczA5SEJjOGxySEY9cEk1KCU1JCZXcTdEQD9AV2EwLHNaYEBvX3BZRjUzcSxjMiddN29RV0JzZyEkKzEqU1A7KCwvKU1ebVhRVGpWbUtELkhcRS5da1gocGFwcHNiRzI9SEFbUjFrI0UpUGA7PD1pWUViaSVgZFI6K0snaDVuVCFaRjknIjxRXiZ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YzlkMDNiYmVjZGE1NDExOTNmMTBjMDE2NWFmZGYwNWQ+PGM5ZDAzYmJlY2RhNTQxMTkzZjEwYzAxNjVhZmRmMDVkPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxODUxCiUlRU9GCg==",
+    "EQ-6EB55D2BFED04EAE9AA51011D668077A": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS02RUI1NUQyQkZFRDA0RUFFOUFBNTEwMTFENjY4MDc3QSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzk5Cj4+CnN0cmVhbQpHYXRuJDk1aU5MJ1NaO1pNUi4rTEUrVjRdaTIpOSlVI2ZedVcqKzN1KSVTRVgpJiJmZGA0cktsODA8YE1bTCFtRyphQUFka01HTjckM0M6Xz5mQGEkVXBxOj86YEpYJ2U/TCFoJz8iVkpXQyY9V1xmUTdhNmdRbTEqPE9DaiNScm11XildMl83Xy5tcDtVRCU5Kk1lJjskdUgsQTV1cz9Mbjkka2ooK3BnP1Fnc2tCLilnRGJvLmNlK25IQUFmMykoYWk4Iy1ZZDVMbW83Y0poV0JjWmRcIigndHNRcWxqbS9JRiFWZC4uXzxNJ25jN3RAL0RlYTQkdDkpbks8UCVUWlheays/Z15Paz0ybTAxXHQtYDxcKW9qVVYnbyU/c10wMkBNJlo/VEtbPmtRXC88PThoTCtGZW9QN1tLRVxkbmJPUEg+VVRYW1ExQjdTKTomaiNSK0M9XVFHaTYvcTRXKTBORVQvWV5fVSwtNGRgRCVWYDpxMUA5XUFfYDxHOWI6N2FxZW5hWEN1I0ZTanFwW0hTSlJEKCopUEVgVkRcXiFgPXM+S0chMFlVTjI3TVE0Vm5IIy84K0NUWzZbQydBWUJdQ3BBaTQmOSRdZFVoYmBOWTxdW1gkW1xXT0JjOW85IiFJbUUxSi9RKWtfSTROKGlDIT1kR3M8bWVLXmwtbzxoU2U7bmhhL2tqNipMdU4qLm02KVc8cWcoIjktZSE9K1tWN19RPWJQbV9bLVdlN2xYJGxlSXUvKHNIKk88WDJUaFEqY00qRzgoOSN1QTlsLiJ1YidkV0M3OkApWT5bXWc0PEZOXiRdWyk7Ol8hIiJtSEFSQThcZEROPm9lXTdcb0BeLTxMJ0A5TjJQI2FyUjowSDU8QSc+LylKMUE1JXU3SDg1K2ciPExVLFIyPmRnZGlvQFVaa2EqNSJWcCQvYGAqVlVKVFVXUCExQ2QpTjBFXDEvUV1cbE4iblBWW2kjImpmZGIlMChAUlFCJ3ElQk49WW0lZEpbN05OIW9ES3FBSzdaKmE7VS5IIkEldStsaUMnYSYkITBITC5dRH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAwMDA5MDUgMDAwMDAgbiAKMDAwMDAwMDk2NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxjYjM0OWViODU0OTQxZjQyZjBhOWE4NThlM2YyNmZiZT48Y2IzNDllYjg1NDk0MWY0MmYwYTlhODU4ZTNmMjZmYmU+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE4NTMKJSVFT0YK",
+    "EQ-EC61EF7C26E94820ACE08FD43BA3B573": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1FQzYxRUY3QzI2RTk0ODIwQUNFMDhGRDQzQkEzQjU3MykgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzk5Cj4+CnN0cmVhbQpHYXRuJDk1aU5MJ1NaO1pNUi4rTEU5PyphPzViTEQvSXFxUWMoXl1MR15yQjBSJHIiP3JkQkpESTQxOFoidV1kbU82MWlRVCdMLyEhV2xPaWpVVUxOXC9TPUJMMyptaTNcSmk4aWpBQlI3NSQjTypydWZuR0hEcj0hbGtgViU9TDI6JFhMbk9ESGFeZm9bZzJ0ZE4uYjEkdDRRLTVAKyRCbGkkSFtabCEyXE0hbVFoO0xFLCtKQjtVPU50RlRFUEBQWV83L0RUL2RuK2lBUmZCTVgjT1lhTitlX1BDKENtMnNuMyZiJG5wbCIoKSNSRz4oN1pOQiknVU1mLVJDP2o8T1BhP25cT0xdWWM6UWdlK1k/YFA7M01damplQU9iMV9MW0xDaSk+Rmh0ZywpP0Q3cyE6WjJEI0tKLFFBLjRKO0ZCcVohIS1pLFYkOzBVX0hTbiZObiYwWEhgbCJJcXImQWYxTighVzNGR0JzYnBFSkpjIWUvRT9jRXUsVSFXPTc7OixHXjg7JW9lWHAmRDNpXkY8a2tsLjswS19LNmosYWdCX2Q/Li1SIy11Z2Y8JnMpNS5wOjJrSFJ1UGwmak8oJGpGa05CNU4/ZFwtSUxGMlFRSSIqcU5DIysnWVYpM3RDYjo9Xk9JWzp0NmxlYW9FckRgVEBpTEtnVEpAMmNDRnI+YzZrMUFXLSQlKWQ/azpMRittc0o5KTtRWyhHYV5PKVxAMz8vYEcyZEROK1QrY1pDJCZzcWoyXmNZQ3MxNyphYVtZZzZYaSpwIkVmLCJjWlhARm1FZlNWJUtGSkIjQChRKm89ZDM5Tmhba2V1bnA/XiI7KjA6MDVoYFxYRmYuckc5Jl1QMlJScmFmI1VDWD45LiJYTksmb2c7JVNAYC11Ji8wQl1waFlxTSRDYztpbUVGLlpmTjQrP0NTPTNIKilHLmgraSpgUTFANmlCSHM7QWIsMWpGc05rUzEjK0dAQS9cKVglWypMVlEicCNzMW4yPWxySTdAQEZgMTwnMzxUamVnZTNmPjFXIi1Xa0ItOl4nT2hCVC11NVFHUX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAwMDA5MDUgMDAwMDAgbiAKMDAwMDAwMDk2NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw0ZWUwMDkxYTc3MWJkMzhiMzljYzdmOWU3MTc5ZDNjZT48NGVlMDA5MWE3NzFiZDM4YjM5Y2M3ZjllNzE3OWQzY2U+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE4NTMKJSVFT0YK",
+    "EQ-5D56D01BDD574EA7884CE9A82016D14D": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS01RDU2RDAxQkRENTc0RUE3ODg0Q0U5QTgyMDE2RDE0RCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODAxCj4+CnN0cmVhbQpHYXRuJDk1aU5MJ1NaO1pNUi4rTEU5Ol5OMDI2N1Q9cFA3aVJSSzAhbk5cRVVAcXMjR3EiR01Yb1YiZ1kpVkEwX2ZYZzYtcEtlcT8mLm00TlddJVg4X3BzaiMxMVZuM2k8YSUpVWZsa05MUyFBcCIsJkxhZzJxZGMjV3JcMik/b1VzKCgmLFtYWk0uRG9OLCVEQ2tKYzM2ZHVoMkxONEtOaFY8UjxrNlpuN29dR2BuX2ZsbExRcVddY046XTwqYmY4bTtBNUM5MSpMLSJSR0NRWHVUZkInISxTSEA4aUEhc0Jea11yWiYiM0hQK2FAUitpO25OUCtfRmFNVW04aWpjSV5ibmgpVmcoOjpEXW9xSGRgXjpoRVMiXU5jXmlVLllkXiNfPUxHMzhqLkZjakUlWyQlTyxpSSFDODRMYlgsdWxqSFNHITtLJWEkOy1jZHFbR2Y6ZkNLWT84LWc0XU0nJVUzJWY6Wm9TT1JVayZLMm9vLGZjPUtcVCtMUlRSVnAhKFFXNChcO2VyKiNRTkRRaGl0TEEkbFs6Q2RlNGBAYyZIIXJUO0k2QD1eYltnJ2NyQkZnRDg0QEEoUCQ7T0FGM1ZmPltFKWYiLiMua0VnLU0xWztPLUcjOV9AL1FTLHBsVU0xb0Y2JilcPVA0Ki1mN2VMdGVcNnFIXF5OUTJNajcucDgkW1lFWSpLNWpcVD5DVlNlLG1KOklbOkw4VT9sNkJvJ3FgX0wrQTRwSTxWQ0RgNDU6OFp0cDhFRT5nIU44JnQqbilKN3IkO2VKRjdUZTwjamUhPnI4WSFiVShSUFw6PEhyVGxvMkZhNUU4JWYvPjRsNC5pTFIuMmBGOmlxQU4vKW03QE9eSGZMOGhIV2I3bDQ7cyY0ckc7J2cjOysjNjE8Vl5ZdGYqL1RfXE1Ba1ZoLiVNcVpZWlE2ZkFrdVBUPDxsdCQuaGM5Tjg/RiFbJlRxUFcsNURTLUsvTDNAN3BpODxEaHA/RGA6RDAtMm4iKV1sZkNpKSRRcF4lXzZcZSQhPStVVUddJy4nO2AwNT40bEo1a2trUjNtY1Jqfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPDk1OWM2N2FjNTMxMDMzMDIyNDE1ODQyNzllMmMwM2NiPjw5NTljNjdhYzUzMTAzMzAyMjQxNTg0Mjc5ZTJjMDNjYj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTg1NQolJUVPRgo=",
+    "EQ-DD05938E2AA74838A8463D741AEB1931": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1ERDA1OTM4RTJBQTc0ODM4QTg0NjNENzQxQUVCMTkzMSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODAwCj4+CnN0cmVhbQpHYXRuJDk1ZzpiJ1NaO1wna2MzIzJJVyEzW0RXKnREWidkPz1gY0c7YHFDWyZFOkZMXXMxVTczcUc4SDtgbmhnbVRSNENvbilaZkJfWmpoWEBMKU5dZ15PT0ZLNTsiNi87QHUiLGpZQmxPTlgsciNHOmMmXT9aSXQlPyNvdSNzREQpJy9KUj9nMyEwL2FLTVRQZmFgMy4jQFVQbVQjdUtWM2d0TVVROCZUZUFGdC83aU9lLkdSKj1RI044dS5OYmZAZ3FBNUM5MVNXanFdYFNdc1BjZChnQSpBVHFfPTpRTGdrSkVzSHFNdEgtXzBdYTRyIkIycjZkMlYlOElDKiFTU3Q7aUVcTTdLTkdNVWxqTHJfLlYhTmJvbmddVmJdcmw1LFE+T08oMyQjNl1FbVAuWWxqRWVWbCsrJGM5Z2NzUGBWYjZgbmNsbG0hdFokVWwrYnNRLGA+dEtnTVRRN2AvLFwxIloyIzprMF9nbyxZSW5ZVXVYWSUsWmRJIylXWnFrb3FMdSgocSE1UEpiT1kycUZzTyI5IT1xWVFGY2doRktZNj9uaE01ZWI2bDpxWTQtWldnVjJUTC8lcjJrSlIhNkdeOENZMkgwXCk2UGhzOkk+YCVXaWhhSnQ+ZjJ1KlBENzBYUmtLJEYuZChDNWMvZHE9clgoKXMsciNnJ0YpSl5Xb08qQ1tYOVsqcyRubURzcDRnRVtfNFcwOkJQQFUsaUJzPz5DX0slTT1wNGZuUkRuX2BpOGFcNldaKUcya2FyRV5ucFgtXVEiYzFvZUBsbyxpUT91bmJgRElCbzhoaDlsV21MNU5rJURQNVRWUVNoW0hiRztfYE0tbUJ0QmJXWmRFVFhbYFFuQ1xdTGptbkxTYkpiLktAZiFEOjdHLTI7cHJQcVY8QT1eWVUlQ0s4SSw0ZjA6NmInKj5wNUAxMmRGTnJURlw7a0Aiakl1Q0Q3RSlaJlhjJj8kJC0rUCY+b0crQ01FNylMXTRvLSJuSzE7X2cyKlRfIV8rND5FYy0rOFlYWE1QPGhiRWErbnBfLG5SYCdqcXVtIjhrPT5+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YWJmNGNlY2RhNmQwNzZjNzZkOThiNTYwYjAzNjAyNTg+PGFiZjRjZWNkYTZkMDc2Yzc2ZDk4YjU2MGIwMzYwMjU4Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxODU0CiUlRU9GCg==",
+    "EQ-CDDDCE39CFAC475290E8C859255CFF1F": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DREREQ0UzOUNGQUM0NzUyOTBFOEM4NTkyNTVDRkYxRikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQ2Cj4+CnN0cmVhbQpHYXRuIz9aNFhQJ1pKdSQuRi1zMzYwZGMjJCRjWSQuOzJOWihpPksxUChoN3ApW1c+JlUjM1JWZFZkYyI3SScpcC9QRltuU1RCaj8jbi42bFkxV2lDKGdQI19pXDVfQEY9Iy1OT2A9LCs0bCcnWUkuRUM/UzxMa0tiKCpASV89YCdyTTUuZS0tM2orQ1dlPENqLmNxI2pKdGFeZ21jM1pyZHMpbFc/OlY/ZldQTVsocSxmMmNCVEQ8SkdgZzRGcEZ0SzU0dUQ+Y1poZm1ScTZIZC0vPEU3RVw9Q1k3J08zckBrTlthKm1vXWJlKVxKZVgmSnQqQFgpaGtEP0M3RGNLbyQjUkssMW9PS1x1cWJQZm0vXk5uPiI/MXQ8PUdhW0VwKT5qNzxGVEdLVDxpPFtCVSMtL0xVWGJKa0Y2UU0iS2EoJF1MYDwtbThvTEstai4zNkdDRz40LUFLZTk7O2UvYmE9cTdUM29UJEJlJzBZa0ByYj9cPD9AKzJePm4sJWJnVDNfKDcyTDplYFZRTFZfPm5GYjQ2UzZARTtWLHRcMlYiQVVAb1phY1duaSRcPls2RS8zX0w3OU5UayIub2JJYjBqMkd1S2deW2dXKyIjMihlKXNvKmUnXSQqaUFwKlVjV2xQTUoyP1dkV0tPdT5PbjVqLzsuOzZUZEwvcElcJDRfV2w5I01QPGBQIVlkQ2lwLz5pb3ExZmUqbW4+TWExQjElYFUzbm8nIj00ZjI/cUBXQEkxLmVjQVthRUwwLF4vYF5FVTpiWEcxbDBQSzlVPHBqQyUkKEhBP2E9V2ZWTExGXjhiVzVtJmhuRm9JJic8YkUiUDVaaSJgKUUjbyRtWll0RX4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUxNCAwMDAwMCBuIAowMDAwMDAwNTgyIDAwMDAwIG4gCjAwMDAwMDA5MDUgMDAwMDAgbiAKMDAwMDAwMDk2NCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw4ZDc3ZDJiZmNkMjcwZjhjYmI4ZTM0MjRhZDVhOWQyNz48OGQ3N2QyYmZjZDI3MGY4Y2JiOGUzNDI0YWQ1YTlkMjc+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE3MDAKJSVFT0YK",
+    "EQ-E9E23885C4464CA29DFE4D654564324A": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1FOUUyMzg4NUM0NDY0Q0EyOURGRTRENjU0NTY0MzI0QSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQyCj4+CnN0cmVhbQpHYXRuIzlva2A+J1NjQVtNS2RgM2IxcG9DV0kwWiVJXDlycDJYLHI/Y0hvVGddSXMtViU6SXF0ZHVbN0ciMWNPdUgvQF4oMyJ1SnVbIWNQNUAnJmwwOyxASjEhdTg3cFNmdVY3ZEEjNl47U2YlOlpGdENmI10vSDNsNyg/cW8pclgnVDwsOiVyRGNpX24qcHJER1xvYidQXkUiTl0oZHNfI0Rnc2lvUHBWcVI0L0M0QUohLHVJTjZWbT1uaWQvLytnSC5dV3RSZmRabCU8XGtQOlFXPSwxbWw2bHQuO3NsQDgsKG9gW0pONkYxaE0kY0NIQjZVZTEza08zZSxQLWwjMCs6a1tSZ09WSlQtRT44MiQhZC51bFI9LSM+bFdgdSZYT1w6VzBHMzgqNz0tdHNWTz4/blpWTDBoczJsVWtMaS0yXEFISmdfPWFQIVVZN1IyQydAJiVANkFXWTJbIzUrX0EwNXVBXUw3PT8nM0FDPkxmZW0iTksvcD1rQGk2aWMtSTFoQ09OLWhIVC0lIkdqSVdwT1QqN1tkPlQwXFFxaHRcPW5nOyRcVF0sL2NmRDBEK1c0OmA3PlFVMFtxIj1LdT9FM2U3LSxDX1YxUWc8dGBbNXQ0Xi5FaHNzM3NVJUNLPz0zM0BCKHVHRTdAVkUsTXMjQU5VYG9RTGlpKlpoRlZpYiItY2VjQFxgbS4wXzkxZzk5Uk9eZiRpXylsLEQiTi9zMVlccTw5J0lSTldGb0E2JC9qbEAkQjhDQEooIl4ob2FuaDNXXSlHTStPaFYpNk4vLjVJOSY8R1lUdEBUVik2SDFrSlk9bycuUVFLOEA4UTxGMzIqYHRXLFw+c05tfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGRhZWNhOWYwNzBmODFmYWY3Nzc5YzkxMjM1NTVhNTdiPjxkYWVjYTlmMDcwZjgxZmFmNzc3OWM5MTIzNTU1YTU3Yj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY5NgolJUVPRgo=",
+    "EQ-4D25E3EC34C049618D3721CB955873C2": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS00RDI1RTNFQzM0QzA0OTYxOEQzNzIxQ0I5NTU4NzNDMikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQyCj4+CnN0cmVhbQpHYXRuIz8mdEY+J1NjKVAoJTVfZy1wKScqKHFFVmFlXlAsWjBsPC0yOnJIWW4kQiFrdHMxU01NUnMjYTZYa2w7aVJATkdnY0BKPmpAJWRAYW0iJ2AoX2heUHRBZD1MJUtVRiNAY0kmP086JCJbKTdeQDV1JVlIOVs3X1QrL0YnZlBNcTtfcW1rWjphalpjQnQ+X2xqSCpXbmEqPFBQTCI1QzVDN2VTMzJmQDUnJ00wW01YYHRLSEwpdEJIIlU9cSRRX3IrdG9NS1Q2KmxQTEAtZygnKHQxJyw0LWhoSnFXOk83MGAzbiMtUCE8VSdXUXNhdXUnUl9QWEZoNjJxPCsnb2AjSUNwUDIibFkqLyNgYGRCI1h1SzlZPSldSCE1M0htXW1SXVx0RTJwX2RMdClyODIoaS1XamNITj5LUm8zY1BKMFEjVSFUPF1KWmkkS01oIWBcJiVAdE9NQigrYys0JzJuLDBRJjFYTHJYb1o+bVU8YjpSTzhCIk0+UUUyRDVeVD5XY203JzBCaE1TRiQ/Xkg0ZT9hKHFPbjlIaShLQlJDPVpCamxxcmgkVz8pMlM4SylSWT5oM2IkYUtVSyZjajM0J2xhN1VMO2Y4KDk/Y0lbNjJMP2MwUFYuMz1qVFciZlZ0a2onR3E+V1ArZUZxYHRjXyMob15SJkNuQ0pINl5zIkZjW0QuTmY9P0tfOylmTURTPW9OK3U8QkdmPCNtOWpWJUJ1P1AiPT1VYCpdYzY7bG1WWFBCXlhgImxeO2lgaF41XFNXM1BtazEpQElFQ2t0QzluJk89ciNmRWBuMiJQQ21tS0w9Vj8zU1MwW0A4YGQqYUhTSG1GTjpSNW8tfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGRhMTA4ODNiNzhmZmMyYWU3ZDdkMDU3YTg3OGZhNTY4PjxkYTEwODgzYjc4ZmZjMmFlN2Q3ZDA1N2E4NzhmYTU2OD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY5NgolJUVPRgo=",
+    "EQ-C336CE3E2068477D8540A10903F771AB": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DMzM2Q0UzRTIwNjg0NzdEODU0MEExMDkwM0Y3NzFBQikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQ0Cj4+CnN0cmVhbQpHYXRuIzk5N2RcJ1NaO1cna2MzI09SX3VnLTsrVlE1aWlUblczK1FEKVQjMiVQIUkjPHEiTE8vOVdOPzo4NW4wblo9TWVbUzlzVHE/c29YUjolbEI8aSwxcSolXlE3Lz0ySVdDKVgkPjJqZWhVQThMKW5NN3UrcEc0c1NzO1gxOW0/VU83ImIjNSJzcktcPkMnYDhUO083OS9kM2EzIjZYSWw1L1gnaSsyOyMlK3A9MGo+KCguRGpGMD1ZcFRGX2dJNzg6bSUqaW5rWmlwQU9DWzAwOFkhbzNLYSJMPlg6XHRvaCdsMlU0TVcmS1AzYzRaPnUjZldOXihlOVtOZ1Y2ajtWIiVHUnQ+aSNWQlViPy05VGZFRVkmbDNhXClfV01vQWUzLDhFJ2kkVkchalQ+UVdsQmI5REJPVEtLSGZMJGxVZTQ2NFhGNydSKlddQUNbKUchVk1FcE1Bam0yRU5xXUlEYVdlb2hWbFciKW43OlIsKWphZF1cQkstLjJXNzk3WC5JNmo9QEI5ai8mZ0JdYDoodUpjMS43UEsuLyZiI0VAVi47LU1WSGhIU3JEPmojdWVNLllgJVpuZSNbS3UnJUJGaVREN0c4KmBfZDouN28+ZyQnOWdXWjZySmZeZUckVzghYWBrPTkxO0w7SiptZnUscSklPTZkNjwqQ2hlZi5QSVZbaTlsYUtbSGMvIiQ0Y1xRYzZyWmNHZlVvNXVSPGhEZHEmbTRYOCtFRGhMWDRXdTlGPnVwQ0IvUmpXVjdJX1ZHKzVBYWBVM0RnQ1o5SUlGMHN0LWM+RStNV0NoKWdoJmlOSCpvLjVgSiwjNDxuQCxqQEBzNC47OCkqZVJKJ2B+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NzQ4ZGMyNTcyNzBiYTE4NTBiYTQ2OTYwZTA4MjM3ZjQ+PDc0OGRjMjU3MjcwYmExODUwYmE0Njk2MGUwODIzN2Y0Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNjk4CiUlRU9GCg==",
+    "EQ-263F330FD0BC4C579E51293EFA66096E": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS0yNjNGMzMwRkQwQkM0QzU3OUU1MTI5M0VGQTY2MDk2RSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQxCj4+CnN0cmVhbQpHYXRuIz8mdEY+J1NjKVAoJTVfZy1wKShVT0ByI0U6JlQ2L2dTP2JCRUw0K2NpY3NGc0RaSk9oaDFmSUAyaXBUWGtCV1xAaSItX0JXLiQoPz9zckk4JlciP2s1Z2tvTyc4NEBjM2NyJzcxZCg+am0lJ29oaShCVyhZTWpmX1FjKWBiMzxLQls8RTZwJm5JVF44Rls4bGlIaDJcS3FwOFtaJlpycT9qMmcuN2YsZ2dcQDVwUkpZczJNZl9SRDQrQEdZI0ZWNmcpYFkhKEliPzA0ZVMqYURKJEJhJVMibkAzZSw2MyMwRV1kZVxLNjo9dGVhNzxLZlprWHFPSXBvKCdFUEk2RmVqSU49aTY1YzYnaEBWSiczMC9ZPSMvYFUlVGRzPi5IZ3ExMilrWkJdInREZEwhKSsjK3FmSnI2VCwzXFRLR0c8YC1pNGVJQkFwQF9rdVxXMlI/UEtLOjppXDNCXk1VcT0wdT9RT1piS2NGN2YoS29POGxbcWNBUzRFZjEkWW4jb1NldToxPT9UM2V1U1k7TElTI0hXKzgyXmVuaGE6N0VmVjNpKF9SWzIkRERZWm5falA0TTBRZG9CUSdsZWNvMV8uTi1KY1hnRm9BazprO11yPV1tcicpQEBGXEtlSCc7ZlwjIzdaXjwrIzAiUUA0Km4+Ui5zSE06NlNVYC0tQG50TzQxMGdSPVdxbVk3XGY6MiRBTjlATmkudSVCQDcvbFFpYC5wPU9MNyJObidfc0AzcFpXSHVgTCE9b1FLOm5bPjZgS2ViQFhtYUVyMkJcLzpqcChgQVkuWkchdV8sLUk2dCdgODsuUzhVQFVcU3RwbCFKYiZzR2cyQjd+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NDcwNDA4MDZkZjFhYTA4YWIwOGRmMzcyZWE0MWQ1ZmM+PDQ3MDQwODA2ZGYxYWEwOGFiMDhkZjM3MmVhNDFkNWZjPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNjk1CiUlRU9GCg==",
+    "EQ-751E77D73FAB4FDB92907580548F348F": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS03NTFFNzdENzNGQUI0RkRCOTI5MDc1ODA1NDhGMzQ4RikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjQ1Cj4+CnN0cmVhbQpHYXRuIz8mdEY+J1NjKVAoJTVfZy1wKScqKHE8T3VlUG9XIjBsPC0yOnJIWW4kN2gsUXJxY29QW1Y8Mm9mdCcsKDhMRVZHVDYmcCUoYDkzIkFkO15bRSJgbkBfc0JcO1BxWzhJYF02KlBGQW1KM1VsY1tmVVZsJDRKNVA3QGVOQXIzOztYSEYiOFoidF9BbU0uRXMtPkdkP0siTElXa0hvWyU4Q0g4JGdzTF8uVzFNLz0pSzVOcCxNOk9qJ1QwME9KOEYyPDolL3FOTD5dZyFPKEA4MFQtLi1kblQ8Lm5GP1ZTbjdEP0ImTDYsK2hBNSk7JzMjJz0jVE4kJDJTInJCT0VyOUBHQiQwaEVecV1BWlFcPGxqNSYubDNhXCksMmFIRGVAbFhoJSZaLStKUVVaN2VgKj1SOmIuRjFTbkpec2BcTy1FIiEwLnVJJjxcXSRnR107ZSJeMldNbEhvJmE0a1phWjcqbFVcWXEuYFM4O0JzZFd1LmZmIzwqcShMMVp0ZUwuVS5RViRZcVEvWEc5YDoodUpiT04wQ0xOPyFFJTZOSWZXal0tM3FzSy9aRUxrcC1RN1NhbGUmdS5hMiRETkMwcTlsKl9gNC5zUE5EWiprPz1HKmRNRE5YZEBEWTFrKDsoX1M4a19jUS40WWprK2FWaCZxZl9QP0FTL1o2YlNdS1MtQ0NCV2wzSkFdak1tZEI9SFExKFEiUDNtbCVpckhKb000W3BQTGRWSEdebmllNEJfcEkwTU9HPVg9Ijw3U0lQXVFhNi4jbGRtX2JOO15WTFlOWF9DcFBVN1dEMFkkQz1rWHEuI1RZVE5cbnJNOCI1ZklyY11EQzU2KzFhRGJnfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGJiOGY0ODEyNDczNzg3MWIxZjQ0ZmM1OTNiYmQ1MjMyPjxiYjhmNDgxMjQ3Mzc4NzFiMWY0NGZjNTkzYmJkNTIzMj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTY5OQolJUVPRgo=",
+    "EQ-BD2603229EDA44A8A1FCE5673AE09DA2": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1CRDI2MDMyMjlFREE0NEE4QTFGQ0U1NjczQUUwOURBMikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE1Cj4+CnN0cmVhbQpHYXRuJDk1ZzpiJ1NaO1wna2MzIzBwcjktWWYkUGlDJGpQLT1PIVMwYVk3bGJfMU1oVyxsZGBLbSdOYzpkNUxcJk0jbEgoU1UzIXAkM0M6Xz8wKTgtQU4xYzE6a2ljaWw4Z1EnJCdLLG8xOCdDXTRXYVw2Kz8rcT4hSjA5Y0tTRFtcSjsjVWVXN0hTdSM1WUMjTWVuJTswZ2pTLmpEREcnaGVtPkg3dUo1RTc8M0hsU2AnaEYiJio/STEtb3EmOiQ3YCQxVThCPT9XdVInXzsxYUtJYzBZRSo+NXJKP0dMITYjLzE9dDtdW1hdKko9QzNeayo+Um1pZ2ducTRzaCpXNipaNiwscV4kI2NpOTozVzVtM0RqPUpYLjUwLWVQYXJDUSooIiUrRjloZyhUR04tQSFzITk0ND8rdFArXyxLSGk1NFVKKkl0VShUVi8rSF5YaUszR0pkOyVJKTZhL1A7bVU9a1RaYl1iSmB1UypbTihqLElYNDlQJiUqayIxbDdcQy9mJkRidEZoNGgmMHJYOUozPWI8YEZDUWwzJGM1cjtaKjxEZkZFXXFdNUhLQm5kL1BqUCRdLyVLalZLWEtYNEUkNG0jKkRAOW0zMkpdMyxhSjI4LUUtYU82cE1RdE5xJ2Q8MFs8dWwjQi4wU2gjLTFBXG9xUjNwM1YnVFo3V2U3RDxNPGMiNC1LbkhXdVJ0UDkkP3BqLW01PSY2aWdIQVtkTlNqRUtCRy1wISVsUWdoKHNRbVYqR0ZaK09CT1lAbCY7SG5rTWU+VFAqTVhxQVpnXTZpO2E9QGliSTNzLV9PbiJvVDgkYV9uOSwiKmtsaidFSEFUIzFAdT1wTFNzSzwpSmdwbjRaOTlwYT1TRnUtYSlxZGFybTo5cytONS0jWm0xMmRNIjZRPVpKImdRbGFqbTJuTigiY1JLOGYrTE9OT2RBclpDVGNYOjZ0LU8/K1xyQj5mVmlTV3BXJmE9VUNrTVIlYjojXmtrXCJQXG86IlU8LUVsRGpuODhwYlNeLUBpcHVkJyIzZXI+WmZEOFgmXGA8QlxCNT08KkxsM0hvRDA6SUtGW1dtaHV+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MWU0Y2VhZmZlNzUzYTBlMDZlMGRkY2MzM2FhOTc0NTA+PDFlNGNlYWZmZTc1M2EwZTA2ZTBkZGNjMzNhYTk3NDUwPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxODY5CiUlRU9GCg==",
+    "EQ-CF0F00E132424AC097ED7692ED559E7E": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DRjBGMDBFMTMyNDI0QUMwOTdFRDc2OTJFRDU1OUU3RSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE1Cj4+CnN0cmVhbQpHYXRuJD9aMkRmJ1pKdSQuRi1zMzI6VllWbnNCWDBHIlw4XCY/UUlpRUstMG4scGpxODtTVy81VW1uNVJDaHJXb0Eva0BCY0ZvUEgiVFxYQFQ1ImIoQi9sR1k6a2ljcS5RaTh1TUJqLSclSHViRjU8cWIsVzlyTVc1aUBLVGNtWERcWjpJZkhDLDdpcTVfJVQ+T0RTdHVAPk5WRkgjcWY+RGNiUUo4JzthNUFURHA1UkdlQVk2SG5TMzEuPzRGUk90RFlCNE1Pb14sM3RrSzo+KlVLMj9bVCpmMSNyQkNIYjdAR28mYFBfW0o0X1tzSTlZY3JdOipRNFslKzEtJkpZT2RgczhHOj5GVjozLSNTQSYnbTJwKltkUHVoWi4tO0ZnaSpbLEpLUkxST1ApbmM2OSl1dDVZa0pJc2Q3dVk3dGlML1dyJT1tPTo6ZixUa2hlck9ZUylKVFktQTNZLzFWcSJDOVZPNHRfXVdEW20vJ1dtLT0nRTFnYy81OWN1KywrbGIucVU6VVIwLjo5XHJqay1FLmdBN2E/WDUmZ05RcHFPdU0jLGEldGQiNVZrRydJWTlEWDdUKGNuTVFFJDg1c3JpTkRNLVkpcTNRXUNDMnVJLzlOSzo8MnJwbiEqWz0rMmRXY1c1ajQuSmw2O3NaKihJZWdjSiZyLEIhb3NBX1doXihabmpaNGg2YydTWU5QbylxPnFNIWBIUjQoL1gsTG1KQ1pjYDVjVjVIKnMiY2YzK2AjMzZpV3Q9LXEraGphOHBqL0VeQihuS0M1OkMyJzVZMDQ8VHNmI2UqZjpWWzVESEUkaCciXjQlMjdNcXRoOk82I2NGOkBWWmpaSU1ZJiRCNmZpZ201QUJ0QmBiWkUqZURnKmFjX0cqR1JibDs/YHNRP2NkIjRjRyosZjkhVU08QmJYKF0ia0h1Zjs/cC5BJz4mUytrdC0rR2UtTklsPDx1J0UjbVFVa15FPW9YJUhRVGcocE4kIiY7bDhbVllNOCdtNlxOSWFfNzlqM05oJD1FZ3M+Oy9mN1prTC5JMT9fKDZsZXUxSyRQaG5FN2VYSW1ubi5SNCJtZ11+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NGFmN2RjOWYyMTFkYTQ5Y2I3NGZhYzdhOTJhMjVmZTk+PDRhZjdkYzlmMjExZGE0OWNiNzRmYWM3YTkyYTI1ZmU5Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxODY5CiUlRU9GCg==",
+    "EQ-EE99799146B94B7196DF7764D885A721": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1FRTk5Nzk5MTQ2Qjk0QjcxOTZERjc3NjREODg1QTcyMSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE1Cj4+CnN0cmVhbQpHYXRuJD9aMkRmJ1pKdSQuRi1zMyxuc2hraUB1ZFdhayRCREJSU05rQ1JpPHAwZSZKXnE9WUlJaCkmLEA+RV1qS2dXOFElbV8nU0dDdEtsVDtzXSdESnQhPlFFS0chJVIpUDBCLD4oIU0qSEhWWHAjJEsqQGMpSXFmV1xJY1BKRGg0M3JwUTlNSlshbkpHZCFEK2tibWZqPC8rZ1YiSmwmXi5pNHMjSEpFMjxBXzYqLWh1WUY1LFJwKlxqdUJIUW5JZyVjVWFYaEkmV0J0U2BRTC9UJEwwc1E1cVlHcVFMcitJKltMOCQyIz41Kko9KytpOm8vNDRbQ1dWciguNkpAP2tgLDV1XGMxaz0ybTA7dDxkcz10O1sjVVYpVVM6cDRaaFtVbjJJM1UuKCk1QiFuMSZHbGwkQ0hXSUxaWUE+V1lhRjxcUGU3Kjs6QjFPOURYLVtLITdBKGc3NyNpOiFGYWg9P3BnT2g/OSVNKE8rbVBINDdGODJsOkkzaVVOMkBjbnVlLlBKXlEzOi5aUmYhTD9rJz8uMUBsWkIlJHRQcDpeTCxnaSUvW0o5cWIjL0QlUipWLE81Ik9RVkAsUDg/NEA8SXIxaC1QJSpIPjNXMD4kS1JBLjdRQSxRMDNZOidWPVlbZChKNmVrTEchVGpcXTFNLkM6YzpbM15tM2c1a0NqO1dRYGttWEYnTlo5OjchVWZJMFQ9bkkvWmlNSiFLR0MhLS48Zl4sbzROJGpOdDFlWk9aZlFAQyxbMnVNdGo4JDlxPU8iVE1cKiIkIjxhNlNUTmhFOm0uInFpYUcyXyk2ZjFQLjIoMjJZTCkuNCJjNSYrKWtfKThtT0tzPG5iNUljIzRNXCFCO2A6OC9iODEqcTJnYTVBams6MlxAYE5yN0NjZE9BLS0nWC87OGFzV2thQnFhPzE7ZmcsMl8oI25Abl0lM09tVkFrcDNuJV5lTVZFT2lCIichUCVGNU5NaDVgJDhuVS8mIWZlJzAzajgtVUE1dCwuRzEyK01qM0o4WVtGbi1IIkFCai8uNiJvXT0hUFtaLygoL0xPOWBcMkdoMyg/SUtKOjFtZjx+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MTQgMDAwMDAgbiAKMDAwMDAwMDU4MiAwMDAwMCBuIAowMDAwMDAwOTA1IDAwMDAwIG4gCjAwMDAwMDA5NjQgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8NGQ4ODg3Y2FiODA4MTNlNmIyNzE4NDA0ZTljOGY3ODQ+PDRkODg4N2NhYjgwODEzZTZiMjcxODQwNGU5YzhmNzg0Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxODY5CiUlRU9GCg==",
+    "EQ-EF958CBF5924455C890B7603AC4845E8": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1FRjk1OENCRjU5MjQ0NTVDODkwQjc2MDNBQzQ4NDVFOCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE5Cj4+CnN0cmVhbQpHYXRuJDsvX3BYJ1NZSDkvJ2QwNVY6PExDS0xfMmVWSF9mTkpTOUphTWVlajQqQUsiMTkpXEp0LGkoOldAVG82OyxSaDlJNDgzJWsnRWVRR107Y2wqYz5ZdEJUS11Yai4vLF4sLmpXZytCZ0BfdE0/ImUvVGx1J2QhSi85OTZERk5la1hWMD5XNCU9dSM1WXFdOCUtPjJiWF4udEE4U2tRaF8maV1hL15ZJFg1cmhcVCZHR0hLWGI+XlA6SW8mbmIpSCZxMkZZUGZwPmI4RyZbPmZINF1ZIlxqbXI+a20za1ZCYyUsI04zXmVIRF0iKC0jIVpvSWZFI0dhUSZmKi9OMTUzcSpLby1FU1RNR0VSRjFhWVpXPmI/M290S0YibmRZKCY8QEM0JyY+aW00UWxzQWo5V1ApNFRVVFcoQVUtVipmYDRURFpJXVZKOmByZXMuVFRkRFU0SkssWSIhZjlMTSktNjswaVwpMkE2JG5VdXQ1ODRKQiYsZTdvbFslTjMvTWFsOy5gXWM4V0g1V0gjZGNSalhpRkhMWFJtKGRHJE5ANU1KJiNiJypkJD0hVioyRkwyRSxkZUkyaiheQVZISlZXR20/U2pNJGAsKVM+WmdKSFlxdSRFJyosWj9KcUZBI0Y6WTIhU19bKy8yXzw+JjVbKltMV2tyay9jOV09UDpxSGY3ZU0kbTdjcVpYYEteQilsKStXWkBHb1dPVGVdZV09UGEpS1JeJ05vPzY2PEVnLTAxbkMmcipDLT5wcGJub11Qal9GPENSMmRJNFtaVCxZcFtZbyFuXC1hXlcjM0IhSWI5USk1KmZtMjMvXEJIPU5sKGs9RUZvQSRmc0spZzo3UTpvajZcPFNaXnMvPyFmN2tiSmQzMC1jNy8uLGNgUUo6UnR1c2siVk9iKF5wKTIrbnRsNkhwNChkIXJLIlFRcFVRODBhbFdoQ2FYRmpYKis4N2YzRmlfb3NBXi5mQS43Ri5WVWFZPkVsRWQzKkJ0Slo0MSY9MXFDcC85aUhMdT9VT1shaDFLbD9fNm1GPDkuLj8lRl1wcTFVVWlFXkhMSVkwRGhgZVkwOFouZF5Bfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGJlNDQ3ODg0NzM4ZTM3YjUxYWJmZjIwMWNiODEwYjg0PjxiZTQ0Nzg4NDczOGUzN2I1MWFiZmYyMDFjYjgxMGI4ND5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTg3MwolJUVPRgo=",
+    "EQ-C5CF539746154AC582D345C394059469": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1DNUNGNTM5NzQ2MTU0QUM1ODJEMzQ1QzM5NDA1OTQ2OSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE5Cj4+CnN0cmVhbQpHYXRuJD9aMkRmJ1pKdSQuRi1zM1sxclhubjxiUHVhanJAYStCZmxcaVlqMWU3bmE4ZTtTVy81VW1uNVI5UGEzTkEva0BCY0ZvUEhKSWBpdUlCIjwsUkdxW0o1VWIlaSNrcD0sQ1csSnFHc0RqWE0/ImUrVGx1KE9KSWRmMzUpQj5jK2NTSVQuKD1pUCddZiJqKjlkcUw7aTdOZU8+WVg8cURRK2U1JENaNz8sY0U5PWMrOlgjXVsyPGA3S2g2N2xTV1dwYlU+R1VnRyYlXT48PVxsOVdLUUZqSCsuK1teTD1PPiU3OChoIlImbWhnWDgicl1CMlhGaldAYEtPPTRRWl1hZSVXVVVTOi0uNDNiZkU7Pj1lZVpjPGRDNjA1bCRpOnFrIThvJ2tmS0I0YCdgbCZIO2FHKUVlK15xXmVIVSpZNCRyT2BwZiIiIUFfOD5DWSQlYC06QlMwcUpeZktmZ0swTzJiWCItXUVzPE1tdERhKl5qOjBpbGpBXD1ISUVHPFU3ZkRmXVV0UVlAamYoWyRgSSQzKkRdcFZAUW8/S0UmIi0rKW9ZWyM7LF5mQEYkJFNjJkNJRip1XWwuOzwjIV45MEA8ZWd1bSpoQSUsYnRPPEAmUUUmKGBOSGAnZ3NGcGM4X1VPTGVrMURFR1NNYlUxcXA8YzFbJHM/TC8vKTEmNjNdQV8nbCxlUlpGR0BZQUBvUkxwRiVHRC1SNnFeU1g4NlZrb0FhUkBSa0pePmdVJ2IvVDRTWDhsZTFRTltUSy5UPSxYOVBwXmVUbVtDIjVoPTN0aEpnNlgsayZTSWIjJT0+QHVFSlpSa1YnQ3AzLz5nKjEvMzhMXEtsUzRPQmpDblVIPmRmbjYhJ2csPWwxZFpxO088c1BANSVkYWYlbCo7ZU9fdD1lNGpjYGtqbFJhU2loKD9Ga1FVQHBddWpQTyUnY0FjWSE5RydsTmc/NzVicGMsRCw6Ok1PTmFlVUdvR1BaRlFmR3AxcHFQR08hY1JfVnBLU2EhNjUxdVlBLTInZkJWNF9lVUQ+YStpS0ZLdT9YVnElUCJXZjdbZ3BKK29iWHBHc0MhXlNSME1afj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGMyMDAxZTZhOTExNDNiODY1MjliOTdkMDg4ZTk1YmIwPjxjMjAwMWU2YTkxMTQzYjg2NTI5Yjk3ZDA4OGU5NWJiMD5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTg3MwolJUVPRgo=",
+    "EQ-E5113474F9034B9EB12D9109EA220EEB": "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDcgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA3IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNiAwIG9iago8PAovQXV0aG9yIChFdmVyeSBRdW90ZSBIYXMgYSBIb21lKSAvQ3JlYXRpb25EYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMDAwMTAxMDAwMDAwKzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEtpbndhcmQgRnJlaWdodCBRdW90ZSBFUS1FNTExMzQ3NEY5MDM0QjlFQjEyRDkxMDlFQTIyMEVFQikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggODE5Cj4+CnN0cmVhbQpHYXRuJD9aMkRmJ1pKdSQuRi1zM1tGRzUsbjxjJi5hanJAYStCZmxcaVlqMWU3bmE4ZTtTVy81VW1uNVI5UGEzTkEva0BCY0ZvUEgiVFxYQFQ1IlVpO2Q8IUYtcHRRSCdxUls6TkFxcUAmKlZ0SDU8cWIsVzg2Qlc1aUBLVGNtWERcWjpJZkhFXVksOVRZR0NbODlfUzIxLjpNYF1YZElaXCwjRmNkOyI5dC5cOiJsO1onb2dMbXVAL14uKks3XGxpQFtUOTI7XHJSKitPJUlYM3IlbW5bQ0hSJzVnJWNLLTdfbl8mSi4xX2pITlppWFc/c3MvUjQsQEhONERFbjJZLVk2UkxiIStdZGNrKEw6LVljJillQmVtYjNOUj4qaDNnLzRAN3M1MWBLbktmXVdMM2o4Y3Q3NFdnNzw0Q1NfaiNgIiNcRzYhJ3M1WEB0R0olbC9Dbic1Rjg7RCg5ak48Zz9cLWx1O0ZNKCI1PyZTISlIYSdETCNiVyZPJ2N1KywvbGNSJnJrTHUwKEI7aD8tUjRMLVI9ZG1VNCYpODYycyZaYHFpM1dYdT40QzpgU2orJ10pN3RTZDFeb2tKYCtyNTpHaiUzIWNfXCVoRFM5QCFULG9sLGFsUiFiNC9HLihWZjk6Kmw9W2RwNl9VbG9mVGIqKyshJTAlTz5SM0daTChHYkY3WixxU2lrKGRCLiw7aDdRIVtrTEsoRkIzRS9rZFdrVGxLKio4P1dJIUhDX1ZMOUJCMWtXIzljVzk1OGBWT3RtPid1O18laFdoYDlDJU9gIm4xJDtJOypedXJzWGpqWVNZSkkwJHUjQEZHKk1DYE8mXiM4I0omVTpzSzBAWGZKKnJtayQuVWtcPz4tbF5NSEg/ZWN1VjEtQiJuKTBNcC1sM3Q5S1gpaFJfPUxeajFcX2lhbTk9TSpHbSlyakpFbnJndDRRJmBfTnBlWClmPyQ2XyRpXnBELWFiYkFDOzRGXjh1a2hEXVRAIUlhXHAibDojTiVhYz8uV1VSWWsmQSlObjFmKmptZDJZMCRONjNuWF89ZSo+PSFlXSpIb0hSR3FBZil1TTIhRW8nYFwsfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA1ODIgMDAwMDAgbiAKMDAwMDAwMDkwNSAwMDAwMCBuIAowMDAwMDAwOTY0IDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGVmNzNhYzIyOGEyNDM1ZmVlY2VmNjQyZWZjYmNjODJmPjxlZjczYWMyMjhhMjQzNWZlZWNlZjY0MmVmY2JjYzgyZj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTg3MwolJUVPRgo="
+  },
+  "accepts": {
+    "EQ-464301F3389142CFAB46DCAEDBAEBCF6": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-CD0C3390986E4C32B93CD25D197B56F3",
+      "booking_number": "MODEL-CW-BKG-000001",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-F5EC09940C5D427BB6802B7E26F078E7": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-2ED42FE53B254332ABFBDF7DC9120287",
+      "booking_number": "MODEL-CW-BKG-000002",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-75AF69532EFA4405A82E13B1381C3624": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-AD7996DFD88B459180963D6B8F132ED8",
+      "booking_number": "MODEL-CW-BKG-000003",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-563774AB7FED49A0AA8CD422D250D355": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-F1E3F24B844A478084C00D0753DAD779",
+      "booking_number": "MODEL-CW-BKG-000004",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-CD31E05688FE4F049234309CE227E701": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-C8C09E24E4264D588EC07F3965187D71",
+      "booking_number": "MODEL-CW-BKG-000005",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-C63E9D9B12194D3DAA5739020A77BACF": {
+      "status": "BOOKED",
+      "order_reference": "EQ-BKG-E03CA57351594E3682C111EBB207C001",
+      "booking_number": "MODEL-CW-BKG-000006",
+      "capacity": "PENDING",
+      "reason": null,
+      "message": "Booking confirmed. Carrier space is confirmed in a separate step."
+    },
+    "EQ-CDDDCE39CFAC475290E8C859255CFF1F": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    },
+    "EQ-E9E23885C4464CA29DFE4D654564324A": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    },
+    "EQ-4D25E3EC34C049618D3721CB955873C2": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    },
+    "EQ-C336CE3E2068477D8540A10903F771AB": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    },
+    "EQ-263F330FD0BC4C579E51293EFA66096E": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    },
+    "EQ-751E77D73FAB4FDB92907580548F348F": {
+      "status": "ONBOARDING_REQUIRED",
+      "order_reference": null,
+      "booking_number": null,
+      "capacity": null,
+      "reason": "ONBOARDING_REQUIRED",
+      "message": "To book, Kinward Freight first opens a customer account for you. Our sales team has your request and will contact you. Your quote stays valid until the date shown."
+    }
+  },
+  "wrong_code": {
+    "status": 401,
+    "body": {
+      "error": "ACCESS_DENIED",
+      "detail": "The code is not valid. Request a new code."
+    }
+  },
+  "emails_total": {
+    "CODE": 2,
+    "QUOTE": 24,
+    "LEAD": 15,
+    "ONBOARDING": 6,
+    "BOOKING": 6
+  }
+}

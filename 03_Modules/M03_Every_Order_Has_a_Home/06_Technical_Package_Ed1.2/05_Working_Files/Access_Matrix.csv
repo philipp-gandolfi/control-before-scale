@@ -1,0 +1,7 @@
+﻿Role,Order list and search,Order and shipment detail,Accepted quote edition,POD (released),Invoice (draft),Invoice (released),Notices,Reference test,Status
+Org A shipping contact,Own organization only,Yes,Yes,Yes,No,No,Operational notices by preference,tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only,PROPOSAL
+Org A billing contact,Own organization only,Yes,Yes,Yes,No,Yes,Invoice notices by preference,tests/test_access.py::test_a_released_invoice_reaches_the_billing_role_only,PROPOSAL
+Any role of another organization (Org B),"Nothing: no reference, title or count",No,No,No,No,No,None,tests/test_model_trace.py::test_org_b_never_sees_a_reference_a_title_a_count_a_document_or_a_notice,PROPOSAL
+Kinward Freight desk (shipment owner and deputy),All pilot orders,"Yes, with work items",Yes,Yes,No,Yes,Work-item alerts,,PROPOSAL
+Finance release owner,All pilot orders,Yes,Yes,Yes,Yes,Yes; releases,Release confirmations,tests/test_access.py::test_only_finance_releases_an_invoice,PROPOSAL
+IT integration owner,Feed scope and incidents,Evidence and mapping,No,No,No,No,Incidents,,PROPOSAL

@@ -1,0 +1,54 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/channel.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "address": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "medium": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "owner": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "purpose": {
+      "enum": [
+        "customer_update",
+        "order_intake",
+        "partner_evidence",
+        "billing"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "test",
+        "blocked"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "address",
+    "id",
+    "medium",
+    "note",
+    "owner",
+    "purpose",
+    "status"
+  ],
+  "title": "channel v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

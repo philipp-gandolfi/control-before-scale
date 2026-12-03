@@ -1,0 +1,23 @@
+# py-m02: exact package versions with which 04_Verification was produced
+# Python 3.13.18, 2 December 2026. Used by: M02 (all suites; the browser suite starts its server with it)
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+fastapi==0.136.3
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+pillow==13.0.0
+pydantic==2.13.4
+pydantic-core==2.46.4
+pypdf==6.21.4
+reportlab==4.4.9
+starlette==1.10.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+uvicorn==0.38.0

@@ -1,0 +1,58 @@
+NOTICE
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+
+MATERIAL OF OTHERS IN THIS KIT
+
+03_Modules/M01_Every_Message_Has_a_Home/CargoWise-M365-V2/data/unicode/18.0.0/confusables.txt
+    Unicode data file, © 2026 Unicode, Inc. Used under the Unicode terms of use and license,
+    https://www.unicode.org/terms_of_use.html. Unchanged.
+
+03_Modules/M09_Conformance_Kit/CW1_Engineering_Pack
+    The conformance kit (pyproject.toml, src/ and the Python files in tests/) is licensed under the
+    Apache License 2.0. The pack's LICENSE and NOTICE apply to it and go with the folder when it is
+    passed on. The other files of the folder fall under the company license (LICENSE.txt).
+
+The fact sheets cite public sources by title, date and link. Those sources belong to their
+publishers and are not copied into the kit.
+
+
+PACKAGES THE SETUP INSTALLS
+
+None of these packages is part of the kit. python tools/run_all.py --setup installs them from the
+public package indexes, with the exact versions in tools/env. Each package carries its own license,
+which applies once it is installed. The packages the modules use directly:
+
+Runtime
+    pydantic (MIT), PyYAML (MIT), jsonschema (MIT), httpx (BSD-3-Clause), OpenTelemetry API and
+    SDK (Apache-2.0), tzdata (Apache-2.0)
+    M01 Azure Function app, optional: azure-functions (MIT), azure-identity (MIT), azure-servicebus
+    (MIT), azure-monitor-opentelemetry-exporter (MIT), mssql-python (MIT; its Windows libraries
+    have their own terms), mssql-python-odbc (Microsoft ODBC Driver for SQL Server, under
+    Microsoft's license terms)
+    M02 quote door: FastAPI (MIT), Starlette (BSD-3-Clause), Uvicorn (BSD-3-Clause), reportlab
+    (BSD-3-Clause), pypdf (BSD-3-Clause)
+    M07 reference check: pandas (BSD-3-Clause), NumPy (BSD-3-Clause and others)
+
+Tests and checks
+    pytest (MIT), Hypothesis (MPL-2.0), coverage.py (Apache-2.0), mypy (MIT), Ruff (MIT), Bandit
+    (Apache-2.0), pip-audit (Apache-2.0), CycloneDX (Apache-2.0), check-jsonschema (Apache-2.0),
+    sqlglot (MIT), import-linter (BSD), mutmut (BSD-3-Clause)
+
+Node.js, M02 web part, development only
+    TypeScript (Apache-2.0), esbuild (MIT), Playwright (Apache-2.0), axe-core for Playwright
+    (MPL-2.0), openapi-typescript (MIT), types for Node.js (MIT)
+    package-lock.json names every package with its license. The built web bundle in
+    06_IT_Kit/source/web/dist holds the module's own code and the small helpers esbuild adds.
+
+
+NAMES
+
+Kinward, Inc. and Kinward Freight, Inc. are fictional companies. Every person, company, address,
+rate and shipment in the kit is invented and marked MODEL.
+
+CargoWise is a trademark of WiseTech Global. Microsoft 365, Microsoft Graph, SharePoint, Power
+Apps, Power Automate, Power BI, Excel, Access, Outlook, Teams and Azure are trademarks of
+Microsoft. Claude is a trademark of Anthropic. Python is a trademark of the Python Software
+Foundation. Unicode is a trademark of Unicode, Inc. Other names belong to their owners. Gandolfi
+Insight is not affiliated with these companies, and they have not reviewed or endorsed this kit.

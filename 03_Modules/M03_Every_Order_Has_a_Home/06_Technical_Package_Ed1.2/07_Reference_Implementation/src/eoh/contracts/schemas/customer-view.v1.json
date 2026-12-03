@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/kinward-model/eoh/customer-view.v1.json",
+  "title": "Customer view",
+  "description": "What one authorized principal may see of one order. Never contains internal owners' notes, drafts or other organizations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "order_ref",
+    "principal_id",
+    "status",
+    "headline",
+    "received_at",
+    "need",
+    "change_in_review",
+    "shipments",
+    "documents",
+    "rendered"
+  ],
+  "properties": {
+    "contract": {
+      "const": "customer-view.v1"
+    },
+    "order_ref": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "principal_id": {
+      "type": "string",
+      "pattern": "^[ -~]{1,80}$",
+      "description": "Printable ASCII reference"
+    },
+    "status": {
+      "enum": [
+        "received",
+        "in_clarification",
+        "accepted"
+      ]
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "received_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time with a literal Z. Local display happens in the customer surface."
+    },
+    "need": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "change_in_review": {
+      "type": "boolean"
+    },
+    "shipments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ref",
+          "stage",
+          "eta",
+          "eta_as_of",
+          "pod",
+          "next_update_by",
+          "progress",
+          "change_pending",
+          "eta_review"
+        ],
+        "properties": {
+          "ref": {
+            "type": "string",
+            "pattern": "^[ -~]{1,80}$",
+            "description": "Printable ASCII reference"
+          },
+          "stage": {
+            "enum": [
+              "awaiting_booking",
+              "awaiting_confirmation",
+              "change_pending",
+              "booked",
+              "loaded",
+              "departed",
+              "arrived",
+              "discharged",
+              "gated_out",
+              "delivered"
+            ]
+          },
+          "eta": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eta_as_of": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pod": {
+            "enum": [
+              "none",
+              "pending",
+              "available"
+            ]
+          },
+          "next_update_by": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+                "description": "UTC time with a literal Z. Local display happens in the customer surface."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "progress": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "change_pending": {
+            "type": "boolean"
+          },
+          "eta_review": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "doc_id",
+          "kind",
+          "version",
+          "shipment_ref"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "pattern": "^[ -~]{1,80}$",
+            "description": "Printable ASCII reference"
+          },
+          "kind": {
+            "enum": [
+              "quote",
+              "pod",
+              "invoice"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shipment_ref": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[ -~]{1,80}$",
+                "description": "Printable ASCII reference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "rendered": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  }
+}

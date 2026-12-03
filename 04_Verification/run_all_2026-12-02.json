@@ -1,0 +1,165 @@
+{
+ "python": "3.13.18",
+ "verdict": "ALL SUITES MATCH 04_Verification.",
+ "exit": 0,
+ "suites": {
+  "M01": {
+   "result": "OK",
+   "found": 1554,
+   "passed": 1554,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_pkg": {
+   "result": "OK",
+   "found": 4,
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_model": {
+   "result": "OK",
+   "found": 77,
+   "passed": 77,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_c2": {
+   "result": "OK",
+   "found": 31,
+   "passed": 31,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_c3": {
+   "result": "OK",
+   "found": 21,
+   "passed": 21,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_portal": {
+   "result": "OK",
+   "found": 25,
+   "passed": 25,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_web": {
+   "result": "OK",
+   "found": 4,
+   "passed": 4,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M02_typecheck": {
+   "result": "OK",
+   "found": 1,
+   "passed": 1,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M03": {
+   "result": "OK",
+   "found": 348,
+   "passed": 348,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M04": {
+   "result": "OK",
+   "found": 113,
+   "passed": 113,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M05": {
+   "result": "OK",
+   "found": 398,
+   "passed": 398,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M06": {
+   "result": "not_automated",
+   "detail": []
+  },
+  "M07": {
+   "result": "OK",
+   "found": 1,
+   "passed": 1,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M08": {
+   "result": "OK",
+   "found": 69,
+   "passed": 68,
+   "skipped": 1,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  },
+  "M09": {
+   "result": "OK",
+   "found": 305,
+   "passed": 305,
+   "skipped": 0,
+   "failed": 0,
+   "error": 0,
+   "missing": [],
+   "unexpected": [],
+   "not_passed": []
+  }
+ }
+}

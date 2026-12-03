@@ -1,0 +1,161 @@
+{
+  "_note": "Technical design decisions (E) and implementation decisions (D). One source for 02_Technical_Design.md, README.md and decision_register.csv.",
+  "decisions": [
+    {
+      "id": "E-01",
+      "decision": "One authoritative owner and state per work item: the queue holds ownership, CargoWise holds the facts, Outlook carries the words.",
+      "why": "Two records of the same state drift apart.",
+      "test": "test_E01_one_owner_per_shipment"
+    },
+    {
+      "id": "E-02",
+      "decision": "Received, accepted and booked are three states with three owners.",
+      "why": "A receipt promises nothing; a booking needs carrier confirmation.",
+      "test": "test_R01_booking_waits_for_acceptance"
+    },
+    {
+      "id": "E-03",
+      "decision": "A material-field conflict between submissions blocks acceptance; a PO match never accepts.",
+      "why": "FCA and DAP are different contracts under one PO.",
+      "test": "test_R01_open_conflict_blocks_acceptance"
+    },
+    {
+      "id": "E-04",
+      "decision": "A partner event is an observation until it names this shipment or its booking and matches leg, container, partner, place and time; an event without a leg is attributed to the one leg its kind belongs to; a mismatch opens one exception.",
+      "why": "A convenient status is not a fact; an event that names neither shipment nor booking is not evidence (GR-04).",
+      "test": "test_R02_wrong_pickup_is_quarantined"
+    },
+    {
+      "id": "E-05",
+      "decision": "Feed health decides the route: a dead feed is one IT incident naming the shipments; a quiet healthy feed is Operations work.",
+      "why": "An overdue milestone looks the same in both cases.",
+      "test": "test_R02b_dead_feed_routes_to_it"
+    },
+    {
+      "id": "E-06",
+      "decision": "The sender keeps custody until the receiver accepts the checklist; at the end of the window the receiving Duty Lead holds interim custody.",
+      "why": "An untimed handover is how files die between time zones.",
+      "test": "test_R03_window_timeout_names_interim_owner"
+    },
+    {
+      "id": "E-07",
+      "decision": "The window is two business hours after the later of the send time and the receiving desk's opening, on the receiving desk's calendar.",
+      "why": "Illustrative rule to test; the lane annex sets the value.",
+      "test": "test_clock_window_after_opening"
+    },
+    {
+      "id": "E-08",
+      "decision": "A deputy acts under the deputy's own mandate and limit.",
+      "why": "A task assignment does not carry a dollar limit.",
+      "test": "test_R03_deputy_does_not_inherit_primary_limit"
+    },
+    {
+      "id": "E-09",
+      "decision": "Only the current Shipment Owner sends operational updates, stating the shipment's own last verified fact; the duplicate key comes from that fact; an amount of money makes a draft commercial and sends it to the Account Owner; a second draft on the same fact goes to review.",
+      "why": "Two truthful-sounding voices are worse than one; the drafter cannot choose the fact or the key (GR-05).",
+      "test": "test_R05_second_draft_goes_to_review"
+    },
+    {
+      "id": "E-10",
+      "decision": "Each invoice event has its own prerequisites on its own shipment; charges must match the accepted quote and every charge with a supplier cost needs a matched accrual; billing-ready creates a task, never an invoice; only Finance releases, once.",
+      "why": "A shipment can have several eligible billing events; billing reads the event's own shipment and the accepted scope (GR-02, GR-06).",
+      "test": "test_R04_ready_creates_task_not_invoice"
+    },
+    {
+      "id": "E-11",
+      "decision": "Separation of duties: quote author and exception approver; file operator and invoice releaser; file operator and regulated release.",
+      "why": "These authorities can share a regional on-call, never the same act.",
+      "test": "test_sod_pairs"
+    },
+    {
+      "id": "E-12",
+      "decision": "Records keep absolute UTC timestamps; local time is display and clock input only.",
+      "why": "Two desks, two time zones, one record.",
+      "test": "test_timefmt_round_trip"
+    },
+    {
+      "id": "E-13",
+      "decision": "Pilot workflow actions are internal reminders and tasks only; outbound customer messages, documents and external events need separate authorization.",
+      "why": "Triggers can write to customers.",
+      "test": "test_channel_register_blocks_trigger_email"
+    },
+    {
+      "id": "E-14",
+      "decision": "Templates: a copied, versioned test template with deterministic selection and an overlap check; never edit the system template.",
+      "why": "Two matching templates double the milestones.",
+      "test": "W0-01"
+    },
+    {
+      "id": "E-15",
+      "decision": "Customer-facing drafts are approved by their sender in the pilot.",
+      "why": "A person stands behind every customer sentence.",
+      "test": "test_notice_needs_sender_approval"
+    },
+    {
+      "id": "E-16",
+      "decision": "MODEL data only; production integration is a separately approved step.",
+      "why": "The kit proves rules, not a connection.",
+      "test": "test_canon_is_marked_model"
+    },
+    {
+      "id": "E-17",
+      "decision": "Interim custody never falls on nobody: the Duty Lead, then the Desk Lead, then Branch Operations, then the lane's named fallback; if no one on the receiving side is available, the sender keeps custody and the record says so.",
+      "why": "A handover or an absence must never leave a critical item without an owner; the chain uses people the roster already names (review finding GR-01).",
+      "test": "test_GR01_expiry_with_both_leads_away_goes_to_branch_operations"
+    },
+    {
+      "id": "E-18",
+      "decision": "An escalation names a person who can decide: every named deputy holds a mandate of its own, and an escalation never names the person who was refused.",
+      "why": "A refusal that points to someone who cannot decide sends the work in a circle (review finding GR-03).",
+      "test": "test_GR03_finance_deputy_named_by_the_refusal_can_release"
+    },
+    {
+      "id": "D-01",
+      "decision": "Python 3.10 or later with the standard library only; one command runs the suite offline.",
+      "why": "The rules stay readable for desk experts and run anywhere; Kinward Freight's developers know the tool chain from the earlier kits.",
+      "test": "test_no_third_party_imports"
+    },
+    {
+      "id": "D-02",
+      "decision": "unittest as the runner; pytest also discovers the suite.",
+      "why": "No install needed for the one command.",
+      "test": "TESTS_RUN.md"
+    },
+    {
+      "id": "D-03",
+      "decision": "canon/*.json is the single source; working files and schemas are generated and checked byte for byte.",
+      "why": "The brief, the demo and the tests tell one story.",
+      "test": "test_working_files_match_generation"
+    },
+    {
+      "id": "D-04",
+      "decision": "A small JSON Schema validator in the package; jsonschema is an optional cross-check.",
+      "why": "Offline and dependency-free.",
+      "test": "test_contract_examples_validate"
+    },
+    {
+      "id": "D-05",
+      "decision": "Fixed UTC offsets valid only inside the MODEL window; outside it the clock refuses.",
+      "why": "No hidden dependency on time zone data; production reads IANA.",
+      "test": "test_clock_refuses_outside_window"
+    },
+    {
+      "id": "D-06",
+      "decision": "The roster check also exists as an Office Script in TypeScript for Excel; a parity test runs it with Node when available.",
+      "why": "TypeScript is the language Excel runs for Office Scripts; desks check their roster where they keep it.",
+      "test": "test_office_script_parity"
+    },
+    {
+      "id": "D-07",
+      "decision": "Every acceptance case and decision points to a test; a trace test fails if a link breaks.",
+      "why": "Nothing claimed without a test.",
+      "test": "test_trace_links_resolve"
+    },
+    {
+      "id": "D-08",
+      "decision": "Rule mutants break one business rule at a time in a temporary copy; each must make the suite fail.",
+      "why": "Tests that cannot fail prove nothing.",
+      "test": "RULE_MUTANTS.md"
+    }
+  ]
+}

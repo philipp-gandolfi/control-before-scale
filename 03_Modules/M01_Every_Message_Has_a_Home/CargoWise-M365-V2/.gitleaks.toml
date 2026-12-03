@@ -1,0 +1,16 @@
+# gitleaks for V2 (Engineering Standard 3 and 5): the default rules and two narrow allowlists, each for one exact value.
+title = "Every Message Has a Home, V2"
+minVersion = "v8.30.0"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "canonical_tuple_b64 is a field name of the action record, listed next to key_hash; a schema name, not a secret"
+regexTarget = "secret"
+regexes = ['''^canonical_tuple_b64$''']
+
+[[allowlists]]
+description = "4633458b-17de-408a-b874-0445c86b69e6 is the Azure built-in role Key Vault Secrets User, published by Microsoft"
+regexTarget = "secret"
+regexes = ['''^4633458b-17de-408a-b874-0445c86b69e6$''']

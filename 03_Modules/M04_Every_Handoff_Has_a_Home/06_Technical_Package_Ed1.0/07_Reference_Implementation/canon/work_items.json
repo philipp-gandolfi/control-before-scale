@@ -1,0 +1,28 @@
+{
+  "rule": "Every exception becomes one work item with an owner, a deputy and a recovery. A replay never opens a second item. leg_desk means the desk named on the leg in route.json. Due times follow windows Kinward Freight sets (OPEN).",
+  "kinds": {
+    "CHANNEL_NOT_SUPPORTED": {"class": "intake", "owner": "integration_lead", "deputy": "integration_lead_deputy", "recovery": "Register the channel or ask the customer to resend through a supported one.", "auto_close": null},
+    "ORG_MISMATCH": {"class": "intake", "owner": "it", "deputy": "integration_lead", "recovery": "Correct the sender mapping. The customer resends.", "auto_close": null},
+    "EXTRACTION_NOT_AUTHORIZED": {"class": "intake", "owner": "message_pilot_owner", "deputy": "it", "recovery": "Run the authorized extraction, then submit the extracted order again.", "auto_close": null},
+    "TRANSPORT_ID_REUSED": {"class": "intake", "owner": "integration_lead", "deputy": "it", "recovery": "The sender resends the changed content under a new transport message ID.", "auto_close": null},
+    "AMENDMENT": {"class": "operations", "owner": "basel_export_desk", "deputy": "integration_lead", "recovery": "Accept or reject the proposed change. Stored facts and verified events stay as they are.", "auto_close": null},
+    "READBACK_FAILED": {"class": "intake", "owner": "it", "deputy": "basel_export_desk", "recovery": "Fix the scope, the entitlement or the stored facts and read back again.", "auto_close": "authorized readback"},
+    "NORMALIZATION_FAILED": {"class": "integration", "owner": "integration_lead", "deputy": "it", "recovery": "Correct the field mapping or ask the partner to resend.", "auto_close": null},
+    "UNBOUND": {"class": "integration", "owner": "integration_lead", "deputy": "leg_desk", "recovery": "Match the partner reference to a confirmed booking. The partner resends.", "auto_close": null},
+    "PATH_NOT_ALLOWED": {"class": "integration", "owner": "integration_lead", "deputy": "it", "recovery": "Use a registered path or register this one after H0.", "auto_close": null},
+    "SOURCE_MISMATCH": {"class": "integration", "owner": "it", "deputy": "integration_lead", "recovery": "Check the partner credentials. The authenticated sender resends.", "auto_close": null},
+    "UNAUTHORIZED_SOURCE": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Confirm who moved the container. The assigned partner reports the event.", "auto_close": null},
+    "LEG_MISMATCH": {"class": "integration", "owner": "integration_lead", "deputy": "leg_desk", "recovery": "Correct the leg mapping. The partner resends on its own booking.", "auto_close": null},
+    "KIND_NOT_IN_LEG": {"class": "integration", "owner": "integration_lead", "deputy": "leg_desk", "recovery": "Correct the event mapping.", "auto_close": null},
+    "UNKNOWN_CLASSIFIER": {"class": "integration", "owner": "integration_lead", "deputy": "it", "recovery": "Map the classifier to ACT, EST or PLN.", "auto_close": null},
+    "EQUIPMENT_MISMATCH": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Confirm the container on the booking. The partner resends for the right unit.", "auto_close": null},
+    "WRONG_PLACE": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Confirm the facility with the partner. Change the agreed place only through an accepted amendment.", "auto_close": null},
+    "CONFLICTING_ACTUAL": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Choose the survivor. The first verified record stays until the desk decides.", "auto_close": null},
+    "OUT_OF_ORDER": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Wait for the missing predecessor. The held event is promoted by rule when it arrives.", "auto_close": "promoted"},
+    "TIME_ORDER": {"class": "operations", "owner": "leg_desk", "deputy": "integration_lead", "recovery": "Check the times with the partner. The event stays held.", "auto_close": null},
+    "RELEASE_MISSING": {"class": "operations", "owner": "houston_import_desk", "deputy": "integration_lead", "recovery": "Record the missing releases. The held collection is promoted by rule.", "auto_close": "promoted"},
+    "DELIVERY_UNVERIFIED": {"class": "operations", "owner": "houston_import_desk", "deputy": "integration_lead", "recovery": "Obtain the last-mile confirmation with a proof-of-delivery ID.", "auto_close": null},
+    "PICKUP_OVERDUE": {"class": "operations", "owner": "basel_export_desk", "deputy": "integration_lead", "recovery": "Call the pickup partner and set the next customer update.", "auto_close": "pickup verified"},
+    "FEED_INCIDENT": {"class": "it", "owner": "it", "deputy": "cargowise_integration", "recovery": "Restore the feed. The incident closes on the next good reply.", "auto_close": "feed answers again"}
+  }
+}

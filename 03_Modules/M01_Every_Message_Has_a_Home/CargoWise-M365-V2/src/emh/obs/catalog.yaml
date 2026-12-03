@@ -1,0 +1,96 @@
+# The alarms and metrics of V2 (Design 5.9, Engineering Standard 6). C5; the sweeps of C6 v1.
+#
+# Every alarm code the package raises is listed here with its severity and its section in docs/runbook.md:
+#   1  act now: V2 may be blind or may act wrongly (the on-call person is paged)
+#   2  the same working day: a row or a mailbox waits for a person
+#   3  the next review: V2 recovered on its own, the count is watched
+# `source: monitor` marks an alarm that Azure Monitor raises from a metric or from availability (infra/modules/monitor.bicep),
+# not the package. A test keeps the code, this file and the runbook in step.
+alarms:
+  # effects (C3, C4)
+  effect.outcome_unknown: {severity: 2, runbook: alarm-effect-outcome-unknown}
+  effect.superseded: {severity: 3, runbook: alarm-effect-superseded}
+  effect.rejected: {severity: 2, runbook: alarm-effect-rejected}
+  effect.throttled: {severity: 2, runbook: alarm-effect-throttled}
+  effect.late_result: {severity: 3, runbook: alarm-effect-late-result}
+  effect.adapter_bug: {severity: 1, runbook: alarm-effect-adapter-bug}
+  effect.dispatch_error: {severity: 1, runbook: alarm-effect-dispatch-error}
+  effect.key_collision: {severity: 1, runbook: alarm-effect-key-collision}
+  reconcile.several: {severity: 2, runbook: alarm-reconcile-several}
+  # the review list (C4, M25)
+  review.fail_open: {severity: 1, runbook: alarm-review-fail-open}
+  # the deadline sweep and the Monday Scorecard (C6 v1; C6 v2: EM22 G-F86)
+  deadline.backlog: {severity: 2, runbook: alarm-deadline-backlog}
+  scorecard.stale: {severity: 2, runbook: alarm-scorecard-stale}
+  config.missing: {severity: 2, runbook: alarm-config-missing}
+  charter.invalid: {severity: 2, runbook: alarm-charter-invalid}
+  # the read model (C3)
+  readmodel.absent: {severity: 1, runbook: alarm-readmodel}
+  readmodel.control: {severity: 2, runbook: alarm-readmodel}
+  readmodel.hash: {severity: 2, runbook: alarm-readmodel}
+  readmodel.json: {severity: 2, runbook: alarm-readmodel}
+  readmodel.shape: {severity: 2, runbook: alarm-readmodel}
+  readmodel.rows: {severity: 2, runbook: alarm-readmodel}
+  readmodel.contract: {severity: 2, runbook: alarm-readmodel}
+  readmodel.mirror: {severity: 2, runbook: alarm-readmodel}
+  readmodel.order: {severity: 2, runbook: alarm-readmodel}
+  readmodel.duplicate_job: {severity: 2, runbook: alarm-readmodel}
+  readmodel.unknown_org: {severity: 2, runbook: alarm-readmodel}
+  readmodel.stale: {severity: 2, runbook: alarm-readmodel-stale}
+  # capture (C2, wired in C5)
+  capture.denied: {severity: 1, runbook: alarm-capture-denied}
+  capture.unknown_source_error: {severity: 2, runbook: alarm-capture-unknown-source-error}
+  capture.mailbox_not_registered: {severity: 2, runbook: alarm-capture-mailbox-not-registered}
+  capture.resync: {severity: 3, runbook: alarm-capture-resync}
+  capture.dead_letter: {severity: 2, runbook: alarm-capture-dead-letter}
+  capture.no_delta: {severity: 2, runbook: alarm-capture-no-delta}
+  capture.gone: {severity: 3, runbook: alarm-capture-gone}
+  # the SQL store (C5 v4): the package raises it when it cannot reach the database or the database refuses for now
+  store.unavailable: {severity: 1, runbook: alarm-store-unavailable}
+  # the webhook and the subscriptions (C5)
+  # before the clientState matched, anyone who knows the URL can cause these: a notice (EM17 G-F63)
+  webhook.client_state: {severity: 3, runbook: alarm-webhook-unauthenticated}
+  webhook.tenant: {severity: 3, runbook: alarm-webhook-unauthenticated}
+  # after it matched: Graph, or someone holding the secret, sent something V2 does not accept
+  webhook.subscription: {severity: 2, runbook: alarm-webhook-subscription}
+  webhook.resource_data: {severity: 2, runbook: alarm-webhook-resource-data}
+  webhook.queue: {severity: 1, runbook: alarm-webhook-queue}
+  subscription.removed: {severity: 2, runbook: alarm-subscription-removed}
+  subscription.missed: {severity: 3, runbook: alarm-subscription-missed}
+  subscription.renew_failed: {severity: 1, runbook: alarm-subscription-renew-failed}
+  subscription.outside_allowlist: {severity: 2, runbook: alarm-subscription-outside-allowlist}
+  subscription.conflict: {severity: 2, runbook: alarm-subscription-conflict}
+  subscription.retire_failed: {severity: 3, runbook: alarm-subscription-retire-failed}
+  # the clock (O21)
+  clock.skew: {severity: 2, runbook: alarm-clock-skew}
+  # raised by Azure Monitor
+  outage: {severity: 1, runbook: alarm-outage, source: monitor}
+  deadline.silent: {severity: 2, runbook: alarm-sweep-silent, source: monitor}
+  scorecard.silent: {severity: 2, runbook: alarm-sweep-silent, source: monitor}
+  backlog.over_threshold: {severity: 2, runbook: alarm-backlog, source: monitor}
+  queue.dead_letter: {severity: 2, runbook: alarm-queue-dead-letter, source: monitor}
+  sql.storage: {severity: 2, runbook: alarm-sql-storage, source: monitor}
+  sql.connection_failed: {severity: 2, runbook: alarm-sql-connections, source: monitor}
+  sql.login_failed: {severity: 2, runbook: alarm-sql-connections, source: monitor}
+  sql.deadlock: {severity: 3, runbook: alarm-sql-deadlock, source: monitor}
+
+# Metrics (OpenTelemetry names). `emitted_by` names the module that records it; `later` names the increment that will.
+metrics:
+  emh.capture.lag_s: {kind: gauge, unit: s, attributes: [mailbox], emitted_by: emh.app.handlers}
+  emh.capture.delta_age_s: {kind: gauge, unit: s, attributes: [mailbox], emitted_by: emh.app.handlers}
+  emh.capture.dead_letters: {kind: counter, unit: "{item}", attributes: [mailbox], emitted_by: emh.app.handlers}
+  emh.outbox.held: {kind: gauge, unit: "{row}", attributes: [], emitted_by: emh.app.handlers}
+  emh.outbox.held_age_s: {kind: gauge, unit: s, attributes: [], emitted_by: emh.app.handlers}
+  emh.effects.outcomes: {kind: counter, unit: "{row}", attributes: [status], emitted_by: emh.app.handlers}
+  emh.subscription.lifetime_s: {kind: gauge, unit: s, attributes: [mailbox], emitted_by: emh.app.handlers}
+  emh.clock.skew_s: {kind: gauge, unit: s, attributes: [], emitted_by: emh.app.handlers}
+  emh.readmodel.age_s: {kind: gauge, unit: s, attributes: [], emitted_by: emh.app.handlers}
+  emh.webhook.notifications: {kind: counter, unit: "{notification}", attributes: [outcome], emitted_by: emh.app.handlers}
+  emh.review.length: {kind: gauge, unit: "{item}", attributes: [mailbox], emitted_by: emh.app.sweeps}
+  emh.review.age_s: {kind: gauge, unit: s, attributes: [mailbox], emitted_by: emh.app.sweeps}
+  emh.sweep.due: {kind: gauge, unit: "{item}", attributes: [], emitted_by: emh.app.sweeps}
+  emh.scorecard.recorded: {kind: counter, unit: "{report}", attributes: [], emitted_by: emh.app.sweeps}
+  emh.template.drift: {kind: gauge, unit: "{item}", attributes: [mailbox], later: C6}
+  emh.effects.reversals: {kind: counter, unit: "{row}", attributes: [], later: C6}
+  emh.budget.used: {kind: gauge, unit: "{call}", attributes: [mailbox], later: C6}
+  # Session lock losses (Design 5.9) are the Functions host's: Azure Monitor reads them from Service Bus (monitor.bicep).

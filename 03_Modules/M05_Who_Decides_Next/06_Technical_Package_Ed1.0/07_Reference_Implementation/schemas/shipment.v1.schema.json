@@ -1,0 +1,160 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/shipment.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "booking": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "container": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "customer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "customs_state": {
+      "enum": [
+        "NONE",
+        "HOLD",
+        "RELEASED"
+      ],
+      "type": "string"
+    },
+    "deputy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "desk": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "interim": {
+      "type": "boolean"
+    },
+    "legs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cutoff": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "truck",
+              "ocean"
+            ],
+            "type": "string"
+          },
+          "partner": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "to": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cutoff",
+          "from",
+          "id",
+          "mode",
+          "partner",
+          "to"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "milestones": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "actual": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+            "type": "string"
+          },
+          "evidence": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "source": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "actual",
+          "evidence",
+          "name",
+          "published",
+          "source"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "order_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "owner": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "pod_state": {
+      "enum": [
+        "NONE",
+        "RECEIVED",
+        "VERIFIED",
+        "RELEASED"
+      ],
+      "type": "string"
+    },
+    "shipment_id": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "booking",
+    "container",
+    "customer",
+    "customs_state",
+    "deputy",
+    "desk",
+    "interim",
+    "legs",
+    "milestones",
+    "order_id",
+    "owner",
+    "pod_state",
+    "shipment_id"
+  ],
+  "title": "shipment v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

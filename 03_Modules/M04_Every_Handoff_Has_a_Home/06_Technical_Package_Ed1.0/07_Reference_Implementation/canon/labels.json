@@ -1,0 +1,38 @@
+{
+  "status": "MODEL",
+  "rule": "Labels are applied only in brochure text and brochure drawings. Every page or card that shows a label also shows the MODEL mark and the disclaimer. Labels never replace a technical ID in canon, fixtures, schemas, tests or working files.",
+  "mark": "MODEL EXAMPLE",
+  "disclaimer": "It shows no actual booking and no existing customer relationship.",
+  "slots": {
+    "shipper": {
+      "technical_id": "ORG-MODEL-RHEIN",
+      "label": "Rheinwerk Polymers",
+      "placeholder": "[Shipper label]"
+    },
+    "consignee": {
+      "technical_id": "ORG-MODEL-CNE-HOU",
+      "label": "Bayou Compounding",
+      "placeholder": "[Consignee label]"
+    },
+    "pickup_partner": {
+      "technical_id": "TRK-MODEL-ALB",
+      "label": "Truck Partner A",
+      "placeholder": "[Pickup partner label]"
+    },
+    "barge_partner": {
+      "technical_id": "BRG-MODEL-RHEIN",
+      "label": "Barge Partner B",
+      "placeholder": "[Barge partner label]"
+    },
+    "ocean_partner": {
+      "technical_id": "OCN-MODEL-GULF",
+      "label": "Ocean Carrier C",
+      "placeholder": "[Ocean partner label]"
+    },
+    "dray_partner": {
+      "technical_id": "DRY-MODEL-GULF",
+      "label": "Drayage Partner D",
+      "placeholder": "[Drayage partner label]"
+    }
+  }
+}

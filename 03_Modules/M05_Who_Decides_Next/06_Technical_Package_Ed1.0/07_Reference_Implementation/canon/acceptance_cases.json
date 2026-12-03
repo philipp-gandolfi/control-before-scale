@@ -1,0 +1,151 @@
+{
+  "_note": "PROPOSAL. Five acceptance cases decide Day 90. Each names a reviewer, the expected observation and the evidence. MODEL tests prove the rules offline; the result in Kinward Freight's test company stays OPEN until the reviewer records it.",
+  "cases": [
+    {
+      "id": "R01",
+      "title": "Conflicting submissions stay one order",
+      "reviewer": "Order Acceptance Holder with the Account Owner",
+      "expected": "One order candidate holds both receipts. The trade-term conflict blocks acceptance and booking until the customer confirms in writing and any required approval is recorded.",
+      "evidence": "Candidate record, both receipts, conflict flag, written confirmation, acceptance against the issued quote version",
+      "week_zero": [
+        "W0-02",
+        "W0-03"
+      ],
+      "model_steps": [
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "tests": [
+        "test_R01_conflict_opens_on_material_field",
+        "test_R01_open_conflict_blocks_acceptance",
+        "test_R01_confirmation_resolves_and_acceptance_follows",
+        "test_R01_edi_cannot_accept",
+        "test_R01_booking_waits_for_acceptance",
+        "test_R01_replay_outcomes"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "A wrong pickup never becomes a customer fact",
+      "reviewer": "Origin Shipment Owner with the Houston Desk Lead",
+      "expected": "The report stays unverified and out of the customer view. One owned exception opens with assignee, deputy and a due time before the cut-off. The next update states the last verified fact.",
+      "evidence": "Quarantined event with reasons, exception with due time, customer update, corrected CMR matched to leg 1",
+      "week_zero": [
+        "W0-04"
+      ],
+      "model_steps": [
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "tests": [
+        "test_R02_wrong_pickup_is_quarantined",
+        "test_R02_one_exception_with_due_before_cutoff",
+        "test_R02_customer_view_keeps_last_verified_fact",
+        "test_R02_corrected_cmr_verifies_and_closes",
+        "test_R02_replay_outcomes"
+      ]
+    },
+    {
+      "id": "R02b",
+      "title": "A dead feed is an IT incident",
+      "reviewer": "IT integration owner with the Houston Desk Lead",
+      "expected": "A failing feed opens one IT incident that names every affected shipment. A quiet but healthy feed leaves an overdue milestone with Operations. The customer status stays at the last verified fact.",
+      "evidence": "Feed health record, incident with affected shipments, operations case for the healthy-feed delay",
+      "week_zero": [
+        "W0-04",
+        "W0-09"
+      ],
+      "model_steps": [],
+      "tests": [
+        "test_R02b_dead_feed_routes_to_it",
+        "test_R02b_quiet_healthy_feed_stays_with_operations",
+        "test_R02b_one_incident_names_all_shipments"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "An absence leaves nothing unowned",
+      "reviewer": "Branch sponsor with the Desk Lead",
+      "expected": "Every critical item has an owner inside the window: a successful transfer, a time-out to the named interim owner and a deputy who escalates a decision above his limit.",
+      "evidence": "Absence record, interim custody, assignment, timed acceptance with read-back, escalation record",
+      "week_zero": [
+        "W0-05"
+      ],
+      "model_steps": [
+        "T19",
+        "T20",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T30"
+      ],
+      "tests": [
+        "test_R03_absence_moves_files_to_interim_owner",
+        "test_R03_deputy_accepts_inside_window",
+        "test_R03_window_timeout_names_interim_owner",
+        "test_R03_deputy_escalates_above_own_limit",
+        "test_R03_deputy_does_not_inherit_primary_limit",
+        "test_R03_replay_outcomes"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Finance releases each invoice event",
+      "reviewer": "Finance reviewer",
+      "expected": "Finance releases each invoice event only after its own prerequisites. An operations user, an unauthorized actor and an unintended recipient are refused. Billing-ready creates a task, not an invoice.",
+      "evidence": "Billing-ready records, release audit per event, refused attempts",
+      "week_zero": [
+        "W0-07"
+      ],
+      "model_steps": [
+        "T21",
+        "T22",
+        "T41",
+        "T42"
+      ],
+      "tests": [
+        "test_R04_destination_event_waits_for_delivery_and_pod",
+        "test_R04_ready_creates_task_not_invoice",
+        "test_R04_operator_cannot_release",
+        "test_R04_wrong_recipient_refused",
+        "test_R04_release_is_once",
+        "test_R04_replay_outcomes"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "One customer voice",
+      "reviewer": "Account Owner with the Desk Lead",
+      "expected": "Only the current Shipment Owner sends the operational update, and it matches the job, the action and the next update time. A second draft on the same fact goes to review. A retry creates no second customer fact.",
+      "evidence": "Notice log, review queue, send audit",
+      "week_zero": [
+        "W0-04",
+        "W0-09"
+      ],
+      "model_steps": [
+        "T15",
+        "T29",
+        "T34",
+        "T36"
+      ],
+      "tests": [
+        "test_R05_only_owner_may_speak",
+        "test_R05_second_draft_goes_to_review",
+        "test_R05_retry_creates_no_second_fact",
+        "test_R05_unverified_fact_blocked",
+        "test_R05_commercial_content_blocked",
+        "test_R05_replay_outcomes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_note": "MODEL arithmetic, not Kinward Freight data and not a forecast. It shows the size of what Finance would verify.",
+  "items": [
+    {
+      "id": "A1",
+      "effect": "Avoidable demurrage and detention",
+      "inputs": "2 preventable events a month at $750 each",
+      "result_usd_month": 1500,
+      "kind": "Cash, only if the events are real and the control is what stops them"
+    },
+    {
+      "id": "A2",
+      "effect": "Exception hunting",
+      "inputs": "8 exceptions a week at 25 minutes each",
+      "result_minutes_week": 200,
+      "kind": "Capacity, about 3 hours 20 minutes a week; not a headcount saving"
+    },
+    {
+      "id": "A3",
+      "effect": "Earlier destination invoices",
+      "inputs": "2 days sooner on about $200,000 of eligible monthly billing, 30-day month",
+      "result_usd_once": 13333,
+      "kind": "Working-capital timing once, not profit, and only if collections shift"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# The release package (Design 5.8): the Function app package from the lock file, the ARM template built from Bicep,
+# the SBOM and the checksums. It needs no Azure and no secret; deploy.yml takes it from here. C5.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+      - run: uv sync --locked --all-extras --python 3.13
+      - name: The gates again, on the tag
+        run: uv run --locked python -I tools/tests_run.py --python-only
+      - name: The requirements of the app and the SBOM are those of the lock (uv export --locked --extra functions)
+        run: uv run --locked python -I tools/supply_chain.py --check lock requirements sbom
+      - name: The Function app package (function_app.py, host.json, requirements.txt, the emh package)
+        run: |
+          mkdir -p out/app
+          cp app/function_app.py app/host.json app/requirements.txt out/app/
+          cp -r src/emh out/app/emh
+          find out/app -name __pycache__ -prune -exec rm -r {} +
+      - name: The receiving configuration Kinward Freight reviewed, when the tag carries one (EM20-09)
+        # Kinward Freight's own seven files in receiving/ of the tagged commit, never the MODEL examples. They are checked as the
+        # page worker loads them, and the digest the configuration owner signed goes with the release (receiving.check).
+        # Since C6 v1 the measurement charter and the metric catalog come with them, checked with a digest of their own
+        # that the charter's signatories sign (scorecard.check); a folder without them fails the release.
+        # Without the folder the release has no configuration, and the page worker stays off (receivingDir empty).
+        run: |
+          if [ -d receiving ]; then
+            uv run --locked emh receiving check receiving > out/receiving.check
+            uv run --locked emh scorecard check receiving > out/scorecard.check
+            mkdir -p out/app/receiving
+            for f in receiving.yaml config.yaml template.yaml intent-rules.yaml quote-markers.yaml confusables.txt filing-matrix.yaml; do
+              cp "receiving/$f" out/app/receiving/
+            done
+            for f in scorecard.yaml metrics.yaml; do
+              cp "receiving/$f" out/app/receiving/
+            done
+          else
+            echo '{"receiving": "absent"}' > out/receiving.check
+            echo '{"scorecard": "absent"}' > out/scorecard.check
+          fi
+      - name: Zip the app package
+        run: (cd out/app && zip -qrX ../function-app.zip .)
+      - name: Bicep to ARM, for what-if and deploy
+        run: |
+          curl -sSfLo bicep https://github.com/Azure/bicep/releases/download/v0.49.2/bicep-linux-x64
+          echo "0ab9de90c2493f206f8281bae74f9ee2d5ed3605548dab1adf41fef185e1f7c5  bicep" | sha256sum -c -
+          chmod +x bicep
+          ./bicep build infra/main.bicep --outfile out/main.json
+          for p in infra/params/*.bicepparam; do ./bicep build-params "$p" --outfile "out/$(basename "$p" .bicepparam).parameters.json"; done
+          cp SBOM.cdx.json docs/sql/azure-sql.v1.sql out/
+          cp docs/sql/azure-sql.v1.runtime-user.sql docs/sql/azure-sql.v1.role-member.sql out/
+          (cd out && sha256sum function-app.zip main.json ./*.parameters.json SBOM.cdx.json azure-sql.v1*.sql receiving.check scorecard.check > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            out/function-app.zip
+            out/main.json
+            out/*.parameters.json
+            out/SBOM.cdx.json
+            out/azure-sql.v1*.sql
+            out/receiving.check
+            out/scorecard.check
+            out/SHA256SUMS

@@ -1,0 +1,20 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "path": "native",
+    "authenticated_source": "TRK-MODEL-ALB",
+    "transport_message_id": "PU-NATIVE-1",
+    "received_at": "2027-01-13T06:25:00Z"
+  },
+  "payload": {
+    "NativeEventRef": "NTV-MODEL-77101",
+    "SenderCode": "ALBTRK-MODEL",
+    "TransportOrderRef": "BK-MODEL-TRK-1",
+    "LegCode": "TRK",
+    "ContainerNo": "MODU-4400018",
+    "EventCode": "PUC",
+    "EventType": "A",
+    "LocationCode": "KAU-YARD-MODEL",
+    "EventTimeUTC": "2027-01-13T06:10:27Z"
+  }
+}

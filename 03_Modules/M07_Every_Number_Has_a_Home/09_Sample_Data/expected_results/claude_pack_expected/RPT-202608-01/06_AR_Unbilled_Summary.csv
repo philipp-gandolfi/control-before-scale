@@ -1,0 +1,11 @@
+Section,Item,AmountUSD,Items,DisplayAmountUSD
+"AR aging, positive items",Not yet due,799434.83,,"$799,435"
+"AR aging, positive items",1-30 days,263969.58,,"$263,970"
+"AR aging, positive items",31-60 days,50511.19,,"$50,511"
+"AR aging, positive items",61-90 days,6474.84,,"$6,475"
+"AR aging, positive items",Over 90 days,0.0,,$0
+AR credits and unapplied receipts,All,0.0,,$0
+Unbilled revenue by branch,ATL,7323.05,2,"$7,323"
+Unbilled revenue by branch,CHI,1027.04,1,"$1,027"
+Unbilled revenue by branch,HOU,9523.94,2,"$9,524"
+Unbilled revenue by branch,LAX,29970.01,8,"$29,970"

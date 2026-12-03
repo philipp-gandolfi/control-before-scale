@@ -1,0 +1,1225 @@
+{
+ "results": {
+  "tests/test_cli.py::test_compat_same_schema_needs_no_bump": [
+   "passed",
+   ""
+  ],
+  "tests/test_cli.py::test_measure_writes_the_golden_rates": [
+   "passed",
+   ""
+  ],
+  "tests/test_cli.py::test_props_runs_clean": [
+   "passed",
+   ""
+  ],
+  "tests/test_cli.py::test_validate_golden_events": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_forward_break_is_major_under_decision_p09": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_fully_compatible_optional_property_is_minor": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_loosening_max_length_is_a_major_bump_for_strict_subscribers": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_narrowing_a_type_is_major": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_patch_marker_can_stay_on_a_patch_bump": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_pattern_added_and_removed": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_against_itself_requires_nothing": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[actor-const-_actor_const-major-breaking-breaking-const_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[add-optional-_add_optional-major-compatible-breaking-property_added-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[add-required-_add_required-major-breaking-breaking-property_added-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[additional-properties-_allow_extra_fields-major-compatible-breaking-additional_properties_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[conditional-add-_conditional_add-major-breaking-breaking-conditional_added-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[conditional-remove-_conditional_remove-major-breaking-breaking-conditional_removed-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[dependent-add-_dependent_add-major-breaking-compatible-dependent_required_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[dependent-remove-_dependent_remove-major-compatible-breaking-dependent_required_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[description-_description-patch-compatible-compatible-annotation-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[dialect-_dialect-major-breaking-breaking-dialect_changed-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[enum-add-_enum_add-major-compatible-breaking-enum_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[enum-remove-_enum_remove-major-breaking-compatible-enum_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[format-keyword-_format_keyword-major-breaking-breaking-unclassified-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[human-reason-optional-_drop_human_reason-major-compatible-breaking-required_removed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[id-label-_id_label-patch-compatible-compatible-annotation-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[max-length-_max_length_tighten-major-breaking-compatible-bound_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[min-length-_min_length-major-breaking-compatible-bound_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[pattern-replace-_pattern_replace-major-breaking-breaking-pattern_changed-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[remove-optional-_remove_optional-major-breaking-compatible-property_removed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[remove-required-property-_remove_required_property-major-breaking-breaking-property_removed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[require-existing-_require_source_lane-major-breaking-compatible-required_added-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[title-_title-patch-compatible-compatible-annotation-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[unrequire-_unrequire_event_id-major-compatible-breaking-required_removed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[version-const-_version_const-patch-compatible-compatible-version_marker-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_real_schema_edits[widen-type-_widen_type-major-compatible-breaking-type_changed-False]": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_reordering_the_real_schema_is_not_a_change": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_version_gate_accepts_a_larger_bump_and_refuses_a_downgrade": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_version_gate_covers_a_major_break_only_with_a_major_bump": [
+   "passed",
+   ""
+  ],
+  "tests/test_compat.py::test_version_gate_rejects_a_version_that_is_not_three_numbers": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[01-agent-completion.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[01-human-completion-without-reason.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[02-agent-and-system-merged.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[02-human-completion-with-reason.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[03-amount-in-payload.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[03-override.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[04-blocking-exception.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[04-person-name-as-actor.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[05-local-time.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[05-not-applicable-by-rule.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[06-correction.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[06-human-scope-decision.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[07-evidence.json-accept]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[07-override-without-target.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_all_annex_d_contract_examples[08-free-text-note.json-reject]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_refuses_invalid_or_aliased_yaml[[]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_refuses_invalid_or_aliased_yaml[[]]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_refuses_invalid_or_aliased_yaml[]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_refuses_invalid_or_aliased_yaml[a: &MODEL {b: 1}\\nc: *MODEL\\n]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_reports_every_open_token_at_its_physical_line": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_charter_separates_version_domains_and_detects_conflicts": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_complete_golden_event_file_is_valid": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_event_redelivery_is_a_warning_but_id_conflict_is_an_error": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[actor_id-MODEL@example.invalid-email]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[actor_id-Modela Modelb-probable_person_name]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[actor_id-role:modela.modelb-probable_person_name]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[correlation_id-+41 79 000 00 00-phone]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[correlation_id-Modela-Modelb-probable_person_name]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[correlation_id-USD 123.45-currency]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[job_key-1234.50-amount]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[job_key-CH93 0000 0000 0000 0000 0-iban]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[job_key-Modela.Modelb-probable_person_name]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_guard_payload_detects_sensitive_content[sell_amount-123.45-commercial_value]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_impossible_calendar_time_is_rejected_without_echoing_content": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_invalid_and_external_schemas_fail_offline": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_invalid_family_file_never_looks_valid": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_invalid_local_schema_reference_is_a_finding": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_payload_guard_traverses_nested_text_and_accepts_the_model_boundary": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_reason_renaming_and_remapping_require_a_new_version": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_reason_templates_and_golden_mapping_conform": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_reason_unknown_family_invalid_rows_and_empty_ledger": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[[]]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[null]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[{\"event_id\":\"MODEL\",\"event_id\":\"MODEL\"}]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[{\"x\":1e9999}]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[{\"x\":Infinity}]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[{\"x\":NaN}]": [
+   "passed",
+   ""
+  ],
+  "tests/test_contract.py::test_strict_json_and_physical_line_numbers[{]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_changed_step_reports_the_correct_line_and_golden_description": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_golden_steps_and_scopes_against_themselves_pass": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_header_unreadable_empty_and_invalid_oracle_inputs": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_inspected_subset_is_explicit_and_never_hides_global_file_defects": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[classification-automatic]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[company_code-]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[human_events--1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[in_target_week-True]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[iso_week-2026-W99]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[product_class-MODEL-invalid]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[step_code-MODEL-invalid]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_invalid_native_cells_fail_with_the_correct_line[touchless_actor-human]": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_model_dataclass_adapters_preserve_boolean_none_and_decimal_types": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_reports_escape_table_cells_and_spreadsheet_formulas": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_row_order_is_irrelevant_but_absent_extra_and_duplicate_rows_fail": [
+   "passed",
+   ""
+  ],
+  "tests/test_diff.py::test_scope_percentages_are_exact_decimals_without_float_tolerance": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_absent_predictions_require_review_and_zero_denominators_are_none": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_all_calibration_functions_reject_bad_pairs[crc_threshold]": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_all_calibration_functions_reject_bad_pairs[ltt_threshold]": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_all_calibration_functions_reject_bad_pairs[risk_coverage_curve]": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_crc_uses_finite_sample_correction_and_strict_tie_boundary": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_documented_csv_formats_preserve_values_and_reject_malformed_files": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_duplicate_absence_and_bad_input_are_visible": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_duplicate_precision_recall_and_cross_lane_safety_are_independent": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_field_and_overall_metrics_include_both_false_confirmation_denominators": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_input_universe_duplicates_states_scores_and_identity_are_validated": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_ltt_fixed_sequence_stops_at_first_failure_and_can_return_none": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_party_absence_empty_and_invalid_truth_fail": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_party_resolution_requires_zero_invention_and_blocks_failed_matches": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_pure_python_binomial_tail_matches_exact_small_n_sums": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_risk_coverage_curve_handles_ties_endpoints_and_zero_confirmation": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_statistical_guarantees_on_many_random_calibration_test_splits": [
+   "passed",
+   ""
+  ],
+  "tests/test_intake_eval.py::test_synthetic_generator_is_reproducible_and_never_overwrites": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[100]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[101]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[102]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[103]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[104]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[105]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[106]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[107]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[108]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[109]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[10]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[110]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[111]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[112]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[113]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[114]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[115]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[116]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[117]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[118]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[119]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[11]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[120]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[121]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[122]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[123]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[124]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[125]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[126]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[127]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[128]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[129]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[12]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[130]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[131]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[132]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[133]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[134]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[135]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[136]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[137]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[138]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[139]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[13]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[140]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[141]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[142]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[143]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[144]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[145]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[146]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[147]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[148]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[149]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[14]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[150]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[15]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[16]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[17]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[18]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[19]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[1]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[20]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[21]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[22]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[23]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[24]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[25]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[26]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[27]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[28]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[29]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[2]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[30]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[31]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[32]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[33]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[34]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[35]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[36]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[37]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[38]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[39]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[3]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[40]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[41]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[42]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[43]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[44]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[45]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[46]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[47]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[48]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[49]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[4]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[50]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[51]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[52]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[53]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[54]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[55]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[56]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[57]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[58]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[59]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[5]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[60]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[61]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[62]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[63]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[64]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[65]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[66]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[67]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[68]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[69]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[6]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[70]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[71]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[72]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[73]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[74]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[75]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[76]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[77]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[78]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[79]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[7]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[80]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[81]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[82]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[83]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[84]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[85]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[86]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[87]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[88]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[89]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[8]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[90]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[91]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[92]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[93]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[94]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[95]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[96]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[97]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[98]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[99]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_every_invariant_holds[9]": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_histories_are_reproducible": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_hypothesis_seeds_when_installed": [
+   "passed",
+   ""
+  ],
+  "tests/test_invariants.py::test_synthetic_histories_are_valid_under_the_schema": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_bare_completion_does_not_release_a_blocking_hold": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_identical_redelivery_is_dropped_and_conflict_refused": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_late_scope_decision_cannot_remove_human_work": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_parallel_run_against_golden_passes": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_register_check_reports_relabels_and_strangers": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_round_trip_of_every_golden_event": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_scopes_match_golden_byte_for_byte": [
+   "passed",
+   ""
+  ],
+  "tests/test_measure.py::test_steps_match_golden_except_case_ref": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[absent_counted_as_manual]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[bare_completion_releases_hold]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[corrections_raise_the_rate]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[ignores_human_evidence]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[last_write_wins]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[late_scope_removes_human_work]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_each_mutant_is_caught_by_its_invariant[project_folded_into_standard]": [
+   "passed",
+   ""
+  ],
+  "tests/test_mutants.py::test_the_reference_oracle_survives_the_same_runs": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_a_late_event_is_outside_the_lag_and_a_conflict_does_not_match": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_a_lost_completion_lowers_the_measure_by_one_and_a_copy_does_not": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_an_earlier_event_is_out_of_order_and_a_naive_clock_is_refused": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_an_event_that_breaks_the_schema_is_invalid_and_does_not_move_the_watermark": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_completeness_rounds_half_up_and_reports_an_empty_scope_as_not_received": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_file_bridge_reads_each_line_once_and_resumes_at_the_watermark": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_golden_events_are_accepted_once": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_ingest_request_and_optional_http_receiver": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_latency_percentiles_use_the_linear_rank": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_redelivery_changes_nothing": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_reordering_does_not_change_the_accepted_set_or_the_watermark": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_replay_is_deterministic_and_does_not_wait": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_resume_from_a_watermark_counts_an_older_event_as_out_of_order": [
+   "passed",
+   ""
+  ],
+  "tests/test_stream.py::test_same_id_with_different_content_is_an_integrity_error_and_the_first_body_stands": [
+   "passed",
+   ""
+  ]
+ },
+ "suite": "M09"
+}

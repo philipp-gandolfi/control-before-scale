@@ -1,0 +1,50 @@
+{
+  "environment": "synthetic",
+  "model_day": "2026-11-29",
+  "catalog_revision": "MODEL-CATALOG-3",
+  "examples": [
+    {
+      "scenario": "BA0-FIRM",
+      "external_reference": "EQ-980DD6DE99074576A6A7E3CE14905362",
+      "price_kind": "firm",
+      "archive_states": [
+        "CALCULATED_LOCAL",
+        "ARCHIVE_PARTIAL",
+        "ARCHIVE_UNKNOWN",
+        "ARCHIVE_UNKNOWN",
+        "ARCHIVED_UNPUBLISHED"
+      ],
+      "first_customer_status": "PUBLISHED",
+      "archive_objects": 1,
+      "archive_writes": 3,
+      "sha256": {
+        "customer_pdf": "1b1b5644dc049430b59d0f3f62de72a9a53bf5594c770cbea2a7d9ef27843ae9",
+        "pricing_snapshot": "d67897e5f502586940c08b5ab4ff7aefc2a114fc5d7a87245edef87dc237d8be"
+      },
+      "elapsed_ms_at_customer_view": 11000.0,
+      "met_10_second_target": false,
+      "technical_outage": true
+    },
+    {
+      "scenario": "BA0-BUDGET",
+      "external_reference": "EQ-C06FE22FDCA54F118CE041793C1D485A",
+      "price_kind": "budget",
+      "archive_states": [
+        "CALCULATED_LOCAL",
+        "ARCHIVE_PARTIAL",
+        "ARCHIVE_PARTIAL",
+        "ARCHIVED_UNPUBLISHED"
+      ],
+      "first_customer_status": "PUBLISHED",
+      "archive_objects": 1,
+      "archive_writes": 3,
+      "sha256": {
+        "customer_pdf": "1f5ce9218646f2502f105fded1e416b9a69285bfe5431271edbd1279f8b59215",
+        "pricing_snapshot": "44f9b013061070cac9b435bd086fd127c863f8d72af866fcbaad39dda45a7b09"
+      },
+      "elapsed_ms_at_customer_view": 2000.0,
+      "met_10_second_target": true,
+      "technical_outage": false
+    }
+  ]
+}

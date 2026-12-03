@@ -1,0 +1,89 @@
+{
+  "_note": "OPEN facts and their owners. Nothing here is a claim about current Kinward Freight practice.",
+  "items": [
+    {
+      "id": "O-01",
+      "point": "Today's desk practice in Houston: roles, deputies, queue and absence cover",
+      "owner": "Branch sponsor",
+      "by": "Kickoff",
+      "blocks": "Baseline"
+    },
+    {
+      "id": "O-02",
+      "point": "Houston's willingness, capacity and systems to host the pilot",
+      "owner": "Branch sponsor",
+      "by": "Decision meeting",
+      "blocks": "Start"
+    },
+    {
+      "id": "O-03",
+      "point": "CargoWise edition, rights, templates, event mappings and portal publication at Kinward Freight",
+      "owner": "CargoWise administrator",
+      "by": "Week zero",
+      "blocks": "Configuration"
+    },
+    {
+      "id": "O-04",
+      "point": "Legal entities and CargoWise Enterprises at both ends of the lane",
+      "owner": "CargoWise administrator with IT",
+      "by": "Week zero",
+      "blocks": "Lane scope"
+    },
+    {
+      "id": "O-05",
+      "point": "Finance definitions: cohort, source, denominator, base period, billing-ready",
+      "owner": "Finance reviewer",
+      "by": "Before kickoff",
+      "blocks": "Any savings claim"
+    },
+    {
+      "id": "O-06",
+      "point": "Numeric authority limits and deputies for the local annex",
+      "owner": "Branch sponsor with Finance and Pricing",
+      "by": "Kickoff",
+      "blocks": "Deputy authority"
+    },
+    {
+      "id": "O-07",
+      "point": "HOU-01 holiday calendar (open point O12 in the message blueprint)",
+      "owner": "Branch sponsor",
+      "by": "Kickoff",
+      "blocks": "Clock accuracy on holidays"
+    },
+    {
+      "id": "O-08",
+      "point": "Approval of the shared mailbox, sender identity and membership",
+      "owner": "Microsoft 365 administrator",
+      "by": "Week zero",
+      "blocks": "Customer updates from the desk"
+    },
+    {
+      "id": "O-09",
+      "point": "Approved anonymized replays for validation",
+      "owner": "Branch sponsor with Records",
+      "by": "Week zero",
+      "blocks": "Validation beyond MODEL"
+    },
+    {
+      "id": "O-10",
+      "point": "Local HR consultation for any later substantive job change",
+      "owner": "HR business partner",
+      "by": "Before any change",
+      "blocks": "Retitling, after the pilot"
+    },
+    {
+      "id": "O-11",
+      "point": "Capacity estimate and any backfill request",
+      "owner": "Branch sponsor",
+      "by": "Before the pilot opens",
+      "blocks": "Start"
+    },
+    {
+      "id": "O-12",
+      "point": "Customs broker route and authorization for the pilot entries",
+      "owner": "Trade compliance",
+      "by": "Week zero",
+      "blocks": "Regulated release steps T33 and T35 in a Kinward Freight replay"
+    }
+  ]
+}

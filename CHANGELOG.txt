@@ -1,0 +1,41 @@
+CHANGELOG
+Control Before Scale kit · Gandolfi Insight
+
+
+PUBLIC EDITION ON GITHUB · 3 DECEMBER 2026
+
+Edition 1.0 with one change: the street address and the phone number were removed from the cover
+and the imprint of the board document. The text of the paper is otherwise unchanged. SHA256SUMS.txt
+carries the new checksum of the PDF; 04_Verification is unchanged. README.md was added for GitHub.
+
+
+EDITION 1.0 · DECEMBER 2026
+
+First edition of the kit to the board document Control Before Scale, Gandolfi Insight Working
+Paper 2026/02.
+
+Modules. Nine modules from archived engagement work, each with its code part in its original
+layout: M01 Every Message Has a Home (V2, version 0.7.0.dev2), M02 Every Quote Has a Home (edition
+1.0), M03 Every Order Has a Home (edition 1.2), M04 Every Handoff Has a Home (edition 1.0), M05 Who
+Decides Next? (edition 1.0), M06 Proof of Delivery, M07 Every Number Has a Home (beta), M08 Control
+Tower (build kit 4.0.2) and M09 Conformance Kit (version 0.2.0). M02 includes the acceptance file
+for the cases B-A0 and the pilot working files of its edition.
+
+Case. Names, places and references were changed to the fictional case of the board document by a
+closed list of 68 replacements, applied the same way to text, data, file names and test ids. Nine
+of them rename a name in the code, a column or a value the same way everywhere. Package metadata
+now names the license of the kit.
+
+Rebuilt files. 28 files that record or derive from changed text were rebuilt with the commands of
+their modules: the M02 web bundle, demo, recording and test data, the M01 corpus seal, the checksum
+files of M01, M03, M04, M05, M06 and M09, and five files that quote the checksums of changed files.
+04_Verification lists each file with its command.
+
+Added. 01_Board with the board document and its fact register, MODULE.txt on top of each module,
+02_Architecture, tools/run_all.py, tools/core_proof.py, the exact package versions in tools/env,
+04_Verification with the test record, the host cases and the expected brief of M06, 00_README.txt,
+MODULES.txt, LICENSE.txt, NOTICE.txt, this file and SHA256SUMS.txt.
+
+Verified on 2 December 2026 with Python 3.13.18: 2,951 test ids in 14 automated suites, the same
+ids as before the change, once the earlier ids are mapped through the list, and the same results;
+core proof PASS for all nine modules.

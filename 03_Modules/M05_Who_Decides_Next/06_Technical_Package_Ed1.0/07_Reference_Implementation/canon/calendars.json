@@ -1,0 +1,53 @@
+{
+  "_note": "MODEL desk calendars for the pilot window. Records keep absolute UTC timestamps; local time is for display and for the clock. The reference uses fixed offsets valid inside the window and refuses times outside it. Production reads the IANA time zone database. Holidays: until Kinward Freight names the HOU-01 holidays, every weekday counts as a business day, as in the message blueprint (open point O12).",
+  "window": {
+    "from": "2026-11-02",
+    "through": "2027-03-13"
+  },
+  "branches": {
+    "HOU-01": {
+      "name": "Houston ocean import desk",
+      "time_zone": "America/Chicago",
+      "utc_offset_minutes": -360,
+      "zone_label": "CST",
+      "opens": "08:00",
+      "closes": "17:00",
+      "business_days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "holidays": []
+    },
+    "ORG-01": {
+      "name": "Origin ocean export desk (Europe)",
+      "time_zone": "Europe/Amsterdam",
+      "utc_offset_minutes": 60,
+      "zone_label": "CET",
+      "opens": "08:00",
+      "closes": "17:00",
+      "business_days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "holidays": []
+    }
+  },
+  "handover_rule": {
+    "window_business_minutes": 120,
+    "starts_at": "later of the send time and the next opening of the receiving desk",
+    "label": "PROPOSAL",
+    "note": "Illustrative rule to test: the window ends two business hours after the receiving desk opens. The lane annex sets the real value."
+  },
+  "holiday_example": {
+    "_note": "Used only in a calendar test. If HOU-01 names Monday, Jan. 18, 2027, as a holiday, the window moves to Tuesday. Martin Luther King Jr. Day is the third Monday in January (5 U.S.C. 6103).",
+    "branch": "HOU-01",
+    "date": "2027-01-18"
+  },
+  "handover_rule_text": "two business hours after the later of the send time and the receiving desk's opening, on the receiving desk's calendar"
+}

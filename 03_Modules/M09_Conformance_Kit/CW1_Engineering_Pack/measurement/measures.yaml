@@ -1,0 +1,106 @@
+# Measure catalog: one definition, one denominator, one place of calculation (R3).
+# Source: "From Case Study to Co-Author", Annex A (one measure per card), Exhibit 14 and chapter 06.
+# No measure carries a target or a baseline. Baselines are OPEN until measured.
+status: PROPOSAL
+definition_version: "1"
+calculated_in: CargoWise
+common_scope: [company_code, reporting_scope, iso_week]
+rounding: half up, one decimal
+
+measures:
+  - id: M-R1-01
+    name: Intake touchless rate
+    requirement: R1
+    numerator: applicable order_intake steps completed by an agent or a system with no later human change to a confirmed field
+    denominator: all applicable order_intake steps
+    unit: percent
+    rule: a step without actor or field history counts as manual
+  - id: M-R2-01
+    name: Rate steps from an approved live row
+    requirement: R2
+    numerator: applicable rate steps completed from an approved row valid on the job date, with no manual override
+    denominator: all applicable rate steps
+    unit: percent
+  - id: M-R2-02
+    name: Rate overrides
+    requirement: R2
+    definition: count of rate steps with a human completion or override
+    unit: count
+  - id: M-R3-01
+    name: Measures with more than one live formula
+    requirement: R3
+    definition: count of measures in this catalog that are calculated in more than one place
+    unit: count
+    rule: the goal is one formula for each measure
+  - id: M-R4-01
+    name: Split by rule or approved override
+    requirement: R4
+    numerator: multi-unit jobs whose posted split equals the rule result or an approved override with a complete record
+    denominator: all multi-unit jobs with a posted split
+    unit: percent
+  - id: M-R5-01
+    name: Reconciliation misses
+    requirement: R5
+    definition: sampled jobs whose extract differs from the job on screen without an explanation, per 100 sampled jobs
+    unit: per 100 jobs
+  - id: M-R5-02
+    name: Unversioned schema changes
+    requirement: R5
+    definition: schema changes that reached a consumer without a schema version change
+    unit: count
+  - id: M-R6-01
+    name: Touchless rate
+    requirement: R6
+    numerator: applicable steps whose work events are all by an agent or a system and include a completion
+    denominator: all applicable steps in scope
+    unit: percent
+    reference: measurement/touchless-measure.md
+    rule: a correction never raises the count (decided P-03)
+  - id: M-R6-02
+    name: Evidence coverage
+    requirement: R6
+    numerator: applicable steps classified touchless or manual
+    denominator: all applicable steps in scope
+    unit: percent
+  - id: M-R6-03
+    name: Manual touches with a reason code
+    requirement: R6
+    numerator: human completions and overrides carrying a reason code
+    denominator: all human completions and overrides
+    unit: percent
+  - id: M-R7-01
+    name: Event completeness within the agreed lag
+    requirement: R7
+    numerator: step completions in scope that produced exactly one matching event within the agreed lag
+    denominator: all step completions in scope
+    unit: percent
+    open_parameter: lag, set with the product team
+  - id: M-R8-01
+    name: Compliance gate integrity
+    requirement: R8
+    numerator: jobs that reached a controlled milestone with the gate passed or formally overridden
+    denominator: all jobs that reached a controlled milestone
+    unit: percent
+  - id: M-R8-02
+    name: Project touchless rate
+    requirement: R8
+    definition: M-R6-01 on reporting scope project, reported alone
+    unit: percent
+
+service_checks:   # travel with every published touchless rate
+  - id: M-SC-01
+    name: Errors
+    definition: OPEN, frozen in the measurement charter
+    unit: count
+  - id: M-SC-02
+    name: Open exceptions
+    definition: step.exception events without a later completion of the same step at the weekly cutoff
+    unit: count
+  - id: M-SC-03
+    name: Invoice lag
+    definition: OPEN, frozen in the measurement charter
+    unit: days
+  - id: M-SC-04
+    name: Evidence coverage
+    definition: same as M-R6-02
+    unit: percent

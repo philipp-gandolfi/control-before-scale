@@ -1,0 +1,10 @@
+Title,BranchCode,RoleCode,Person,PersonEmail,IsPrimary,ActiveFrom,Note
+ALL · CEO,ALL,CEO,,,Yes,,Company role
+ALL · Control Tower Lead,ALL,CTL,,,Yes,,Company role. The flow owner
+HOU-01 · Branch Manager,HOU-01,BM,,,Yes,,
+HOU-01 · Rates & Master Data,HOU-01,RATES,,,Yes,,"Name a deputy too, with Primary = No"
+HOU-01 · Champions,HOU-01,CHAMP,,,Yes,,One or two per team; one is Primary
+ALL · CargoWise Specialist,ALL,CW,,,Yes,,Assumption: company role. Use HOU-01 if the specialist sits in the branch
+ALL · IT & Integration,ALL,IT,,,Yes,,Assumption: company role
+HOU-01 · Operators,HOU-01,OPS,,,Yes,,Every operator gets a row; one is Primary
+HOU-01 · Finance & Billing,HOU-01,FIN,,,Yes,,

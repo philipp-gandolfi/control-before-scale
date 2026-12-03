@@ -1,0 +1,9 @@
+{
+ "results": {
+  "M07::pandas_vs_sqlite_all_12_kpis_3_months": [
+   "passed",
+   "ALL MATCH"
+  ]
+ },
+ "suite": "M07"
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:model:kinward:every-handoff-has-a-home:handoff.observation.v1",
+  "title": "handoff.observation.v1",
+  "description": "One partner message on one path, with its path-specific identifiers.",
+  "type": "object",
+  "required": [
+    "message",
+    "message_id",
+    "recorded_at",
+    "body"
+  ],
+  "properties": {
+    "message": {
+      "const": "handoff.observation.v1"
+    },
+    "message_id": {
+      "$ref": "#/$defs/id"
+    },
+    "recorded_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
+    "order": {
+      "$ref": "#/$defs/order_key"
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "observation_id",
+        "path",
+        "source",
+        "transport_message_id",
+        "path_ref",
+        "received_at",
+        "payload_hash",
+        "disposition",
+        "reason",
+        "evidence_id"
+      ],
+      "properties": {
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "source": {
+          "type": "string"
+        },
+        "transport_message_id": {
+          "$ref": "#/$defs/id"
+        },
+        "path_ref": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "received_at": {
+          "$ref": "#/$defs/utc_timestamp"
+        },
+        "payload_hash": {
+          "$ref": "#/$defs/hash"
+        },
+        "disposition": {
+          "enum": [
+            "accepted",
+            "coalesced",
+            "rejected",
+            "held",
+            "planned"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/nullable_text"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/nullable_text"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9<][A-Za-z0-9<>@._:+-]{0,127}$"
+    },
+    "nullable_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "order_key": {
+      "type": "object",
+      "required": [
+        "org_id",
+        "namespace",
+        "customer_order_id"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string",
+          "pattern": "^ORG-[A-Z0-9-]{1,60}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "customer_order_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9._/-]{0,63}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "path": {
+      "enum": [
+        "native",
+        "api_edi",
+        "portal"
+      ]
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

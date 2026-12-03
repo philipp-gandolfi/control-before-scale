@@ -1,0 +1,200 @@
+{
+  "model": true,
+  "target_pct": "80",
+  "last_12_months": {
+    "from": "2025-11-30",
+    "through": "2026-11-29",
+    "total_requests": 12,
+    "capture_gap": "unknown",
+    "ranking": [
+      {
+        "product": "HAM-HOU-FCL-PORT",
+        "requests": 6,
+        "capture_gap": "unknown",
+        "demand_pct": "50.00",
+        "cumulative_pct": "50.00",
+        "care_priority": true,
+        "firm": 4,
+        "budget": 0,
+        "unavailable": 0,
+        "unassessed": 2,
+        "lost": 2,
+        "unanswered": 1,
+        "booked": 2,
+        "technical_outages": 1,
+        "requests_with_rate_gaps": 0
+      },
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "requests": 3,
+        "capture_gap": "unknown",
+        "demand_pct": "25.00",
+        "cumulative_pct": "75.00",
+        "care_priority": true,
+        "firm": 0,
+        "budget": 0,
+        "unavailable": 3,
+        "unassessed": 0,
+        "lost": 1,
+        "unanswered": 0,
+        "booked": 0,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 3
+      },
+      {
+        "product": "RUHR-HOU-PROJECT",
+        "requests": 2,
+        "capture_gap": "unknown",
+        "demand_pct": "16.67",
+        "cumulative_pct": "91.67",
+        "care_priority": true,
+        "firm": 0,
+        "budget": 2,
+        "unavailable": 0,
+        "unassessed": 0,
+        "lost": 0,
+        "unanswered": 0,
+        "booked": 0,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 0
+      },
+      {
+        "product": "RTM-HOU-FCL-PORT",
+        "requests": 1,
+        "capture_gap": "unknown",
+        "demand_pct": "8.33",
+        "cumulative_pct": "100.00",
+        "care_priority": false,
+        "firm": 1,
+        "budget": 0,
+        "unavailable": 0,
+        "unassessed": 0,
+        "lost": 0,
+        "unanswered": 0,
+        "booked": 1,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 0
+      }
+    ],
+    "rate_gap_priorities": [
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "charge": "DELIVERY",
+        "blocked_requests": 3,
+        "only_recorded_rate_gap": 2
+      },
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "charge": "DESTINATION",
+        "blocked_requests": 1,
+        "only_recorded_rate_gap": 0
+      }
+    ],
+    "offered_variants": [
+      {
+        "original_product": "HAM-HOU-FCL-DOOR",
+        "variant_product": "HAM-HOU-FCL-PORT",
+        "firm": 1,
+        "budget": 0
+      }
+    ]
+  },
+  "last_90_days": {
+    "from": "2026-09-01",
+    "through": "2026-11-29",
+    "total_requests": 9,
+    "capture_gap": "unknown",
+    "ranking": [
+      {
+        "product": "HAM-HOU-FCL-PORT",
+        "requests": 4,
+        "capture_gap": "unknown",
+        "demand_pct": "44.44",
+        "cumulative_pct": "44.44",
+        "care_priority": true,
+        "firm": 3,
+        "budget": 0,
+        "unavailable": 0,
+        "unassessed": 1,
+        "lost": 1,
+        "unanswered": 1,
+        "booked": 1,
+        "technical_outages": 1,
+        "requests_with_rate_gaps": 0
+      },
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "requests": 3,
+        "capture_gap": "unknown",
+        "demand_pct": "33.33",
+        "cumulative_pct": "77.78",
+        "care_priority": true,
+        "firm": 0,
+        "budget": 0,
+        "unavailable": 3,
+        "unassessed": 0,
+        "lost": 1,
+        "unanswered": 0,
+        "booked": 0,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 3
+      },
+      {
+        "product": "RTM-HOU-FCL-PORT",
+        "requests": 1,
+        "capture_gap": "unknown",
+        "demand_pct": "11.11",
+        "cumulative_pct": "88.89",
+        "care_priority": true,
+        "firm": 1,
+        "budget": 0,
+        "unavailable": 0,
+        "unassessed": 0,
+        "lost": 0,
+        "unanswered": 0,
+        "booked": 1,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 0
+      },
+      {
+        "product": "RUHR-HOU-PROJECT",
+        "requests": 1,
+        "capture_gap": "unknown",
+        "demand_pct": "11.11",
+        "cumulative_pct": "100.00",
+        "care_priority": true,
+        "firm": 0,
+        "budget": 1,
+        "unavailable": 0,
+        "unassessed": 0,
+        "lost": 0,
+        "unanswered": 0,
+        "booked": 0,
+        "technical_outages": 0,
+        "requests_with_rate_gaps": 0
+      }
+    ],
+    "rate_gap_priorities": [
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "charge": "DELIVERY",
+        "blocked_requests": 3,
+        "only_recorded_rate_gap": 2
+      },
+      {
+        "product": "HAM-HOU-FCL-DOOR",
+        "charge": "DESTINATION",
+        "blocked_requests": 1,
+        "only_recorded_rate_gap": 0
+      }
+    ],
+    "offered_variants": [
+      {
+        "original_product": "HAM-HOU-FCL-DOOR",
+        "variant_product": "HAM-HOU-FCL-PORT",
+        "firm": 1,
+        "budget": 0
+      }
+    ]
+  }
+}

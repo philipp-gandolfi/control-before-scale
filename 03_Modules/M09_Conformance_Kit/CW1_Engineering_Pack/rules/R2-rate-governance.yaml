@@ -1,0 +1,46 @@
+# R2 Rates as governed live data. House rule: a rate that is not in CargoWise cannot be sold.
+# Source: "From Case Study to Co-Author", chapters 02, 03 and Annex A; Kinward Freight rate procedures (Jan. 2026).
+# Logic only. No rate, margin or benchmark figure from the procedures is used.
+status: PROPOSAL
+requirement: R2
+tests: tests/features/R2-governed-rates.feature
+
+rate_row:
+  required_attributes:
+    - owning_business_unit      # the only unit that may change the row
+    - lane and service keys
+    - validity_from
+    - validity_to
+    - approval_state
+    - approved_by_role
+    - source                    # carrier feed, carrier file review set, contract, manual entry
+  states:
+    proposed: created by a file ingest or a feed; not sellable
+    in_review: under review by the owning unit; not sellable
+    approved: sellable inside its validity window
+    rejected: never sellable
+    superseded: replaced for part or all of its window by an accepted replacement
+  sellable_if: approval_state == approved AND validity_from <= job_date <= validity_to
+
+decision_table_apply_rate:
+  - when: an approved row is valid on the job date
+    then: apply it; the rate step can be touchless; record the row id and its window on the job
+  - when: rows exist but none is approved and valid on the job date
+    then: step.exception with reason family data_unavailable; nothing is applied
+  - when: no row exists for the lane and service
+    then: step.exception with reason family data_unavailable
+  - when: a person types or changes the rate
+    then: human event with a reason code; counted as an override in M-R2-02; the step is manual
+
+ingest:
+  - A carrier file or feed produces a review set of proposed changes. Live rows do not change.
+  - A named role of the owning unit accepts or rejects the set, in whole or by row.
+  - A replacement states the window it replaces. Without that statement it is rejected.
+  - An accepted replacement changes only the stated window and records the change on both rows.
+  - A stopped feed never extends a window. A row past validity_to is not sellable.
+
+ownership:
+  - Every office rates from the one global database.
+  - Other units may rate with a row; only the owning unit may change it.
+
+measures: [M-R2-01, M-R2-02]

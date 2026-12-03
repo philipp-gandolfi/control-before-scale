@@ -1,0 +1,133 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/handover.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "accepted_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checklist": {
+      "additionalProperties": false,
+      "properties": {
+        "assignee": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "deputy": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "documents": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "job_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "leg_evidence": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "next_update": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "open_actions": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quote_ref": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "assignee",
+        "deputy",
+        "documents",
+        "job_ref",
+        "leg_evidence",
+        "next_update",
+        "open_actions",
+        "quote_ref"
+      ],
+      "type": "object"
+    },
+    "from_desk": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "handover_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "interim_owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sender": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "sent_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "shipment_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "SENT",
+        "ACCEPTED",
+        "EXPIRED"
+      ],
+      "type": "string"
+    },
+    "to_desk": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "to_person": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "window_end": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "accepted_at",
+    "accepted_by",
+    "checklist",
+    "from_desk",
+    "handover_id",
+    "interim_owner",
+    "sender",
+    "sent_at",
+    "shipment_id",
+    "state",
+    "to_desk",
+    "to_person",
+    "window_end"
+  ],
+  "title": "handover v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

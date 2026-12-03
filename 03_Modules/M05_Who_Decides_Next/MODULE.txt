@@ -1,0 +1,31 @@
+M05  WHO DECIDES NEXT?
+Control Before Scale kit · Gandolfi Insight · Edition 1.0 · December 2026
+
+WHAT IT DOES
+At every moment that changes cost, risk or service, from the firm quote to the released invoice, the
+record names who decides, who covers, the limit and the evidence that must exist first. Twelve data
+contracts, 18 design decisions and a reference implementation that proves the rules on one model
+shipment.
+
+FOR
+Developers, the CargoWise administrator, Finance and the pilot owner.
+
+START WITH
+06_Technical_Package_Ed1.0/00_Start_Here.txt.
+
+TESTS
+Suite M05: 398 tests with unittest. Working folder
+06_Technical_Package_Ed1.0/07_Reference_Implementation, environment tools/env/py-core.txt.
+In that folder alone:
+    python -m unittest discover -s tests -t .
+From the root of the kit, with the exact package versions in tools/env:
+    python tools/run_all.py --setup
+    python tools/run_all.py
+It runs every suite of the kit on a temporary copy and compares the test ids with 04_Verification.
+
+LICENSE
+Company license. See LICENSE.txt at the root of the kit.
+
+NOTES
+- Names and data belong to the fictional case of the board document: Kinward Freight, Inc., the
+  logistics subsidiary of Kinward, Inc. All records are invented and marked MODEL.

@@ -1,0 +1,91 @@
+{
+  "rule": "Each gap is first reproduced against the unchanged review sketch in baseline/, then fixed in src/. The gap test passes while the gap exists in the baseline. The fix tests prove the corrected behavior.",
+  "gaps": [
+    {
+      "id": "GAP-01", "source": "assignment rerun",
+      "observed": "An identical transport message ID from a second verified organization is treated as a duplicate of the first organization's order. Only one order exists.",
+      "acceptance": "Namespace transport message identity by the trusted organization and intake context. Preserve each order and its receipt. Deny reads across organizations and hold same-scope IDs reused with conflicting content.",
+      "fix": "Transport identity is (verified organization, channel, transport message ID), enforced by a UNIQUE constraint. Same-scope reuse with new content is held as TRANSPORT_ID_REUSED.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap01_second_org_same_transport_id_is_swallowed",
+      "fix_tests": ["tests.test_identity.IdentityTests.test_same_transport_id_in_second_org_keeps_both_orders", "tests.test_identity.IdentityTests.test_reused_transport_id_with_new_content_is_held", "tests.test_projection.ProjectionTests.test_other_org_contact_reads_nothing"],
+      "cases": ["H0-G02", "H0-G04"]
+    },
+    {
+      "id": "GAP-02", "source": "assignment rerun",
+      "observed": "One pickup sent on two channels with different transport IDs is verified twice and produces two milestone notices.",
+      "acceptance": "Coalesce the same verified physical event, keep each transport observation for audit and publish one customer-visible pickup. Hold conflicting actuals for Operations.",
+      "fix": "The evidence ID is derived from the physical event. Each message is one observation. A second observation of the same event coalesces. The notice token is per milestone. A different actual for a verified milestone is held as CONFLICTING_ACTUAL.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap02_cross_channel_pickup_notifies_twice",
+      "fix_tests": ["tests.test_coalescing.CoalescingTests.test_same_pickup_on_three_paths_publishes_once", "tests.test_coalescing.CoalescingTests.test_each_observation_is_kept_for_audit", "tests.test_coalescing.CoalescingTests.test_conflicting_actual_is_held_for_operations"],
+      "cases": ["H0-G07", "H0-G12"]
+    },
+    {
+      "id": "GAP-03", "source": "assignment rerun",
+      "observed": "An actual pickup at another facility from an unassigned model source is accepted as verified.",
+      "acceptance": "Bind the event to the authenticated and authorized source, assigned leg, equipment and agreed Kaiseraugst facility before publication. Reject or hold mismatches for the assigned owner.",
+      "fix": "Partner events bind through the booking, which assigns one partner to one leg. The source is the channel's authenticated sender. Leg, container and the agreed facility on the order are checked before any publication. Each mismatch is rejected with one work item for its owner.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap03_unassigned_source_at_other_facility_is_verified",
+      "fix_tests": ["tests.test_binding.BindingTests.test_pickup_from_unassigned_trucker_is_rejected", "tests.test_binding.BindingTests.test_pickup_at_another_facility_is_rejected_for_basel_desk", "tests.test_binding.BindingTests.test_payload_source_must_match_authenticated_source", "tests.test_binding.BindingTests.test_pickup_for_another_container_is_rejected"],
+      "cases": ["H0-G08", "H0-G09", "H0-G10"]
+    },
+    {
+      "id": "GAP-04", "source": "assignment rerun",
+      "observed": "After a model invoice release, the shipping payload still carries a null invoice field.",
+      "acceptance": "Omit the invoice field entirely from the shipping projection. Show invoice data to the authorized billing role after Finance releases it.",
+      "fix": "Two projections. The shipping projection has no invoice key and never reads the invoices table. The billing view shows invoices after a Finance release. Only Finance may release.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap04_shipping_view_carries_a_null_invoice_field",
+      "fix_tests": ["tests.test_projection.ProjectionTests.test_shipping_projection_has_no_invoice_field_after_release", "tests.test_projection.ProjectionTests.test_billing_view_shows_invoice_only_after_finance_release", "tests.test_projection.ProjectionTests.test_only_finance_can_release_an_invoice"],
+      "cases": ["H0-G13"]
+    },
+    {
+      "id": "GAP-05", "source": "assignment rerun",
+      "observed": "The sketch holds its keys in memory. A restart forgets every order, receipt and notice.",
+      "acceptance": "Demonstrate durable event and outbox identity, recovery after interruption and a stable retry token. Persist evidence before it can support a receipt or pickup.",
+      "fix": "SQLite store with UNIQUE keys. The fact and its outbox row commit in one transaction. All IDs are derived, so a replay or a resend reuses them. Named failure points prove that nothing half-written survives.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap05_identity_lives_in_memory_only",
+      "fix_tests": ["tests.test_durability.DurabilityTests.test_restart_and_replay_add_nothing", "tests.test_durability.DurabilityTests.test_failure_after_evidence_rolls_back_evidence_and_outbox", "tests.test_durability.DurabilityTests.test_failure_after_outbox_rolls_back_both", "tests.test_durability.DurabilityTests.test_failure_before_receipt_commit_publishes_nothing", "tests.test_durability.DurabilityTests.test_retry_token_is_stable_and_downstream_dedupes"],
+      "cases": ["H0-G14", "H0-G15"]
+    },
+    {
+      "id": "GAP-06", "source": "assignment rerun",
+      "observed": "The original suite compares only two normalizers and only four fields.",
+      "acceptance": "Record three model inputs and their parity result. Compare the agreed business evidence and keep the individual transport IDs in the audit trail. Record each actual Kinward Freight path separately as PASS, FAIL or OPEN after it is tested.",
+      "fix": "Three path normalizers end in one Observation. Eleven parity fields are hashed. Path, transport message ID, path reference, receive time and raw payload are excluded and kept for audit. The parity record lists each Kinward Freight path as OPEN.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap06_no_api_edi_normalizer_and_partial_parity",
+      "fix_tests": ["tests.test_parity.ParityTests.test_three_paths_share_one_parity_hash", "tests.test_parity.ParityTests.test_parity_excludes_transport_identity"],
+      "cases": ["H0-S2", "H0-G07"]
+    },
+    {
+      "id": "GAP-07", "source": "this prework",
+      "observed": "A partner time with an explicit local offset, such as +01:00, raises an error and stops ingestion.",
+      "acceptance": "Normalize any explicit offset to UTC. Refuse only a time without a zone, as one work item.",
+      "fix": "All three paths parse an explicit zone and convert to UTC at minute precision. A time without a zone becomes NORMALIZATION_FAILED with one item.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap07_local_offset_time_raises",
+      "fix_tests": ["tests.test_parity.ParityTests.test_offset_and_compact_times_normalize_to_utc_minute", "tests.test_binding.BindingTests.test_time_without_zone_is_rejected_with_one_item"],
+      "cases": ["H0-S2"]
+    },
+    {
+      "id": "GAP-08", "source": "this prework",
+      "observed": "An unknown leg or an event that does not belong to the leg raises an error instead of becoming a work item.",
+      "acceptance": "Partner input never stops intake. A message that does not bind becomes one work item, not a lost message.",
+      "fix": "The ingestion boundary returns rejected with LEG_MISMATCH, KIND_NOT_IN_LEG or NORMALIZATION_FAILED and one work item.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap08_partner_input_error_raises",
+      "fix_tests": ["tests.test_binding.BindingTests.test_event_on_another_legs_booking_is_rejected", "tests.test_binding.BindingTests.test_kind_not_in_leg_is_rejected"],
+      "cases": ["H0-G10"]
+    },
+    {
+      "id": "GAP-09", "source": "this prework",
+      "observed": "The readback takes a matched flag from the caller. Any caller can publish a receipt without an organization scope, an entitlement or a facts check.",
+      "acceptance": "A receipt means Kinward Freight saved the order and read it back for the correct organization and purchase order.",
+      "fix": "The readback names its reader, the organization scope, the entitlement, the order it read and the facts hash. Any mismatch refuses the receipt and opens one IT item. A later authorized readback recovers and closes it.",
+      "gap_test": "tests.test_review_gaps.ReviewGapTests.test_gap09_readback_has_no_authorization",
+      "fix_tests": ["tests.test_readback.ReadbackTests.test_readback_in_another_org_scope_is_refused", "tests.test_readback.ReadbackTests.test_readback_without_entitlement_is_refused", "tests.test_readback.ReadbackTests.test_readback_with_changed_facts_or_other_po_is_refused", "tests.test_readback.ReadbackTests.test_failed_readback_recovers_and_closes_its_item"],
+      "cases": ["H0-S1", "H0-G06"]
+    }
+  ],
+  "limits_closed": [
+    {"id": "LIM-01", "limit": "Held events were never promoted after the missing predecessor arrived.", "change": "Out-of-order and missing-release holds are promoted by rule and their work items close.", "tests": ["tests.test_guardrails.GuardrailTests.test_held_event_is_promoted_when_predecessors_verify", "tests.test_guardrails.GuardrailTests.test_collection_waits_for_three_releases_then_promotes"]},
+    {"id": "LIM-02", "limit": "Estimated events were rejected and each opened a work item.", "change": "Planned and estimated reports are stored as planned. They never publish and open no item.", "tests": ["tests.test_binding.BindingTests.test_planned_pickup_is_stored_without_a_milestone"]},
+    {"id": "LIM-03", "limit": "The failure threshold and the three dray releases were hard-coded.", "change": "Both live in the canon. The threshold is configurable per deployment.", "tests": ["tests.test_guardrails.GuardrailTests.test_threshold_is_configurable"]}
+  ]
+}

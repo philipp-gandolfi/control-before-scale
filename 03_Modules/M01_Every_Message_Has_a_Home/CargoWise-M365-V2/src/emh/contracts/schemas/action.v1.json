@@ -1,0 +1,827 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinward-model.example.org/schemas/action.v1.json",
+  "title": "action.v1",
+  "description": "One external effect. The SQL primary key is key_hash; the canonical tuple is stored beside it and compared on insert.",
+  "x-revision": 6,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "key",
+    "key_hash",
+    "canonical_tuple_b64",
+    "key_label",
+    "status",
+    "fence",
+    "calls",
+    "rule",
+    "mode",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "action.v1"
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "business_id",
+        "target_instance",
+        "window_id"
+      ],
+      "properties": {
+        "effect": {
+          "enum": [
+            "category.set",
+            "category.remove",
+            "category.ensure",
+            "folder.ensure",
+            "folder.rename",
+            "folder.move",
+            "folder.move.reverse",
+            "draft.create",
+            "list.create",
+            "list.revise",
+            "quote.remind",
+            "scorecard.publish",
+            "scorecard.mail.draft",
+            "scorecard.mail.send",
+            "escalate",
+            "edocs.attach",
+            "teams.post"
+          ]
+        },
+        "business_id": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(?:workitem|job|message|template|scorecard|quote):[!-~]{1,256}$"
+        },
+        "target_instance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "window_id": {
+          "type": "string",
+          "pattern": "^(?:none|[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])@[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}|[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])@[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2})$"
+        }
+      }
+    },
+    "key_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SQL primary key: SHA-256 of the canonical tuple (Azure SQL keys are capped at 900 bytes)"
+    },
+    "canonical_tuple_b64": {
+      "type": "string",
+      "maxLength": 8192,
+      "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+      "description": "UTF-8 fields, each with a 4-byte big-endian length prefix; stored and compared on insert"
+    },
+    "key_label": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv5 in the fixed MODEL namespace over the lowercase hex of the tuple; a label, not the key"
+    },
+    "status": {
+      "enum": [
+        "shadow",
+        "intended",
+        "calling",
+        "published",
+        "outcome_unknown",
+        "reversed"
+      ]
+    },
+    "fence": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "lease generation of the writer; never part of the key"
+    },
+    "calls": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "mutating calls made for this row: one, plus at most one after a decisive absent read"
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "rule_version"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/@-]{0,63}$"
+        },
+        "rule_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9:._/@-]{0,63}$"
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "report",
+        "shadow",
+        "limited",
+        "write"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "target_native_id_hash": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reconcile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_result": {
+          "enum": [
+            "present",
+            "absent",
+            "unreadable",
+            "several"
+          ]
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "report",
+                  "shadow"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          {
+            "properties": {
+              "key": {
+                "properties": {
+                  "effect": {
+                    "not": {
+                      "enum": [
+                        "scorecard.publish",
+                        "scorecard.mail.draft",
+                        "scorecard.mail.send"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "shadow"
+          },
+          "calls": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "teams.post"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "shadow"
+          },
+          "calls": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "key": {
+                "properties": {
+                  "effect": {
+                    "enum": [
+                      "edocs.attach"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "mode": {
+                "not": {
+                  "const": "write"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "shadow"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "published"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_native_id_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "target_native_id_hash"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "shadow"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "calls": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "category.set",
+                  "category.remove"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|wait:[0-9]{1,3}\\|cat:(?:W1|W2|W4|TW|OD|HR)$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "list.create"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "list.revise"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|rev:[1-9][0-9]{0,5}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "quote.remind"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^quote:[A-Z0-9-]{1,32}\\|reminder:(?:[1-9]|[1-9][0-9]|[12][0-9]{2}|3[0-5][0-9]|36[0-4]|end:[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01]))$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "folder.ensure",
+                  "folder.rename"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^template:[a-z0-9][a-z0-9-]{2,63}\\|(?:area:(?!99)[1-9][0-9]|client:[A-Z0-9-]{2,32})(?:\\|purpose:[a-z][a-z0-9-]{1,32})?$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "category.ensure"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^template:[a-z0-9][a-z0-9-]{2,63}\\|category:(?:W1|W2|W4|TW|OD|HR)$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "folder.move"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|filing:[1-9][0-9]{0,2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "folder.move.reverse"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|filing:[1-9][0-9]{0,2}\\|reverse$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "draft.create"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|draft:[1-9][0-9]{0,2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "escalate"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|escalation:[1-9]$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "edocs.attach"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^job:[A-Z0-9]{3,32}\\|doc:[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "teams.post"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^workitem:[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\|post:[1-9][0-9]{0,2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "not": {
+                  "enum": [
+                    "scorecard.publish",
+                    "scorecard.mail.draft",
+                    "scorecard.mail.send"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "window_id": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "key": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "scorecard.publish",
+                  "scorecard.mail.draft",
+                  "scorecard.mail.send"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "key": {
+            "properties": {
+              "business_id": {
+                "pattern": "^scorecard:(?:branch_manager|operations|it)$"
+              },
+              "window_id": {
+                "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])@[A-Za-z_]+(?:/[A-Za-z_+-]+){1,2}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "const": "limited"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          {
+            "properties": {
+              "key": {
+                "properties": {
+                  "effect": {
+                    "enum": [
+                      "category.set",
+                      "category.remove"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage": {
+            "const": "L1"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "const": "limited"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          {
+            "properties": {
+              "key": {
+                "properties": {
+                  "effect": {
+                    "enum": [
+                      "draft.create"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage": {
+            "const": "L2"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "mode": {
+                "const": "limited"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          {
+            "properties": {
+              "key": {
+                "properties": {
+                  "effect": {
+                    "enum": [
+                      "folder.ensure",
+                      "folder.rename",
+                      "folder.move",
+                      "folder.move.reverse"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "stage": {
+            "const": "L3"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+message,visibility,producer,consumer,description
+order.submitted.v1,internal,"intake boundary (EDI, email after authorized extraction, portal)",handoff home,"One customer order message as received, after channel normalization."
+order.technical_receipt.v1,internal,handoff home,"desk, IT",One transport message arrived. Not a customer status.
+order.readback.v1,internal,readback service,handoff home,Kinward Freight read the saved order back through a shipping-view entitlement.
+order.customer_receipt.v1,customer (shipping view),handoff home,customer view,Saved. Published only after an authorized readback.
+order.amendment_proposed.v1,internal (the shipping view shows only that a change is in review),handoff home,Duisburg export desk,Different facts arrived under the same order key. Stored facts stay.
+order.accepted.v1,internal,Duisburg export desk,handoff home,The desk accepted the order against the quote edition on the order. Not a milestone.
+leg.booking_confirmed.v1,internal,operating desk from the partner confirmation,handoff home,A partner confirmed the booking for one leg. It assigns the partner and binds later partner events. Not a milestone.
+handoff.observation.v1,internal (audit),ingestion boundary,"audit, Integration Lead","One partner message on one path, with its path-specific identifiers."
+handoff.evidence.v1,internal,ingestion boundary,"rules, desks, IT",The normalized business evidence. Every path produces the same object.
+handoff.milestone_published.v1,customer (shipping view),outbox,customer view,One customer notice for one verified milestone in the published scope.
+release.recorded.v1,internal,Houston import desk,handoff home,One release with its own record. A release is never delivery.
+delivery.verified.v1,later module,handoff home,customer view in a later module,Delivery from an authorized last-mile confirmation with a proof-of-delivery ID.
+feed.incident.v1,internal (IT),handoff home,IT,"One incident per feed outage, not one per container."
+work.item.v1,internal,handoff home,owning desk or IT,"One exception with an owner, a deputy and a recovery."
+invoice.released.v1,billing view only,Finance,billing view,Finance released an invoice. Never part of the shipping projection.

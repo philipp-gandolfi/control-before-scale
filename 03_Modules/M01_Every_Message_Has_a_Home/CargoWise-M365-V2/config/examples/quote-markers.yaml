@@ -1,0 +1,70 @@
+# Quote, forward, signature and disclaimer markers per language (Design 2A.5), as data with tests.
+# EN, ES and FR are active; DE and PT are prepared and switched off: a prepared marker makes a message unsplittable,
+# so it goes to the review list instead of being split by a profile nobody has tested yet.
+# Patterns are Python regular expressions, matched against one stripped line, case-insensitive.
+schema_version: quote-markers.v1
+generic:
+  quote_prefix: '^\s*>'
+  signature_separator: '^--\s*$'
+  unknown_separator: '^-{3,}[^-]{1,60}-{3,}$'
+  subject_prefixes: ["R"]
+languages:
+  en:
+    active: true
+    reply_header: ['^on .{1,200} wrote:$']
+    forward_separator: ['^-{2,}\s*forwarded message\s*-{2,}$', '^begin forwarded message:$']
+    original_separator: ['^-{2,}\s*original message\s*-{2,}$']
+    header_from: ['^from:\s']
+    header_lines: ['^from:\s', '^sent:\s', '^to:\s', '^cc:\s', '^subject:\s', '^date:\s']
+    closing: ['^(?:best regards|kind regards|regards|many thanks|thanks|thank you|cheers),?$']
+    disclaimer: ['^this (?:e-?mail|message)(?: and any attachments?)? (?:is|are|may be) (?:strictly )?confidential']
+    subject_prefixes: ["RE", "FW", "FWD"]
+    stopwords: [the, and, please, where, is, our, for, you, thanks, with]
+  es:
+    active: true
+    reply_header: ['^el .{1,200} escribi(?:ó|o):$']
+    forward_separator: ['^-{2,}\s*mensaje reenviado\s*-{2,}$']
+    original_separator: ['^-{2,}\s*mensaje original\s*-{2,}$']
+    header_from: ['^de:\s']
+    header_lines: ['^de:\s', '^enviado(?: el)?:\s', '^para:\s', '^cc:\s', '^asunto:\s', '^fecha:\s']
+    closing: ['^(?:saludos(?: cordiales)?|un saludo|atentamente|gracias),?$']
+    disclaimer: ['^este (?:correo|mensaje)(?: electr(?:ó|o)nico)?(?: y sus (?:anexos|adjuntos))? (?:es|son) confidencial']
+    subject_prefixes: ["RE", "RV"]
+    stopwords: [el, la, de, por, favor, gracias, nuestro, estado, envío, dónde]
+  fr:
+    active: true
+    reply_header: ['^le .{1,200} a (?:é|e)crit ?:$']
+    forward_separator: ['^-{2,}\s*message transf(?:é|e)r(?:é|e)\s*-{2,}$', '^d(?:é|e)but du message r(?:é|e)exp(?:é|e)di(?:é|e) ?:$']
+    original_separator: ['^-{2,}\s*message d.origine\s*-{2,}$']
+    header_from: ['^de ?:\s']
+    header_lines: ['^de ?:\s', '^envoy(?:é|e) ?:\s', '^(?:à|a) ?:\s', '^cc ?:\s', '^objet ?:\s', '^date ?:\s']
+    closing: ['^(?:cordialement|bien cordialement|salutations|merci),?$']
+    disclaimer: ['^ce (?:message|courriel)(?: et (?:toutes )?(?:les |ses )?pi(?:è|e)ces? jointes?)? (?:est|sont) confidentiel']
+    subject_prefixes: ["RE", "TR"]  # not REF: an English first subject «Ref: S9…» (EM23 G-F94)
+    stopwords: [le, la, les, merci, votre, notre, pour, bonjour, est, envoi]
+  de:
+    active: false
+    reply_header: ['^am .{1,200} schrieb.{0,200}:$']
+    forward_separator: ['^-{2,}\s*weitergeleitete nachricht\s*-{2,}$']
+    original_separator: ['^-{2,}\s*urspr(?:ü|ue)ngliche nachricht\s*-{2,}$']
+    header_from: ['^von:\s']
+    header_lines: ['^von:\s', '^gesendet:\s', '^an:\s', '^cc:\s', '^betreff:\s', '^datum:\s']
+    closing:  # EM13 G-F10: the ordinary German sign-offs too
+      - "^(?:mit )?freundlichen? gr(?:ü|ue)(?:\u00df|ss)(?:en|e),?$"
+      - "^(?:viele|liebe|beste|herzliche|schöne|freundliche|mit besten|mit herzlichen) gr(?:ü|ue)(?:\u00df|ss)(?:en|e),?$"
+      - "^(?:mit )?freundlichem gru(?:\u00df|ss),?$"
+      - "^(?:gru(?:\u00df|ss)|gr(?:ü|ue)(?:\u00df|ss)(?:e|en)?|mfg),?$"
+    disclaimer: ['^diese (?:e-?mail|nachricht) (?:ist|kann) vertraulich']
+    subject_prefixes: ["AW", "WG"]
+    stopwords: [der, die, das, und, bitte, danke, wo, ist, unsere, sendung]
+  pt:
+    active: false
+    reply_header: ['^em .{1,200} escreveu:$']
+    forward_separator: ['^-{2,}\s*mensagem encaminhada\s*-{2,}$']
+    original_separator: ['^-{2,}\s*mensagem original\s*-{2,}$']
+    header_from: ['^de:\s']
+    header_lines: ['^de:\s', '^enviada em:\s', '^para:\s', '^cc:\s', '^assunto:\s', '^data:\s']
+    closing: ['^(?:atenciosamente|obrigad[oa]|cumprimentos),?$']
+    disclaimer: ['^esta (?:mensagem|e-?mail) (?:é|e) confidencial']
+    subject_prefixes: ["RES", "ENC"]
+    stopwords: [o, a, os, de, por, favor, obrigado, onde, nossa, envio]

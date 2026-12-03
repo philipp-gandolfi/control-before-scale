@@ -1,0 +1,86 @@
+# MODEL metric catalog (metrics.v1, revision 3: C6 v1, the metrics of the Monday Scorecard).
+# Only `unit: ratio` may exceed its denominator (status inquiries per shipment); every other unit is bounded by it.
+schema_version: metrics.v1
+metrics:
+- name: status_inquiries_per_shipment
+  definition: inbound status inquiries divided by active shipments
+  formula: count(class=status_inquiry) / count(active_jobs)
+  source: workitems
+  unit: ratio
+  direction: lower_is_better
+  method: automatic
+  min_group: 5
+  owner: branch manager HOU-01
+- name: handling_actions_per_workitem
+  definition: sent replies and forwards per work item, from sent items; opens are
+    not counted
+  formula: count(sent_handling_actions) / count(workitems)
+  source: journal
+  unit: ratio
+  direction: descriptive
+  method: automatic
+  min_group: 5
+  owner: operations lead
+- name: inbound_messages_transport
+  definition: delivered inbound messages per day, Message Trace aggregates
+  formula: sum(message_count)
+  source: trace_aggregates
+  unit: messages
+  direction: descriptive
+  method: automatic
+  min_group: 5
+  owner: IT lead
+- name: search_time_for_documents
+  definition: minutes to find a requested document, sampled
+  formula: median(sampled_minutes)
+  source: sample
+  unit: minutes
+  direction: lower_is_better
+  method: sample
+  min_group: 5
+  owner: operations lead
+- name: client_waits_closed_by_phone
+  definition: client waits closed by phone instead of a sent reply, shown separately (ENT25)
+  formula: count(closure=person_answered_by_phone) / count(closed_client_waits)
+  source: workitems
+  unit: share
+  direction: descriptive
+  method: automatic
+  min_group: 5
+  owner: operations lead
+- name: share_linked_to_job
+  definition: business mail of the week that V2 linked to a job by itself, of all business mail of the week
+  formula: count(class not noise, job_resolution=resolved) / count(class not noise)
+  source: workitems
+  unit: share
+  direction: higher_is_better
+  method: automatic
+  min_group: 5
+  owner: operations lead
+- name: client_waits_overdue
+  definition: open client waits past their deadline when the report is made, of all open client waits
+  formula: count(state=waiting_on_us, due_at < report time) / count(state=waiting_on_us)
+  source: workitems
+  unit: share
+  direction: lower_is_better
+  method: automatic
+  min_group: 5
+  owner: operations lead
+- name: requests_escalated
+  definition: our open requests whose deadline passed, of all our open requests, when the report is made
+  formula: count(state=escalated) / count(state in waiting_on_them, escalated)
+  source: workitems
+  unit: share
+  direction: lower_is_better
+  method: automatic
+  min_group: 5
+  owner: operations lead
+- name: review_items_overdue
+  definition: open review items past the review list's deadline, of all open review items, when the report is made
+  formula: count(state=review, review.due_at < report time) / count(state=review)
+  source: workitems
+  unit: share
+  direction: lower_is_better
+  method: automatic
+  min_group: 5
+  owner: operations lead

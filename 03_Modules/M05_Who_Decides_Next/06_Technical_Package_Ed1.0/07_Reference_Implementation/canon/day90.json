@@ -1,0 +1,26 @@
+{
+  "_note": "PROPOSAL. The sponsor's Day 90 choice and the evidence for each.",
+  "choices": [
+    {
+      "choice": "Expand",
+      "when": "All critical controls passed. No unowned critical item past the window, no unauthorized release, no false customer milestone and no improper access in scope. First-pass handover improves, billing first pass holds or improves, and the deputies can explain their limits.",
+      "next": "The other end of the lane or one more desk, under the same readiness check."
+    },
+    {
+      "choice": "Redesign",
+      "when": "Review burden outweighs the benefit, deputy authority is unclear, or the handover rule fails outside the service window.",
+      "next": "Name the changes, the owner and the repeat test."
+    },
+    {
+      "choice": "Pause or stop",
+      "when": "Coverage, access, publication integrity or the agreed billing rules fail.",
+      "next": "Pause affected actions, keep the evidence and use the pre-agreed fallback. The sponsor decides whether a repeat is justified."
+    }
+  ],
+  "never_claimed": [
+    "Total margin movement",
+    "Touchless rate as success",
+    "Customer retention converted into dollars",
+    "A group rollout return built by multiplying one lane by every station"
+  ]
+}

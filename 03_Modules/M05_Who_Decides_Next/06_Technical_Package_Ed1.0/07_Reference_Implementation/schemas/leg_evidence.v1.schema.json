@@ -1,0 +1,97 @@
+{
+  "$id": "https://kinward-model.example.org/who-decides/leg_evidence.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actual": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "channel": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "container": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "PICKUP",
+        "GATE_IN",
+        "DEPARTURE",
+        "ARRIVAL",
+        "DISCHARGE",
+        "DELIVERY"
+      ],
+      "type": "string"
+    },
+    "leg": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "received": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "refs": {
+      "type": "object"
+    },
+    "source": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "milestone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reasons": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "VERIFIED",
+            "QUARANTINED",
+            "DUPLICATE"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "milestone",
+        "reasons",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "actual",
+    "channel",
+    "container",
+    "kind",
+    "leg",
+    "location",
+    "received",
+    "refs",
+    "source",
+    "verdict"
+  ],
+  "title": "leg_evidence v1 (MODEL contract, Who Decides Next?)",
+  "type": "object"
+}

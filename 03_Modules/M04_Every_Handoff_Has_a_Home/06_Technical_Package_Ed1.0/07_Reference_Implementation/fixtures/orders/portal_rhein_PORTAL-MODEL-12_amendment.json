@@ -1,0 +1,19 @@
+{
+  "mark": "MODEL",
+  "envelope": {
+    "channel": "portal",
+    "verified_org": "ORG-MODEL-RHEIN",
+    "transport_message_id": "PORTAL-MODEL-12",
+    "received_at": "2027-01-13T10:00:00Z"
+  },
+  "payload": {
+    "po": "PO-MODEL-8801",
+    "quote_id": "Q-MODEL-2207",
+    "quote_edition": 2,
+    "container_type": "40HC",
+    "container_no": "MODU4400018",
+    "pickup": "KAISERAUGST-YARD",
+    "delivery": "HOUSTON-CONSIGNEE-B",
+    "consignee": "ORG-MODEL-CNE-HOU"
+  }
+}
