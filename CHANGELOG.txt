@@ -2,6 +2,14 @@ CHANGELOG
 Control Before Scale kit · Gandolfi Insight
 
 
+EVALUATION CLAUSE · 3 DECEMBER 2026
+
+Section 9 of the company license lets anyone run the kit on their own computer to evaluate it.
+README.md now opens with a summary of the paper and links to the Freight Order Demo and to cw1kit,
+which continues the conformance kit as a standalone package. SHA256SUMS.txt carries the new
+checksums of LICENSE.txt and this file; the paper, the modules and 04_Verification are unchanged.
+
+
 PUBLIC EDITION ON GITHUB · 3 DECEMBER 2026
 
 Edition 1.0 with one change: the street address and the phone number were removed from the cover
