@@ -2,6 +2,15 @@ CHANGELOG
 Control Before Scale kit · Gandolfi Insight
 
 
+RESEARCH EDITION · 5 DECEMBER 2026
+
+README.md links the research edition of the paper on Zenodo: Human Approvals as a Design Variable,
+Gandolfi Insight Working Paper 2026/02, Version 2.0, in English and German
+(https://doi.org/10.5281/zenodo.24870580), and its model code and figures
+(https://doi.org/10.5281/zenodo.24870582). The kit is otherwise unchanged; SHA256SUMS.txt carries
+the new checksum of this file.
+
+
 PLACE OF BUSINESS · 5 DECEMBER 2026
 
 The kit now names Basel as the place of Gandolfi Insight throughout: on the cover, in the imprint
