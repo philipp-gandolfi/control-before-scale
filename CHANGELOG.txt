@@ -2,6 +2,15 @@ CHANGELOG
 Control Before Scale kit · Gandolfi Insight
 
 
+PLACE OF BUSINESS · 5 DECEMBER 2026
+
+The kit now names Basel as the place of Gandolfi Insight throughout: on the cover, in the imprint
+and in one reference of the board document, in README.md, 00_README.txt and the licensor clause of
+LICENSE.txt, in the NOTICE of M09 and in two files of M03. The text of the paper is otherwise
+unchanged. SHA256SUMS.txt and the checksum files of M03 and M09 carry the new checksums;
+04_Verification is unchanged.
+
+
 EVALUATION CLAUSE · 3 DECEMBER 2026
 
 Section 9 of the company license lets anyone run the kit on their own computer to evaluate it.

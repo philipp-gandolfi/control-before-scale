@@ -1,5 +1,5 @@
 cw1kit, the conformance kit in Annex D ("Kinward Freight · CargoWise engineering pack")
-Copyright 2026 Gandolfi Insight, Pratteln, Switzerland
+Copyright 2026 Gandolfi Insight, Basel, Switzerland
 
 Licensed under the Apache License, Version 2.0 (see LICENSE). The license covers the
 conformance kit: pyproject.toml, src/ and the Python files in tests/.
