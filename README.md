@@ -78,6 +78,10 @@ The paper states these limits in Chapter 8.
 
 ## Run the tests
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/control-before-scale?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `python tools/run_all.py --python-only`. The test environments are built while the codespace starts. The 12 Python suites take a few minutes on the smallest machine. A codespace runs on the free monthly hours of your own GitHub account.
+
 You need Python 3.13. The browser suite and the TypeScript check of M02 also need Node.js 20 or later.
 
 ```
@@ -86,7 +90,7 @@ python tools/run_all.py                  # all 14 automated suites
 python tools/run_all.py --python-only    # without the two Node.js suites of M02
 ```
 
-The runner works on a temporary copy of `03_Modules` and compares every collected test id with `04_Verification`. Exit code 0 means every suite matched and no test failed. [GitHub Actions](https://github.com/philipp-gandolfi/control-before-scale/actions/workflows/tests.yml) runs the 12 Python suites (2,946 test ids) on every push to `main`.
+The runner works on a temporary copy of `03_Modules` and compares every collected test id with `04_Verification`. Exit code 0 means every suite matched and no test failed. [GitHub Actions](https://github.com/philipp-gandolfi/control-before-scale/actions/workflows/tests.yml) runs the 12 Python suites (2,946 test ids) on every push to `main` and on every pull request.
 
 ## How this was built
 
