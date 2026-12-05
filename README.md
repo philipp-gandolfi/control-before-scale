@@ -106,5 +106,5 @@ Kinward, Inc. and Kinward Freight, Inc. are fictional. All people, companies, ad
 
 ## Contact
 
-Philipp Gandolfi · Gandolfi Insight · Pratteln, Switzerland
+Philipp Gandolfi · Gandolfi Insight · Basel, Switzerland
 [philipp.gandolfi@gmail.com](mailto:philipp.gandolfi@gmail.com) · [LinkedIn](https://www.linkedin.com/in/grinderxxi)

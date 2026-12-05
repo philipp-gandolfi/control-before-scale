@@ -40,4 +40,4 @@ Work in Kinward Freight's CargoWise instance beyond facilitating A0; the build o
 
 The model case and historical baselines describe no actual Kinward Freight volumes, rates, performance or contract rights. Kinward Freight retains evidence with real customer data in its approved workspace. License, hosting and carrier terms are confirmed by Kinward Freight with the appropriate providers.
 
-Gandolfi Insight | Pratteln, Switzerland
+Gandolfi Insight | Basel, Switzerland

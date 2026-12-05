@@ -85,4 +85,4 @@ and Kinward Freight, Inc. are the fictional case companies of the board document
 for the first run.
 
 
-Gandolfi Insight · Pratteln, Switzerland
+Gandolfi Insight · Basel, Switzerland

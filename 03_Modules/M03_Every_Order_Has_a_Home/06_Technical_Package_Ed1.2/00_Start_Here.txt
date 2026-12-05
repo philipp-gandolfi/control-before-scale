@@ -72,4 +72,4 @@ MODEL shows an example. OPEN calls for evidence from the named owner. PROPOSAL i
 
 SHA256SUMS.txt records the delivered files. On Linux, verify with sha256sum -c SHA256SUMS.txt from the package folder. On macOS, use shasum -a 256 -c SHA256SUMS.txt.
 
-Gandolfi Insight | Pratteln, Switzerland
+Gandolfi Insight | Basel, Switzerland
