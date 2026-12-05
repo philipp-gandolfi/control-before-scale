@@ -1,0 +1,97 @@
+{
+ "metadata": {
+  "resource_type": {
+   "id": "software"
+  },
+  "creators": [
+   {
+    "person_or_org": {
+     "type": "personal",
+     "given_name": "Philipp",
+     "family_name": "Gandolfi",
+     "identifiers": [
+      {
+       "scheme": "orcid",
+       "identifier": "0009-0001-6326-384X"
+      }
+     ]
+    },
+    "affiliations": [
+     {
+      "name": "Gandolfi Insight"
+     }
+    ]
+   }
+  ],
+  "title": "Human Approvals as a Design Variable: Model computations and figures (Gandolfi Insight Working Paper 2026/02)",
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-05",
+  "description": "<p>Model calculations, tables and figures of the working paper <a href=\"https://doi.org/10.5281/zenodo.24870580\">“Human Approvals as a Design Variable”</a> (Gandolfi Insight Working Paper 2026/02, Version 2.0). One Python script reproduces every model number, the six figures in English and German and Tables 5 to 7; the package also holds every table of the paper as CSV.</p><p><strong>Core formula.</strong> The mean automation rate of a process cannot exceed A* = 1 − λ/N, where N counts the applicable steps in a fixed scope and λ is the expected number of approval-bearing steps per case.</p><p><strong>Contents of GI-WP-2026-02_model_v2.0.zip.</strong> The script; screen figures (SVG, PNG) with the data behind each figure; the figures as set in the paper (PDF); all tables of the paper as CSV in English and German; the console record of the checks; README.txt, CITATION.cff, LICENSE.txt and SHA256SUMS.txt.</p><p><strong>Run.</strong> Python 3.10 or later with NumPy and Matplotlib: <code>python GI-WP-2026-02_model_v2.0.py --lang EN --output out/EN</code>; add <code>--print</code> for the PDF figures of the paper. No random numbers, no network. With Python 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2 and the Inter typeface 4.001 the outputs were reproduced byte for byte.</p><p><strong>Checks.</strong> The closed-form cost optimum of the equal-variance binormal ROC curve is compared with a grid of 10,001 operating points for three separabilities; the script also recomputes the case ceilings, the cost-optimal operating points and the transfers to accounts payable and motor insurance claims. All inputs are MODEL values; the fictional case Kinward Freight contains no observations from an organization.</p><p>Code under the Apache License 2.0; figures, data files and tables under CC BY 4.0.</p>",
+  "languages": [
+   {
+    "id": "eng"
+   },
+   {
+    "id": "deu"
+   }
+  ],
+  "subjects": [
+   {
+    "subject": "human-in-the-loop"
+   },
+   {
+    "subject": "automation ceiling"
+   },
+   {
+    "subject": "approval design"
+   },
+   {
+    "subject": "ROC analysis"
+   },
+   {
+    "subject": "cost-sensitive classification"
+   },
+   {
+    "subject": "design science research"
+   },
+   {
+    "subject": "reproducibility"
+   },
+   {
+    "subject": "Python"
+   }
+  ],
+  "rights": [
+   {
+    "id": "apache-2.0"
+   },
+   {
+    "id": "cc-by-4.0"
+   }
+  ],
+  "version": "2.0",
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.24870580",
+    "scheme": "doi",
+    "relation_type": {
+     "id": "issupplementto"
+    },
+    "resource_type": {
+     "id": "publication-workingpaper"
+    }
+   }
+  ]
+ },
+ "custom_fields": {
+  "code:programmingLanguage": [
+   {
+    "id": "python"
+   }
+  ]
+ },
+ "files": {
+  "enabled": true,
+  "default_preview": "GI-WP-2026-02_model_v2.0.py"
+ }
+}

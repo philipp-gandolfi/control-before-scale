@@ -1,0 +1,257 @@
+{
+ "metadata": {
+  "resource_type": {
+   "id": "publication-workingpaper"
+  },
+  "creators": [
+   {
+    "person_or_org": {
+     "type": "personal",
+     "given_name": "Philipp",
+     "family_name": "Gandolfi",
+     "identifiers": [
+      {
+       "scheme": "orcid",
+       "identifier": "0009-0001-6326-384X"
+      }
+     ]
+    },
+    "affiliations": [
+     {
+      "name": "Gandolfi Insight"
+     }
+    ]
+   }
+  ],
+  "title": "Human Approvals as a Design Variable: A Design Science Method for Measuring and Raising the Automation Ceiling of Business Processes",
+  "additional_titles": [
+   {
+    "title": "Menschliche Freigaben als Gestaltungsgrösse: Eine Design-Science-Methode zur Messung und Erhöhung der Automatisierungsgrenze von Geschäftsprozessen",
+    "type": {
+     "id": "translated-title"
+    },
+    "lang": {
+     "id": "deu"
+    }
+   }
+  ],
+  "publisher": "Zenodo",
+  "publication_date": "2026-12-05",
+  "description": "<p>Human approvals set a limit on how much of a business process can run without manual work. Making an approval conditional lifts that limit in proportion to the cases it frees from review. Automation targets can leave the work of authorizing a step outside the measure, even when authorization determines whether the step's result can take effect. This design science study develops a four-phase method to measure automation, bound it under the current approval architecture, redesign approvals and decide whether to scale a pilot. The measure credits only steps evidenced as executed without manual work against a fixed denominator of applicable steps. The ceiling follows from the expected count of steps carrying human approvals. For a risk-based approval, the cost-optimal operating point on the receiver operating characteristic curve determines the trigger rate and hence the ceiling. Analytical proofs establish the measurement and ceiling results under stated assumptions. Evaluation combines a technical check of the reference kit on model data, an illustrative freight case and two hypothetical transfers. The results establish feasibility conditions for targets and support a decision rule registered in advance. Field performance, reviewer behavior and the interplay of the modules remain untested.</p><p><strong>Core formula.</strong> The mean automation rate of a process cannot exceed its automation ceiling A* = 1 − λ/N, where N counts the applicable steps in a fixed scope and the approval load λ = Σ p<sub>s</sub> is the expected number of steps per case that need a human approval (Equation 1).</p><p><strong>Files.</strong> English edition (GI-WP-2026-02_HumanApprovals_v2.0_EN.pdf) and German edition (GI-WP-2026-02_HumanApprovals_v2.0_DE.pdf, <em>Menschliche Freigaben als Gestaltungsgrösse: Eine Design-Science-Methode zur Messung und Erhöhung der Automatisierungsgrenze von Geschäftsprozessen</em>). Both editions have the same content; in case of discrepancies, the English edition prevails. Model computations, figures and tables: <a href=\"https://doi.org/10.5281/zenodo.24870582\">https://doi.org/10.5281/zenodo.24870582</a>. Reference kit Control Before Scale, Edition 1.0: <a href=\"https://github.com/philipp-gandolfi/control-before-scale\">https://github.com/philipp-gandolfi/control-before-scale</a>.</p><p>Gandolfi Insight Working Paper 2026/02, Version 2.0 (research edition). It generalizes the board edition of December 2026 (Edition 1.0). Working paper, not peer reviewed. JEL: D23, D81, L23, M15, M42, O33.</p>",
+  "additional_descriptions": [
+   {
+    "description": "<p>Menschliche Freigaben begrenzen, welcher Anteil eines Geschäftsprozesses ohne Handarbeit laufen kann. Wird eine Freigabe bedingt, steigt diese Grenze im Verhältnis zu den Fällen, die sie nicht mehr prüft. Automatisierungsziele können die Arbeit des Freigebens ausserhalb der Messung lassen, obwohl erst die Freigabe bestimmt, ob das Ergebnis eines Schritts wirksam wird. Diese Design-Science-Arbeit entwickelt eine Methode in vier Phasen: Automatisierung messen, sie unter der bestehenden Freigabearchitektur begrenzen, Freigaben neu gestalten und über die Ausweitung eines Piloten entscheiden. Die Messung zählt nur Schritte, die nachweislich ohne Handarbeit liefen, gegen einen festen Nenner anwendbarer Schritte. Die Obergrenze folgt aus der erwarteten Zahl der Schritte mit menschlicher Freigabe. Bei einer risikobasierten Freigabe bestimmt der kostenoptimale Arbeitspunkt auf der ROC-Kurve (Receiver Operating Characteristic) die Auslösequote und damit die Obergrenze. Beweise sichern die Mess- und Grenzergebnisse unter den genannten Annahmen. Die Evaluation verbindet eine technische Prüfung des Referenz-Kits auf Modelldaten, einen illustrativen Speditionsfall und zwei hypothetische Übertragungen. Die Ergebnisse liefern Bedingungen, unter denen Ziele erreichbar sind, und stützen eine vorab festgelegte Entscheidungsregel. Feldleistung, Verhalten der Prüfenden und Zusammenspiel der Module sind noch ungeprüft.</p><p>Deutsche Fassung im selben Eintrag: GI-WP-2026-02_HumanApprovals_v2.0_DE.pdf. Gandolfi Insight Working Paper 2026/02, Version 2.0 (Forschungsfassung). Arbeitspapier ohne Peer-Review.</p>",
+    "type": {
+     "id": "abstract"
+    },
+    "lang": {
+     "id": "deu"
+    }
+   },
+   {
+    "description": "Gandolfi Insight Working Paper 2026/02",
+    "type": {
+     "id": "series-information"
+    }
+   }
+  ],
+  "languages": [
+   {
+    "id": "eng"
+   },
+   {
+    "id": "deu"
+   }
+  ],
+  "subjects": [
+   {
+    "subject": "human-in-the-loop"
+   },
+   {
+    "subject": "approval design"
+   },
+   {
+    "subject": "automation ceiling"
+   },
+   {
+    "subject": "design science research"
+   },
+   {
+    "subject": "process mining"
+   },
+   {
+    "subject": "cost-sensitive classification"
+   },
+   {
+    "subject": "internal control"
+   },
+   {
+    "subject": "decision rights"
+   },
+   {
+    "subject": "Freigabegestaltung"
+   },
+   {
+    "subject": "Automatisierungsgrenze"
+   },
+   {
+    "subject": "kostensensitive Klassifikation"
+   },
+   {
+    "subject": "interne Kontrolle"
+   },
+   {
+    "subject": "Entscheidungsrechte"
+   }
+  ],
+  "rights": [
+   {
+    "id": "cc-by-4.0"
+   }
+  ],
+  "version": "2.0",
+  "related_identifiers": [
+   {
+    "identifier": "10.5281/zenodo.24870582",
+    "scheme": "doi",
+    "relation_type": {
+     "id": "issupplementedby"
+    },
+    "resource_type": {
+     "id": "software"
+    }
+   },
+   {
+    "identifier": "https://github.com/philipp-gandolfi/control-before-scale/blob/main/01_Board/GandolfiInsight_ControlBeforeScale_WP2026-02_Ed1.0.pdf",
+    "scheme": "url",
+    "relation_type": {
+     "id": "isderivedfrom"
+    },
+    "resource_type": {
+     "id": "publication-workingpaper"
+    }
+   },
+   {
+    "identifier": "https://github.com/philipp-gandolfi/control-before-scale",
+    "scheme": "url",
+    "relation_type": {
+     "id": "references"
+    },
+    "resource_type": {
+     "id": "software"
+    }
+   }
+  ],
+  "references": [
+   {
+    "reference": "Acemoglu, D., & Restrepo, P. (2019). Automation and new tasks: How technology displaces and reinstates labor. Journal of Economic Perspectives, 33(2), 3–30. https://doi.org/10.1257/jep.33.2.3"
+   },
+   {
+    "reference": "Aghion, P., & Tirole, J. (1997). Formal and real authority in organizations. Journal of Political Economy, 105(1), 1–29. https://doi.org/10.1086/262063"
+   },
+   {
+    "reference": "Agrawal, A., Gans, J., & Goldfarb, A. (2019). Exploring the impact of artificial intelligence: Prediction versus judgment. Information Economics and Policy, 47, 1–6."
+   },
+   {
+    "reference": "Autor, D. H., Levy, F., & Murnane, R. J. (2003). The skill content of recent technological change: An empirical exploration. Quarterly Journal of Economics, 118(4), 1279–1333. https://doi.org/10.1162/003355303322552801"
+   },
+   {
+    "reference": "Bainbridge, L. (1983). Ironies of automation. Automatica, 19(6), 775–779. https://doi.org/10.1016/0005-1098(83)90046-8"
+   },
+   {
+    "reference": "Chow, C. K. (1970). On optimum recognition error and reject tradeoff. IEEE Transactions on Information Theory, 16(1), 41–46. https://doi.org/10.1109/TIT.1970.1054406"
+   },
+   {
+    "reference": "Committee of Sponsoring Organizations of the Treadway Commission. (2013). Internal control: Integrated framework."
+   },
+   {
+    "reference": "Dixit, A. K., & Pindyck, R. S. (1994). Investment under uncertainty. Princeton University Press. https://doi.org/10.2307/j.ctt7sncv"
+   },
+   {
+    "reference": "Dumas, M., La Rosa, M., Mendling, J., & Reijers, H. A. (2018). Fundamentals of business process management (2nd ed.). Springer. https://doi.org/10.1007/978-3-662-56509-4"
+   },
+   {
+    "reference": "Elkan, C. (2001). The foundations of cost-sensitive learning. In Proceedings of the Seventeenth International Joint Conference on Artificial Intelligence (IJCAI-01) (pp. 973–978)."
+   },
+   {
+    "reference": "European Union. (2016). Regulation (EU) 2016/679 (General Data Protection Regulation), Article 22. Official Journal of the European Union, L 119, 1–88. https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+   },
+   {
+    "reference": "European Union. (2024). Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14. Official Journal of the European Union, L, 2024/1689. https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+   },
+   {
+    "reference": "Fawcett, T. (2006). An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861–874. https://doi.org/10.1016/j.patrec.2005.10.010"
+   },
+   {
+    "reference": "Gandolfi, P. (2026). Control before scale (Gandolfi Insight Working Paper 2026/02, board edition, Edition 1.0). Gandolfi Insight. https://github.com/philipp-gandolfi/control-before-scale"
+   },
+   {
+    "reference": "Gandolfi Insight. (2026). Control Before Scale: Reference kit (Edition 1.0) [Computer software]. https://github.com/philipp-gandolfi/control-before-scale"
+   },
+   {
+    "reference": "Gregor, S., & Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. MIS Quarterly, 37(2), 337–355. https://doi.org/10.25300/MISQ/2013/37.2.01"
+   },
+   {
+    "reference": "Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. MIS Quarterly, 28(1), 75–105. https://doi.org/10.2307/25148625"
+   },
+   {
+    "reference": "Holmström, B., & Milgrom, P. (1991). Multitask principal–agent analyses: Incentive contracts, asset ownership, and job design. Journal of Law, Economics, & Organization, 7(Special Issue), 24–52. https://doi.org/10.1093/jleo/7.special_issue.24"
+   },
+   {
+    "reference": "Jensen, M. C., & Meckling, W. H. (1995). Specific and general knowledge, and organizational structure. Journal of Applied Corporate Finance, 8(2), 4–18. https://doi.org/10.1111/j.1745-6622.1995.tb00283.x"
+   },
+   {
+    "reference": "Kerr, S. (1975). On the folly of rewarding A, while hoping for B. Academy of Management Journal, 18(4), 769–783."
+   },
+   {
+    "reference": "Lee, J. D., & See, K. A. (2004). Trust in automation: Designing for appropriate reliance. Human Factors, 46(1), 50–80. https://doi.org/10.1518/hfes.46.1.50_30392"
+   },
+   {
+    "reference": "Madras, D., Pitassi, T., & Zemel, R. (2018). Predict responsibly: Improving fairness and accuracy by learning to defer. In Advances in Neural Information Processing Systems 31 (NeurIPS 2018)."
+   },
+   {
+    "reference": "Metz, C. E. (1978). Basic principles of ROC analysis. Seminars in Nuclear Medicine, 8(4), 283–298. https://doi.org/10.1016/S0001-2998(78)80014-2"
+   },
+   {
+    "reference": "Mozannar, H., & Sontag, D. (2020). Consistent estimators for learning to defer to an expert. In Proceedings of the 37th International Conference on Machine Learning (Vol. 119, pp. 7076–7087). PMLR. https://proceedings.mlr.press/v119/mozannar20b.html"
+   },
+   {
+    "reference": "Parasuraman, R., & Manzey, D. H. (2010). Complacency and bias in human use of automation: An attentional integration. Human Factors, 52(3), 381–410. https://doi.org/10.1177/0018720810376055"
+   },
+   {
+    "reference": "Parasuraman, R., Sheridan, T. B., & Wickens, C. D. (2000). A model for types and levels of human interaction with automation. IEEE Transactions on Systems, Man, and Cybernetics – Part A, 30(3), 286–297. https://doi.org/10.1109/3468.844354"
+   },
+   {
+    "reference": "Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. Journal of Management Information Systems, 24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302"
+   },
+   {
+    "reference": "Provost, F., & Fawcett, T. (2001). Robust classification for imprecise environments. Machine Learning, 42(3), 203–231. https://doi.org/10.1023/A:1007601015854"
+   },
+   {
+    "reference": "Raisch, S., & Krakowski, S. (2021). Artificial intelligence and management: The automation–augmentation paradox. Academy of Management Review, 46(1), 192–210. https://doi.org/10.5465/amr.2018.0072"
+   },
+   {
+    "reference": "Swiss Confederation. (2020). Federal Act of 25 September 2020 on Data Protection (Data Protection Act, FADP), SR 235.1, Article 21 (in force since 1 September 2023). https://www.fedlex.admin.ch/eli/cc/2022/491/en"
+   },
+   {
+    "reference": "Syed, R., Suriadi, S., Adams, M., Bandara, W., Leemans, S. J. J., Ouyang, C., ter Hofstede, A. H. M., van de Weerd, I., Wynn, M. T., & Reijers, H. A. (2020). Robotic process automation: Contemporary themes and challenges. Computers in Industry, 115, 103162. https://doi.org/10.1016/j.compind.2019.103162"
+   },
+   {
+    "reference": "Townsend, R. M. (1979). Optimal contracts and competitive markets with costly state verification. Journal of Economic Theory, 21(2), 265–293. https://doi.org/10.1016/0022-0531(79)90031-0"
+   },
+   {
+    "reference": "van der Aalst, W. M. P. (2016). Process mining: Data science in action (2nd ed.). Springer. https://doi.org/10.1007/978-3-662-49851-4"
+   },
+   {
+    "reference": "van der Aalst, W. M. P., Bichler, M., & Heinzl, A. (2018). Robotic process automation. Business & Information Systems Engineering, 60(4), 269–272. https://doi.org/10.1007/s12599-018-0542-4"
+   },
+   {
+    "reference": "Venable, J., Pries-Heje, J., & Baskerville, R. (2016). FEDS: A framework for evaluation in design science research. European Journal of Information Systems, 25(1), 77–89. https://doi.org/10.1057/ejis.2014.36"
+   }
+  ]
+ },
+ "files": {
+  "enabled": true,
+  "default_preview": "GI-WP-2026-02_HumanApprovals_v2.0_EN.pdf"
+ }
+}
