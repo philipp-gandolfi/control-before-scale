@@ -8,6 +8,8 @@ Gandolfi Insight Working Paper 2026/02 · Edition 1.0 · December 2026 · Philip
 
 [Read the paper (PDF)](01_Board/GandolfiInsight_ControlBeforeScale_WP2026-02_Ed1.0.pdf) · [Architecture](02_Architecture/ARCHITECTURE.txt) · [The nine modules](MODULES.txt) · [Test record](04_Verification/README.txt)
 
+**Research edition 2.0.** [Human Approvals as a Design Variable](https://doi.org/10.5281/zenodo.24870580) turns the paper's measurement rule into a design science method: every human approval a step requires caps automation, and the cap $A^*=1-\lambda/N$ can be computed before a target is signed. English and German, with proofs, on Zenodo. [Model code and figures](https://doi.org/10.5281/zenodo.24870582).
+
 ---
 
 ## Control Before Scale in 60 seconds
